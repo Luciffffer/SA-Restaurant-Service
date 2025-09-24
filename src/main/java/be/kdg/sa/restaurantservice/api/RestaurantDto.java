@@ -53,7 +53,7 @@ public record RestaurantDto(
 
     private static Map<DayOfWeek, List<TimeSlotDto>> convertScheduleToDto(WeeklySchedule schedule) {
         Map<DayOfWeek, List<TimeSlotDto>> dtoSchedule = new HashMap<>();
-        var formatter = DateTimeFormatter.ofPattern("HHmm");
+        var formatter = DateTimeFormatter.ofPattern("HH:mm");
 
         final DayOfWeek[] orderedDays = {
                 DayOfWeek.MONDAY,

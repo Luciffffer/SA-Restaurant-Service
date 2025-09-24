@@ -79,9 +79,9 @@ public class RestaurantService {
                 String closeTime = timeSlotDto.close();
 
                 int openHour = Integer.parseInt(openTime.substring(0, 2));
-                int openMinute = Integer.parseInt(openTime.substring(2, 4));
+                int openMinute = Integer.parseInt(openTime.substring(3, 5));
                 int closeHour = Integer.parseInt(closeTime.substring(0, 2));
-                int closeMinute = Integer.parseInt(closeTime.substring(2, 4));
+                int closeMinute = Integer.parseInt(closeTime.substring(3, 4));
 
                 builder.open(openHour, openMinute, closeHour, closeMinute);
             }
