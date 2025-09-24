@@ -1,14 +1,12 @@
 package be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa;
 
-import be.kdg.sa.restaurantservice.domain.schedule.DailySchedule;
-import be.kdg.sa.restaurantservice.domain.schedule.TimeSlot;
-import be.kdg.sa.restaurantservice.domain.schedule.WeeklySchedule;
-import be.kdg.sa.restaurantservice.domain.schedule.WeeklyScheduleBuilder;
+import be.kdg.sa.restaurantservice.domain.restaurant.schedule.DailySchedule;
+import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
+import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklyScheduleBuilder;
 import jakarta.persistence.*;
 
 import java.time.DayOfWeek;
 import java.time.LocalTime;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;

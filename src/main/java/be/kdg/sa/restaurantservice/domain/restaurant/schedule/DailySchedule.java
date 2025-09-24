@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.domain.schedule;
+package be.kdg.sa.restaurantservice.domain.restaurant.schedule;
 
 import org.jmolecules.ddd.annotation.ValueObject;
 

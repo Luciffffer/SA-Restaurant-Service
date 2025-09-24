@@ -7,8 +7,8 @@ import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantInfo;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
-import be.kdg.sa.restaurantservice.domain.schedule.WeeklySchedule;
-import be.kdg.sa.restaurantservice.domain.schedule.WeeklyScheduleBuilder;
+import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
+import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklyScheduleBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

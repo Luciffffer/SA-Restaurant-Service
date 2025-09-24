@@ -2,7 +2,7 @@ package be.kdg.sa.restaurantservice.api;
 
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
-import be.kdg.sa.restaurantservice.domain.schedule.WeeklySchedule;
+import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

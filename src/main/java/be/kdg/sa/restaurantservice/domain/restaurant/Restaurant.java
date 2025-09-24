@@ -1,7 +1,6 @@
 package be.kdg.sa.restaurantservice.domain.restaurant;
 
-import be.kdg.sa.restaurantservice.domain.Address;
-import be.kdg.sa.restaurantservice.domain.schedule.WeeklySchedule;
+import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;
 
