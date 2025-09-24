@@ -9,7 +9,7 @@ public class WeeklyScheduleBuilder {
 
     private final Map<DayOfWeek, DailySchedule> days = new EnumMap<>(DayOfWeek.class);
     private DayOfWeek currentDay;
-    private List<OpeningInterval> currentIntervals;
+    private List<TimeSlot> currentIntervals;
 
     public static WeeklyScheduleBuilder start() {
         return new WeeklyScheduleBuilder();
@@ -25,7 +25,7 @@ public class WeeklyScheduleBuilder {
     }
 
     public WeeklyScheduleBuilder open(int openHour, int openMinute, int closeHour, int closeMinute) {
-        currentIntervals.add(new OpeningInterval(
+        currentIntervals.add(new TimeSlot(
                 java.time.LocalTime.of(openHour, openMinute),
                 java.time.LocalTime.of(closeHour, closeMinute)
         ));
