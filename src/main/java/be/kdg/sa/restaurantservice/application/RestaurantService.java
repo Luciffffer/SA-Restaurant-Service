@@ -1,20 +1,22 @@
 package be.kdg.sa.restaurantservice.application;
 
-import be.kdg.sa.restaurantservice.api.RestaurantDto;
-import be.kdg.sa.restaurantservice.api.TimeSlotDto;
+import be.kdg.sa.restaurantservice.api.dto.AddDishDto;
+import be.kdg.sa.restaurantservice.api.dto.RestaurantDto;
+import be.kdg.sa.restaurantservice.api.dto.TimeSlotDto;
 import be.kdg.sa.restaurantservice.domain.Address;
-import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantInfo;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
+import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
+import be.kdg.sa.restaurantservice.domain.restaurant.*;
 import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
 import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklyScheduleBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @Transactional
@@ -26,9 +28,18 @@ public class RestaurantService {
         this.restaurants = restaurants;
     }
 
+    // GET
+
     public List<Restaurant> getAll() {
         return restaurants.findAll();
     }
+
+    public Restaurant getById(RestaurantId id) {
+        return restaurants.findById(id)
+                .orElseThrow(() -> new NotFoundException("Restaurant with id " + id.value() + " not found"));
+    }
+
+    // ADD
 
     public Restaurant add(
         final RestaurantDto restaurantDto
@@ -60,6 +71,23 @@ public class RestaurantService {
         restaurants.save(restaurant);
         return restaurant;
     }
+
+    public Dish addDish(
+            final UUID restaurantId,
+            final AddDishDto dishDto
+    ) {
+        var restaurant = getById(new RestaurantId(restaurantId));
+        var dish = restaurant.addDish(
+                dishDto.name(),
+                dishDto.description(),
+                dishDto.imageUrl(),
+                new Money(BigDecimal.valueOf(dishDto.price()))
+        );
+        restaurants.save(restaurant);
+        return dish;
+    }
+
+    // HELPERS
 
     private WeeklySchedule convertSchedule(Map<DayOfWeek, List<TimeSlotDto>> schedule) {
         var builder = WeeklyScheduleBuilder.start();

@@ -12,11 +12,11 @@ public record DailySchedule(DayOfWeek day, List<TimeSlot> timeSlots) implements 
     public DailySchedule(DayOfWeek day, List<TimeSlot> timeSlots) {
         if (day == null) throw new IllegalArgumentException("Day is required");
 
-        // Validate non-overlapping intervals
+        // Validate non-overlapping timeSlots
         for (int i = 0; i < timeSlots.size(); i++) {
             for (int j = i + 1; j < timeSlots.size(); j++) {
                 if (timeSlots.get(i).overlapsWith(timeSlots.get(j))) {
-                    throw new IllegalArgumentException("Intervals cannot overlap");
+                    throw new IllegalArgumentException("TimeSlots cannot overlap");
                 }
             }
         }

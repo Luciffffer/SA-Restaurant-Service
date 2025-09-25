@@ -10,4 +10,8 @@ public record DishId(
     public DishId {
         Assert.notNull(value, "DishId must not be null");
     }
+
+    public static DishId create() {
+        return new DishId(UUID.randomUUID());
+    }
 }
