@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.domain.schedule;
+package be.kdg.sa.restaurantservice.domain.restaurant.schedule;
 
 import java.time.DayOfWeek;
 import java.time.LocalTime;

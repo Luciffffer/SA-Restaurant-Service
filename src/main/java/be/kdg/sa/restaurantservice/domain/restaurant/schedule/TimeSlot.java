@@ -1,17 +1,18 @@
-package be.kdg.sa.restaurantservice.domain.schedule;
+package be.kdg.sa.restaurantservice.domain.restaurant.schedule;
 
-import lombok.Getter;
+import org.jmolecules.ddd.annotation.ValueObject;
 
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
-public record OpeningInterval(LocalTime open, LocalTime close) implements Schedulable {
-    public OpeningInterval {
+@ValueObject
+public record TimeSlot(LocalTime open, LocalTime close) implements Schedulable {
+    public TimeSlot {
         if (open == null || close == null) throw new IllegalArgumentException("Times cannot be null");
         if (!open.isBefore(close)) throw new IllegalArgumentException("Open time must be before close time");
     }
 
-    public boolean overlapsWith(OpeningInterval other) {
+    public boolean overlapsWith(TimeSlot other) {
         return this.open.isBefore(other.close) && other.open.isBefore(this.close);
     }
 
