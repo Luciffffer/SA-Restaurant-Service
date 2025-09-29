@@ -1,7 +1,7 @@
 # Zelfreflectie 1
 ## Pre coaching
 
-### Geschatte Progress (in procent): 25%
+### Geschatte Progress (in procent): 27%
 
 ### Status
 
