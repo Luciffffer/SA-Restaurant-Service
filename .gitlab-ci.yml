@@ -2,6 +2,7 @@ build-job:
   stage: build
   image: gradle:8.5-jdk21
   script:
+    - chmod +x gradlew
     - echo "Building the project..."
     - ./gradlew build assemble --no-daemon
   artifacts:
