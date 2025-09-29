@@ -14,21 +14,18 @@ public class Dish {
     private DishVersion published;
     private DishVersion draft;
 
-    private DishStatus status;
-    private LocalDateTime scheduledPublishTime;
+    private boolean outOfStock;
 
     public Dish(
             final DishId id,
             final DishVersion published,
             final DishVersion draft,
-            final DishStatus status,
-            final LocalDateTime scheduledPublishTime
+            final boolean outOfStock
     ) {
         this.id = id;
         this.published = published;
         this.draft = draft;
-        this.status = status;
-        this.scheduledPublishTime = scheduledPublishTime;
+        this.outOfStock = outOfStock;
     }
 
     public static Dish create(
@@ -42,8 +39,7 @@ public class Dish {
                 id,
                 null,
                 new DishVersion(name, description, imageUrl, price),
-                DishStatus.UNPUBLISHED,
-                null
+                false
         );
     }
 
@@ -61,12 +57,44 @@ public class Dish {
         return draft;
     }
 
-    public DishStatus getStatus() {
-        return status;
+    public boolean isOutOfStock() {
+        return outOfStock;
     }
 
-    public LocalDateTime getScheduledPublishTime() {
-        return scheduledPublishTime;
+    public boolean isSchedulable() {
+        return this.draft != null;
+    }
+
+    // Setters / Updaters
+
+    public void publish() {
+        if (this.draft == null) {
+            return;
+        }
+        this.published = this.draft;
+        this.draft = null;
+    }
+
+    public void unpublish() {
+        if (this.draft == null) {
+            this.draft = this.published;
+        }
+        this.published = null;
+    }
+
+    public void reviseDraft(
+            final String name,
+            final String description,
+            final String imageUrl,
+            final Money price
+    ) {
+        this.draft = new DishVersion(name, description, imageUrl, price);
+    }
+
+    public void markOutOfStock(
+            final boolean outOfStock
+    ) {
+        this.outOfStock = outOfStock;
     }
 
 }

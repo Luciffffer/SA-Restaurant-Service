@@ -1,10 +1,10 @@
-package be.kdg.sa.restaurantservice.infrastructure.restaurant;
+package be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant;
 
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
-import be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa.JpaRestaurantEntity;
-import be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa.JpaRestaurantRepository;
+import be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant.jpa.JpaRestaurantEntity;
+import be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant.jpa.JpaRestaurantRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;

@@ -1,8 +1,7 @@
-package be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa;
+package be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant.jpa;
 
 import be.kdg.sa.restaurantservice.domain.restaurant.*;
 import jakarta.persistence.*;
-import org.springframework.cglib.core.Local;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -15,11 +14,8 @@ public class JpaDishEntity {
     @Id
     private UUID id;
 
-    @Enumerated(EnumType.STRING)
-    private DishStatus dishStatus;
-
-    @Column(name = "scheduled_publish_time")
-    private LocalDateTime scheduledPublishTime;
+    @Column(name = "out_of_stock")
+    private boolean outOfStock;
 
     @ManyToOne
     private JpaRestaurantEntity restaurant;
@@ -57,8 +53,7 @@ public class JpaDishEntity {
 
     public JpaDishEntity(
             UUID id,
-            DishStatus dishStatus,
-            LocalDateTime scheduledPublishTime,
+            boolean outOfStock,
             String draftName,
             String draftDescription,
             String draftImageUrl,
@@ -69,8 +64,7 @@ public class JpaDishEntity {
             BigDecimal publishedPrice
     ) {
         this.id = id;
-        this.dishStatus = dishStatus;
-        this.scheduledPublishTime = scheduledPublishTime;
+        this.outOfStock = outOfStock;
         this.draftName = draftName;
         this.draftDescription = draftDescription;
         this.draftImageUrl = draftImageUrl;
@@ -97,8 +91,7 @@ public class JpaDishEntity {
 
         return new JpaDishEntity(
                 dish.getId().value(),
-                dish.getStatus(),
-                dish.getScheduledPublishTime(),
+                dish.isOutOfStock(),
 
                 draft != null ? draft.name() : null,
                 draft != null ? draft.description() : null,
@@ -132,8 +125,7 @@ public class JpaDishEntity {
                 new DishId(this.id),
                 published,
                 draft,
-                this.dishStatus,
-                this.scheduledPublishTime
+                outOfStock
         );
     }
 

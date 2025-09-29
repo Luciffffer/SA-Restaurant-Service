@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.domain.restaurant;
 
+import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;
@@ -58,6 +59,15 @@ public class Restaurant {
 
     // Methods to manage menu (add, update, remove dishes) can be added here
 
+    public Dish findDishById(
+            final DishId dishId
+    ) {
+        return menu.stream()
+                .filter(dish -> dish.getId().equals(dishId))
+                .findFirst()
+                .orElseThrow(() -> new NotFoundException("Dish with id " + dishId.value() + " not found in restaurant " + id.value()));
+    }
+
     public Dish addDish(
             final String name,
             final String description,
@@ -72,6 +82,60 @@ public class Restaurant {
                 price
         );
         this.menu.add(dish);
+        return dish;
+    }
+
+    public Dish publishDish(
+            final DishId dishId
+    ) {
+        var dish = findDishById(dishId);
+        dish.publish();
+        return dish;
+    }
+
+    public Dish unpublishDish(
+            final DishId dishId
+    ) {
+        var dish = findDishById(dishId);
+        dish.unpublish();
+        return dish;
+    }
+
+    public void publishDishes(final List<DishId> dishIds) {
+        for (var dishId : dishIds) {
+            var dish = findDishById(dishId);
+            dish.publish();
+        }
+    }
+
+    public void publishAllDishes() {
+        for (var dish : menu) {
+            dish.publish();
+        }
+    }
+
+    public Dish reviseDishDraft(
+            final DishId dishId,
+            final String name,
+            final String description,
+            final String imageUrl,
+            final Money price
+    ) {
+        var dish = findDishById(dishId);
+        dish.reviseDraft(
+                name,
+                description,
+                imageUrl,
+                price
+        );
+        return dish;
+    }
+
+    public Dish markDishOutOfStock(
+            final DishId dishId,
+            final boolean outOfStock) {
+        var dish = findDishById(dishId);
+        dish.markOutOfStock(outOfStock);
         return dish;
     }
 

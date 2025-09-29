@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.api.dto;
+package be.kdg.sa.restaurantservice.api.restaurant.dto;
 
 import be.kdg.sa.restaurantservice.domain.Address;
 import jakarta.validation.constraints.NotBlank;

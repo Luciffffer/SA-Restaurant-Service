@@ -11,5 +11,4 @@ public interface EntityRepository<T, ID> {
     List<T> findAll();
     void save(T entity);
     void delete(T entity);
-
 }

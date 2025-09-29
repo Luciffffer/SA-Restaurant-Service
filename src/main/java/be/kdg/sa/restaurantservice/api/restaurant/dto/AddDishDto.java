@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.api.dto;
+package be.kdg.sa.restaurantservice.api.restaurant.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;

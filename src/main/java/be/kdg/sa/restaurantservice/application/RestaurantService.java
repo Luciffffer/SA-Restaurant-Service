@@ -1,8 +1,8 @@
 package be.kdg.sa.restaurantservice.application;
 
-import be.kdg.sa.restaurantservice.api.dto.AddDishDto;
-import be.kdg.sa.restaurantservice.api.dto.RestaurantDto;
-import be.kdg.sa.restaurantservice.api.dto.TimeSlotDto;
+import be.kdg.sa.restaurantservice.api.restaurant.dto.AddDishDto;
+import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
+import be.kdg.sa.restaurantservice.api.restaurant.dto.TimeSlotDto;
 import be.kdg.sa.restaurantservice.domain.Address;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.restaurant.*;
@@ -15,7 +15,6 @@ import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -82,6 +81,68 @@ public class RestaurantService {
                 dishDto.description(),
                 dishDto.imageUrl(),
                 new Money(BigDecimal.valueOf(dishDto.price()))
+        );
+        restaurants.save(restaurant);
+        return dish;
+    }
+
+    // UPDATE
+
+    public Dish reviseDishDraft(
+            final UUID restaurantId,
+            final UUID dishId,
+            final AddDishDto dishDto
+    ) {
+        var restaurant = getById(new RestaurantId(restaurantId));
+        var dish = restaurant.reviseDishDraft(
+                new DishId(dishId),
+                dishDto.name(),
+                dishDto.description(),
+                dishDto.imageUrl(),
+                new Money(BigDecimal.valueOf(dishDto.price()))
+        );
+        restaurants.save(restaurant);
+        return dish;
+    }
+
+    public Dish publishDish(
+            final UUID restaurantId,
+            final UUID dishId
+    ) {
+        var restaurant = getById(new RestaurantId(restaurantId));
+        var dish = restaurant.publishDish(new DishId(dishId));
+        restaurants.save(restaurant);
+        return dish;
+    }
+
+    public Dish unpublishDish(
+            final UUID restaurantId,
+            final UUID dishId
+    ) {
+        var restaurant = getById(new RestaurantId(restaurantId));
+        var dish = restaurant.unpublishDish(new DishId(dishId));
+        restaurants.save(restaurant);
+        return dish;
+    }
+
+    public Restaurant publishAllDishes(
+            final UUID restaurantId
+    ) {
+        var restaurant = getById(new RestaurantId(restaurantId));
+        restaurant.publishAllDishes();
+        restaurants.save(restaurant);
+        return restaurant;
+    }
+
+    public Dish markDishOutOfStock(
+            final UUID restaurantId,
+            final UUID dishId,
+            final boolean outOfStock
+    ) {
+        var restaurant = getById(new RestaurantId(restaurantId));
+        var dish = restaurant.markDishOutOfStock(
+                new DishId(dishId),
+                outOfStock
         );
         restaurants.save(restaurant);
         return dish;
