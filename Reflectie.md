@@ -36,6 +36,7 @@ Kwaliteit is iets waar wij ons enorm hard op focussen. Daarom proberen we van he
 
 We hebben ook gekozen voor een pipeline met een build & test stage te testen bij de order service. Dit zorgt ervoor dat het niet meer mogelijk is om code die niet build, of met falende tests naar de main branch te mergen. In de toekomst willen we dit ook aan de andere services toevoegen.
 
+
 ### Vragen
 
 - Is het de bedoeling dat we zelf issues toevoegen op GitLab buiten de user stories die we gekregen hebben?
