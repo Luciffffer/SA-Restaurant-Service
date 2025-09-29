@@ -1,0 +1,118 @@
+package be.kdg.sa.restaurantservice.api.restaurant;
+
+import be.kdg.sa.restaurantservice.api.restaurant.dto.AddDishDto;
+import be.kdg.sa.restaurantservice.api.restaurant.dto.DishDto;
+import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDishesResponse;
+import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
+import be.kdg.sa.restaurantservice.application.RestaurantService;
+import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/restaurants")
+public class RestaurantRestController {
+
+    private final RestaurantService restaurants;
+
+    public RestaurantRestController(final RestaurantService restaurants) {
+        this.restaurants = restaurants;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<RestaurantDto>> getAll() {
+        List<RestaurantDto> restaurants = this.restaurants.getAll()
+                .stream()
+                .map(RestaurantDto::from)
+                .toList();
+        return ResponseEntity.ok(restaurants);
+    }
+
+    @PostMapping
+    public ResponseEntity<RestaurantDto> add(@Valid @RequestBody RestaurantDto restaurantDto) {
+        var restaurant = restaurants.add(restaurantDto);
+        return ResponseEntity.ok(RestaurantDto.from(restaurant));
+    }
+
+    // Dishes
+
+    @GetMapping("/{restaurantId}/dishes")
+    public ResponseEntity<RestaurantDishesResponse> getDishes(
+            @PathVariable UUID restaurantId
+    ) {
+        var restaurant = restaurants.getById(new RestaurantId(restaurantId));
+        return ResponseEntity.ok(RestaurantDishesResponse.from(restaurant));
+    }
+
+    @PostMapping("/{restaurantId}/dishes")
+    public ResponseEntity<DishDto> addDish(
+            @PathVariable UUID restaurantId,
+            @Valid @RequestBody AddDishDto dishDto
+    ) {
+        var dish = restaurants.addDish(restaurantId, dishDto);
+        return ResponseEntity.ok(DishDto.from(dish));
+    }
+
+    @PatchMapping("/{restaurantId}/dishes/{dishId}/draft")
+    public ResponseEntity<DishDto> updateDish(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID dishId,
+            @Valid @RequestBody AddDishDto dishDto
+    ) {
+        var dish = restaurants.reviseDishDraft(
+                restaurantId,
+                dishId,
+                dishDto
+        );
+        return ResponseEntity.ok(DishDto.from(dish));
+    }
+
+    @PostMapping("/{restaurantId}/dishes/{dishId}/publish")
+    public ResponseEntity<DishDto> publishDish(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID dishId
+    ) {
+        var dish = restaurants.publishDish(restaurantId, dishId);
+        return ResponseEntity.ok(DishDto.from(dish));
+    }
+
+    @PostMapping("/{restaurantId}/dishes/{dishId}/unpublish")
+    public ResponseEntity<DishDto> unpublishDish(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID dishId
+    ) {
+        var dish = restaurants.unpublishDish(restaurantId, dishId);
+        return ResponseEntity.ok(DishDto.from(dish));
+    }
+
+    @PostMapping("/{restaurantId}/dishes/publish-all")
+    public ResponseEntity<RestaurantDishesResponse> publishAllDishes(
+            @PathVariable UUID restaurantId
+    ) {
+        var restaurant = restaurants.publishAllDishes(restaurantId);
+        return ResponseEntity.ok(RestaurantDishesResponse.from(restaurant));
+    }
+
+    @PostMapping("/{restaurantId}/dishes/{dishId}/out-of-stock")
+    public ResponseEntity<DishDto> markDishOutOfStock(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID dishId
+    ) {
+        var dish = restaurants.markDishOutOfStock(restaurantId, dishId, true);
+        return ResponseEntity.ok(DishDto.from(dish));
+    }
+
+    @PostMapping("/{restaurantId}/dishes/{dishId}/back-in-stock")
+    public ResponseEntity<DishDto> markDishBackInStock(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID dishId
+    ) {
+        var dish = restaurants.markDishOutOfStock(restaurantId, dishId, false);
+        return ResponseEntity.ok(DishDto.from(dish));
+    }
+
+}

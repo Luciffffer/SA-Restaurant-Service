@@ -1,6 +1,6 @@
-package be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa;
+package be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant.jpa;
 
-import be.kdg.sa.restaurantservice.domain.Address;
+import be.kdg.sa.restaurantservice.domain.restaurant.Address;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 

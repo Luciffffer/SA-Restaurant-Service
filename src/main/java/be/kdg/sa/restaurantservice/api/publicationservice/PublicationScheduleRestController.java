@@ -1,0 +1,37 @@
+package be.kdg.sa.restaurantservice.api.publicationservice;
+
+import be.kdg.sa.restaurantservice.api.publicationservice.dto.PublicationScheduleDto;
+import be.kdg.sa.restaurantservice.application.PublicationScheduleService;
+import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
+// Although PublicationSchedule is a different aggregate than Restaurant, we nest the endpoints
+// because PublicationSchedules are always linked to a Restaurant.
+
+@RestController
+@RequestMapping("/api/restaurants/{restaurantId}/publication-schedules")
+public class PublicationScheduleRestController {
+
+    private final PublicationScheduleService publicationSchedules;
+
+    public PublicationScheduleRestController(PublicationScheduleService publicationSchedules) {
+        this.publicationSchedules = publicationSchedules;
+    }
+
+    @PostMapping
+    public ResponseEntity<PublicationScheduleDto> add(
+            @PathVariable("restaurantId") UUID restaurantId,
+            @Valid @RequestBody PublicationScheduleDto dto
+    ) {
+        var schedule = publicationSchedules.add(
+                new RestaurantId(restaurantId),
+                dto
+        );
+        return ResponseEntity.ok(PublicationScheduleDto.from(schedule));
+    }
+
+}

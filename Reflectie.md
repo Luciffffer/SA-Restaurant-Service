@@ -1,0 +1,44 @@
+# Zelfreflectie 1
+## Pre coaching
+
+### Geschatte Progress (in procent): 27%
+
+### Status
+
+Aan het begin verliep het werk wat langzaam vanwege de vele voorbereidende taken en het beperkte aantal infosessies. Inmiddels, nu de basis (“foundation”) is gelegd, verloopt de ontwikkeling veel sneller.
+
+We zijn nog niet lang bezig met de daadwerkelijke user stories. In de eerste anderhalve week lag de focus vooral op het opzetten van het project en het domeinmodel. Tim werkte voornamelijk aan de Restaurant Service en het domein van Delivery Service, terwijl Nichola zich richtte op het grotere Order Service-project.
+
+Gelukkig zijn we inmiddels overgeschakeld naar het werken aan user stories en hebben we al een aantal redelijk afgerond (voor zover mogelijk).
+
+### Stories
+
+- **US24:**  
+  
+  _Als KDG wil ik bestellingen automatisch laten weigeren na vijf minuten zonder beslissing._
+
+  **Vraag:**  
+  
+  Vindt u de keuze om hier met `@Scheduled` te werken goed, of wilt u liever dat we gebruik maken van bijvoorbeeld events?
+
+
+- **US8:**
+  
+  _Als eigenaar wil ik wijzigingen kunnen inplannen zodat ze samen op een gekozen tijdstip live gaan._
+
+  **Vraag:**
+
+  Ik heb het `PublicationSchedule`-object geïmplementeerd als aparte aggregate root. Dit leek me volgens DDD de juiste keuze, zodat het een eigen lifecycle heeft en in een iets andere context geplaatst kan worden. De implementatie is nog niet volledig; zou u willen beoordelen of dit de juiste aanpak is?
+
+### Quality
+
+Kwaliteit is iets waar wij ons enorm hard op focussen. Daarom proberen we van het begin dingen al zo goed mogelijk uit te werken volgens de SOLID principes. Omdat we nog moeten zien hoe dat we communicatie tussen verschillende services moeten implementeren staan de issues die "voorlopig" klaar zijn op **review** op GitLab. 
+
+We hebben ook gekozen voor een pipeline met een build & test stage te testen bij de order service. Dit zorgt ervoor dat het niet meer mogelijk is om code die niet build, of met falende tests naar de main branch te mergen. In de toekomst willen we dit ook aan de andere services toevoegen.
+
+
+### Vragen
+
+- Is het de bedoeling dat we zelf issues toevoegen op GitLab buiten de user stories die we gekregen hebben?
+- Zit de package structuur in de projecten goed?
+- Volgens wat ik vind mag je in een application service repositories van meerdere aggregates gebruiken, maar ik wil het graag nog is navragen. Is dit correct?

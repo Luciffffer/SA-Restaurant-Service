@@ -1,0 +1,41 @@
+### Get Restaurants
+
+GET http://localhost:8080/api/restaurants
+accept: application/json
+
+### Create Restaurant
+
+POST http://localhost:8080/api/restaurants
+Content-Type: application/json
+
+{
+  "name": "Burger King",
+  "logoUrl": "https://logo.test/test",
+  "contactEmail": "help@burgerking.com",
+  "type": "0",
+  "address": {
+    "street": "antwerpenstraat",
+    "number": "128",
+    "city": "Antwerp",
+    "postalCode": "6969",
+    "country": "Belgium"
+  },
+  "schedule": {
+    "tuesday": [
+      {
+        "open": "09:00",
+        "close": "12:00"
+      },
+      {
+        "open": "13:00",
+        "close": "18:00"
+      }
+    ],
+    "monday": [
+      {
+        "open": "09:30",
+        "close": "17:00"
+      }
+    ]
+  }
+}

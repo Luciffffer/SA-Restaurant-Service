@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa;
+package be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant.jpa;
 
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
@@ -19,6 +19,9 @@ public class JpaRestaurantEntity {
 
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<JpaTimeSlotEntity> timeSlots;
+
+    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<JpaDishEntity> dishes;
 
     protected JpaRestaurantEntity() {} // For JPA
 
@@ -43,6 +46,11 @@ public class JpaRestaurantEntity {
         timeSlots.forEach(timeSlot -> timeSlot.setRestaurant(this));
     }
 
+    public void setDishes(List<JpaDishEntity> dishes) {
+        this.dishes = dishes;
+        dishes.forEach(dish -> dish.setRestaurant(this));
+    }
+
     // Mapping methods
 
     public static JpaRestaurantEntity fromDomain(Restaurant restaurant) {
@@ -56,7 +64,12 @@ public class JpaRestaurantEntity {
         var timeSlots = JpaTimeSlotEntity.fromDomain(
                 restaurant.getWeeklySchedule(), restaurant.getId().value());
 
+        var dishes = restaurant.getMenu().stream()
+                .map(JpaDishEntity::fromDomain)
+                .toList();
+
         entity.setTimeSlots(timeSlots);
+        entity.setDishes(dishes);
         return entity;
     }
 
@@ -64,7 +77,10 @@ public class JpaRestaurantEntity {
         var restaurant = new Restaurant(
                 new RestaurantId(this.id),
                 this.info.toDomain(),
-                JpaTimeSlotEntity.toDomain(this.timeSlots)
+                JpaTimeSlotEntity.toDomain(this.timeSlots),
+                this.dishes.stream()
+                        .map(JpaDishEntity::toDomain)
+                        .toList()
         );
 
         return restaurant;

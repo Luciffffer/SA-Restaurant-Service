@@ -1,9 +1,11 @@
 package be.kdg.sa.restaurantservice.domain.restaurant;
 
+import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @AggregateRoot
@@ -22,9 +24,19 @@ public class Restaurant {
             RestaurantInfo info,
             WeeklySchedule weeklySchedule
     ) {
+        this(id, info, weeklySchedule, new ArrayList<>());
+    }
+
+    public Restaurant(
+            RestaurantId id,
+            RestaurantInfo info,
+            WeeklySchedule weeklySchedule,
+            List<Dish> menu
+    ) {
         this.id = id;
         this.info = info;
         this.weeklySchedule = weeklySchedule;
+        this.menu = menu != null ? new ArrayList<>(menu) : new ArrayList<>();
     }
 
     // Getters
@@ -39,6 +51,92 @@ public class Restaurant {
 
     public WeeklySchedule getWeeklySchedule() {
         return weeklySchedule;
+    }
+
+    public List<Dish> getMenu() {
+        return menu;
+    }
+
+    // Methods to manage menu (add, update, remove dishes) can be added here
+
+    public Dish findDishById(
+            final DishId dishId
+    ) {
+        return menu.stream()
+                .filter(dish -> dish.getId().equals(dishId))
+                .findFirst()
+                .orElseThrow(() -> new NotFoundException("Dish with id " + dishId.value() + " not found in restaurant " + id.value()));
+    }
+
+    public Dish addDish(
+            final String name,
+            final String description,
+            final String imageUrl,
+            final Money price
+    ) {
+        var dish = Dish.create(
+                DishId.create(),
+                name,
+                description,
+                imageUrl,
+                price
+        );
+        this.menu.add(dish);
+        return dish;
+    }
+
+    public Dish publishDish(
+            final DishId dishId
+    ) {
+        var dish = findDishById(dishId);
+        dish.publish();
+        return dish;
+    }
+
+    public Dish unpublishDish(
+            final DishId dishId
+    ) {
+        var dish = findDishById(dishId);
+        dish.unpublish();
+        return dish;
+    }
+
+    public void publishDishes(final List<DishId> dishIds) {
+        for (var dishId : dishIds) {
+            var dish = findDishById(dishId);
+            dish.publish();
+        }
+    }
+
+    public void publishAllDishes() {
+        for (var dish : menu) {
+            dish.publish();
+        }
+    }
+
+    public Dish reviseDishDraft(
+            final DishId dishId,
+            final String name,
+            final String description,
+            final String imageUrl,
+            final Money price
+    ) {
+        var dish = findDishById(dishId);
+        dish.reviseDraft(
+                name,
+                description,
+                imageUrl,
+                price
+        );
+        return dish;
+    }
+
+    public Dish markDishOutOfStock(
+            final DishId dishId,
+            final boolean outOfStock) {
+        var dish = findDishById(dishId);
+        dish.markOutOfStock(outOfStock);
+        return dish;
     }
 
 }

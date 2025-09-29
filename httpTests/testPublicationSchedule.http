@@ -1,0 +1,14 @@
+@restaurantId = da1927a4-787b-4ac7-b2a9-6fbf0bef59e8
+@dishId = f883fd54-7773-436e-971d-a2425ba54fb5
+
+### Create Publication Schedule
+
+POST http://localhost:8080/api/restaurants/{{restaurantId}}/publication-schedules
+Content-Type: application/json
+
+{
+    "dishIds": [
+        "{{dishId}}"
+    ],
+    "publishAt": "2025-09-29T05:04:18"
+}
