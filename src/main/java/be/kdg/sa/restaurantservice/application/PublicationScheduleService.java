@@ -28,11 +28,13 @@ public class PublicationScheduleService {
         this.restaurants = restaurants;
     }
 
+    // ADD
+
     public PublicationSchedule add(
         RestaurantId restaurantId,
         PublicationScheduleDto publicationScheduleDto
     ) {
-        // Quite a lot of orchestration. Maybe move to a domain service?
+        // Quite a lot of orchestration. Maybe move to a domain service later on?
 
         var restaurant = restaurants.findById(restaurantId)
                 .orElseThrow(() -> new NotFoundException("Restaurant with id " + restaurantId.value() + " not found"));
@@ -52,7 +54,7 @@ public class PublicationScheduleService {
                 var oldSchedule = existing.get();
                 oldSchedule.removeDish(new DishId(dishId));
                 if (oldSchedule.isEmpty()) {
-                    publicationSchedules.delete(oldSchedule);
+                    publicationSchedules.delete(oldSchedule); // Rule 3: delete empty schedules
                 } else {
                     publicationSchedules.save(oldSchedule);
                 }

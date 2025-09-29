@@ -3,7 +3,7 @@ package be.kdg.sa.restaurantservice.application;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.AddDishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.TimeSlotDto;
-import be.kdg.sa.restaurantservice.domain.Address;
+import be.kdg.sa.restaurantservice.domain.restaurant.Address;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.restaurant.*;
 import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;

@@ -1,6 +1,6 @@
 package be.kdg.sa.restaurantservice.api.restaurant.dto;
 
-import be.kdg.sa.restaurantservice.domain.Address;
+import be.kdg.sa.restaurantservice.domain.restaurant.Address;
 import jakarta.validation.constraints.NotBlank;
 
 public record AddressDto(
