@@ -34,6 +34,12 @@ public class ErrorHandling {
         return ResponseEntity.status(400).body(errorResponse);
     }
 
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalStateException(final IllegalStateException ex) {
+        ErrorResponse errorResponse = new ErrorResponse(ex.getMessage());
+        return ResponseEntity.status(409).body(errorResponse);
+    }
+
     public record ErrorResponse(
             String message
     ) { }

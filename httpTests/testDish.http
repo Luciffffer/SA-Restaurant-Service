@@ -1,0 +1,60 @@
+@restaurantId = da1927a4-787b-4ac7-b2a9-6fbf0bef59e8
+
+### Get Dishes
+
+GET http://localhost:8080/api/restaurants/{{restaurantId}}/dishes
+accept: application/json
+
+### Create Dish
+
+POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes
+Content-Type: application/json
+
+{
+  "name": "test",
+  "description": "Obama loves this dish!!!!",
+  "imageUrl": "https://image.com/image",
+  "price": 24.99
+}
+
+
+### Dish Variable
+
+@dishId = f883fd54-7773-436e-971d-a2425ba54fb5
+
+### Publish Dish
+
+POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/publish
+Content-Type: application/json
+
+### Revise Draft
+
+PATCH http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/draft
+Content-Type: application/json
+
+{
+  "name": "Revised Dish Draft",
+  "description": "This Dish's draft has been revised",
+  "imageUrl": "https://image.com/image",
+  "price": 24.99
+}
+
+### Unpublish Dish
+
+POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/unpublish
+Content-Type: application/json
+
+### Mark Dish Out of Stock
+
+POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/out-of-stock
+Content-Type: application/json
+
+### Mark Dish In Stock
+
+POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/back-in-stock
+Content-Type: application/json
+
+### Publish All Dishes
+
+POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/publish-all
+Content-Type: application/json
