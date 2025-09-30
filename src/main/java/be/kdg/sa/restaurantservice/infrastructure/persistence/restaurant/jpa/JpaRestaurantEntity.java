@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant.jpa;
 
+import be.kdg.sa.restaurantservice.domain.restaurant.ManualOperationState;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
@@ -14,6 +15,10 @@ public class JpaRestaurantEntity {
     @Id
     private UUID id;
 
+    @Column(name = "manual_operation_state", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private ManualOperationState manualOperationState;
+
     @Embedded
     private JpaRestaurantInfoEmbeddable info;
 
@@ -27,10 +32,12 @@ public class JpaRestaurantEntity {
 
     public JpaRestaurantEntity(
             UUID id,
-            JpaRestaurantInfoEmbeddable info
+            JpaRestaurantInfoEmbeddable info,
+            ManualOperationState manualOperationState
     ) {
         this.id = id;
         this.info = info;
+        this.manualOperationState = manualOperationState;
     }
 
     // Getters
@@ -58,7 +65,8 @@ public class JpaRestaurantEntity {
 
         var entity = new JpaRestaurantEntity(
                 restaurant.getId().value(),
-                info
+                info,
+                restaurant.getManualOperationState()
         );
 
         var timeSlots = JpaTimeSlotEntity.fromDomain(
@@ -74,16 +82,15 @@ public class JpaRestaurantEntity {
     }
 
     public Restaurant toDomain() {
-        var restaurant = new Restaurant(
+        return new Restaurant(
                 new RestaurantId(this.id),
                 this.info.toDomain(),
                 JpaTimeSlotEntity.toDomain(this.timeSlots),
                 this.dishes.stream()
                         .map(JpaDishEntity::toDomain)
-                        .toList()
+                        .toList(),
+                this.manualOperationState
         );
-
-        return restaurant;
     }
 
 }

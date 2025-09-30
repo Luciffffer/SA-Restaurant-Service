@@ -88,6 +88,27 @@ public class RestaurantService {
 
     // UPDATE
 
+    public Restaurant overrideToOpen(final RestaurantId id) {
+        var restaurant = getById(id);
+        restaurant.overrideToOpen();
+        restaurants.save(restaurant);
+        return restaurant;
+    }
+
+    public Restaurant overrideToClose(final RestaurantId id) {
+        var restaurant = getById(id);
+        restaurant.overrideToClosed();
+        restaurants.save(restaurant);
+        return restaurant;
+    }
+
+    public Restaurant resetManualOverride(final RestaurantId id) {
+        var restaurant = getById(id);
+        restaurant.resetManualOverride();
+        restaurants.save(restaurant);
+        return restaurant;
+    }
+
     public Dish reviseDishDraft(
             final UUID restaurantId,
             final UUID dishId,
