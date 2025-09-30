@@ -36,6 +36,8 @@ dependencies {
     implementation("org.jmolecules.integrations:jmolecules-starter-ddd:0.29.0")
     testImplementation("org.jmolecules.integrations:jmolecules-starter-test:0.29.0")
     implementation("org.jspecify:jspecify:1.0.0")
+
+    testImplementation("com.h2database:h2")
 }
 
 tasks.withType<Test> {
