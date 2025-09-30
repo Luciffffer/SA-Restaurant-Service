@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,6 +17,7 @@ public class Restaurant {
 
     private RestaurantInfo info;
     private WeeklySchedule weeklySchedule;
+    private ManualOperationState manualOperationState;
 
     private List<Dish> menu;
 
@@ -24,19 +26,21 @@ public class Restaurant {
             RestaurantInfo info,
             WeeklySchedule weeklySchedule
     ) {
-        this(id, info, weeklySchedule, new ArrayList<>());
+        this(id, info, weeklySchedule, new ArrayList<>(), ManualOperationState.AUTOMATIC);
     }
 
     public Restaurant(
             RestaurantId id,
             RestaurantInfo info,
             WeeklySchedule weeklySchedule,
-            List<Dish> menu
+            List<Dish> menu,
+            ManualOperationState manualOperationState
     ) {
         this.id = id;
         this.info = info;
         this.weeklySchedule = weeklySchedule;
         this.menu = menu != null ? new ArrayList<>(menu) : new ArrayList<>();
+        this.manualOperationState = manualOperationState;
     }
 
     // Getters
@@ -55,6 +59,34 @@ public class Restaurant {
 
     public List<Dish> getMenu() {
         return menu;
+    }
+
+    public ManualOperationState getManualOperationState() {
+        return manualOperationState;
+    }
+
+    public boolean isOpen() {
+        var now = LocalDateTime.now();
+
+        return switch (manualOperationState) {
+            case MANUALLY_OPEN -> true;
+            case MANUALLY_CLOSED -> false;
+            case AUTOMATIC -> weeklySchedule.isOpenAt(now.getDayOfWeek(), now.toLocalTime());
+        };
+    }
+
+    // Setters / Updaters
+
+    public void overrideToOpen() {
+        this.manualOperationState = ManualOperationState.MANUALLY_OPEN;
+    }
+
+    public void overrideToClosed() {
+        this.manualOperationState = ManualOperationState.MANUALLY_CLOSED;
+    }
+
+    public void resetManualOverride() {
+        this.manualOperationState = ManualOperationState.AUTOMATIC;
     }
 
     // Methods to manage menu (add, update, remove dishes) can be added here

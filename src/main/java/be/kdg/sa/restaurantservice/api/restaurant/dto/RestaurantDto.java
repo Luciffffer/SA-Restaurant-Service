@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.api.restaurant.dto;
 
+import be.kdg.sa.restaurantservice.domain.restaurant.ManualOperationState;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
 import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
@@ -36,6 +37,10 @@ public record RestaurantDto(
         @Valid
         AddressDto address,
 
+        boolean isOpen,
+
+        ManualOperationState manualOperationState,
+
         @Valid
         Map<DayOfWeek, List<TimeSlotDto>> schedule
 ) {
@@ -47,6 +52,8 @@ public record RestaurantDto(
                 restaurant.getInfo().contactEmail(),
                 restaurant.getInfo().type(),
                 AddressDto.from(restaurant.getInfo().address()),
+                restaurant.isOpen(),
+                restaurant.getManualOperationState(),
                 convertScheduleToDto(restaurant.getWeeklySchedule())
         );
     }

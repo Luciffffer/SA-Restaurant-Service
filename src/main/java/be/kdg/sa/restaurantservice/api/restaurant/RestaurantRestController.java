@@ -38,6 +38,30 @@ public class RestaurantRestController {
         return ResponseEntity.ok(RestaurantDto.from(restaurant));
     }
 
+    @PostMapping("/{restaurantId}/manually-open")
+    public ResponseEntity<RestaurantDto> overrideToOpen(
+            @PathVariable UUID restaurantId
+    ) {
+        var restaurant = restaurants.overrideToOpen(new RestaurantId(restaurantId));
+        return ResponseEntity.ok(RestaurantDto.from(restaurant));
+    }
+
+    @PostMapping("/{restaurantId}/manually-close")
+    public ResponseEntity<RestaurantDto> overrideToClose(
+            @PathVariable UUID restaurantId
+    ) {
+        var restaurant = restaurants.overrideToClose(new RestaurantId(restaurantId));
+        return ResponseEntity.ok(RestaurantDto.from(restaurant));
+    }
+
+    @PostMapping("/{restaurantId}/reset-manual-override")
+    public ResponseEntity<RestaurantDto> resetManualOverride(
+            @PathVariable UUID restaurantId
+    ) {
+        var restaurant = restaurants.resetManualOverride(new RestaurantId(restaurantId));
+        return ResponseEntity.ok(RestaurantDto.from(restaurant));
+    }
+
     // Dishes
 
     @GetMapping("/{restaurantId}/dishes")
