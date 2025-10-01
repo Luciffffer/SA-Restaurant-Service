@@ -1,11 +1,11 @@
 ### Get Restaurants
 
-GET http://localhost:8080/api/restaurants
+GET http://localhost:8081/api/restaurants
 accept: application/json
 
 ### Create Restaurant
 
-POST http://localhost:8080/api/restaurants
+POST http://localhost:8081/api/restaurants
 Content-Type: application/json
 
 {
@@ -47,12 +47,12 @@ Content-Type: application/json
 
 ### Manually close restaurant
 
-POST http://localhost:8080/api/restaurants/{{restaurantId}}/manually-close
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/manually-close
 
 ### Manually open restaurant
 
-POST http://localhost:8080/api/restaurants/{{restaurantId}}/manually-open
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/manually-open
 
 ### Reset manual status
 
-POST http://localhost:8080/api/restaurants/{{restaurantId}}/reset-manual-override
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/reset-manual-override
