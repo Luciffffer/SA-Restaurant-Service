@@ -14,6 +14,9 @@ public class JpaRestaurantInfoEmbeddable {
     private String logoUrl;
 
     @Column(nullable = false)
+    private String coverImageUrl;
+
+    @Column(nullable = false)
     private String contactEmail;
 
     @Column(nullable = false)
@@ -28,12 +31,14 @@ public class JpaRestaurantInfoEmbeddable {
     public JpaRestaurantInfoEmbeddable(
             String name,
             String logoUrl,
+            String coverImageUrl,
             String contactEmail,
             RestaurantType type,
             JpaAddressEmbeddable address
     ) {
         this.name = name;
         this.logoUrl = logoUrl;
+        this.coverImageUrl = coverImageUrl;
         this.contactEmail = contactEmail;
         this.type = type;
         this.address = address;
@@ -46,6 +51,7 @@ public class JpaRestaurantInfoEmbeddable {
                 .setContactEmail(this.contactEmail)
                 .setType(this.type)
                 .setAddress(this.address.toDomain())
+                .setCoverImageUrl(this.coverImageUrl)
                 .build();
     }
 
@@ -53,6 +59,7 @@ public class JpaRestaurantInfoEmbeddable {
         return new JpaRestaurantInfoEmbeddable(
                 info.name(),
                 info.logoUrl(),
+                info.coverImageUrl(),
                 info.contactEmail(),
                 info.type(),
                 JpaAddressEmbeddable.fromDomain(info.address())

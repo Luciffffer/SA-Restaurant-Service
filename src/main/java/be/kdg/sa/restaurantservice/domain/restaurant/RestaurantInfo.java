@@ -9,6 +9,7 @@ public record RestaurantInfo(
         Address address,
         String contactEmail,
         String logoUrl,
+        String coverImageUrl,
         RestaurantType type
 ) {
     public static class Builder {
@@ -16,6 +17,7 @@ public record RestaurantInfo(
         private Address address;
         private String contactEmail;
         private String logoUrl;
+        private String coverImageUrl;
         private RestaurantType type;
 
         public Builder setName(String name) {
@@ -43,6 +45,11 @@ public record RestaurantInfo(
             return this;
         }
 
+        public Builder setCoverImageUrl(String coverImageUrl) {
+            this.coverImageUrl = coverImageUrl;
+            return this;
+        }
+
         public RestaurantInfo build() {
             // Validation
             Assert.hasText(name, "Name is required");
@@ -50,8 +57,9 @@ public record RestaurantInfo(
             Assert.hasText(contactEmail, "Contact email is required");
             Assert.notNull(type, "Restaurant type is required");
             Assert.hasText(logoUrl, "Logo url is required");
+            Assert.hasText(coverImageUrl, "Cover image url is required");
 
-            return new RestaurantInfo(name, address, contactEmail, logoUrl, type);
+            return new RestaurantInfo(name, address, contactEmail, logoUrl, coverImageUrl, type);
         }
     }
 }

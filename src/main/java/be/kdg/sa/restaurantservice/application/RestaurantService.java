@@ -57,6 +57,7 @@ public class RestaurantService {
                 .setLogoUrl(restaurantDto.logoUrl())
                 .setType(restaurantDto.type())
                 .setAddress(address)
+                .setCoverImageUrl(restaurantDto.coverImageUrl())
                 .build();
 
         var schedule = convertSchedule(restaurantDto.schedule());

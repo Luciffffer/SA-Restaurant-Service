@@ -12,19 +12,21 @@ INSERT INTO restaurants (
                          number,
                          postal_code,
                          street,
-                         type)
+                         type,
+                         cover_image_url)
 VALUES (
         '11903f08-2582-411d-bf0f-3e6bdd30585f',
         'New York',
         'test@test.com',
         'USA',
-        'https://example.com/logo.png',
+        'https://cdn.produkto.io/photos/2025/05/04/mcdonalds-logo-2006.webp',
         'AUTOMATIC',
         'Delicious Bites',
         '123',
         '10001',
         '5th Avenue',
-        'SNACKBAR');
+        'SNACKBAR',
+        'https://www.mashed.com/img/gallery/16-popular-mcdonalds-menu-items-ranked-upgrade/l-intro-1706118904.jpg');
 
 INSERT INTO restaurant_time_slots (close_time, open_time, restaurant_id, day_of_week)
 VALUES ('22:00', '10:00', '11903f08-2582-411d-bf0f-3e6bdd30585f', 'MONDAY');
@@ -118,19 +120,20 @@ VALUES (
 -- Restaurant 2
 
 INSERT INTO restaurants (
-    id, city, contact_email, country, logo_url, manual_operation_state, name, number, postal_code, street, type
+    id, city, contact_email, country, logo_url, manual_operation_state, name, number, postal_code, street, type, cover_image_url
 ) VALUES (
              '223e4567-e89b-12d3-a456-426614174000',
              'Los Angeles',
              'lafood@example.com',
              'USA',
-             'https://example.com/logo2.png',
+             'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgC2YPEyahBYV0HMFLGtoCv5gim3gBwmN5ig&s',
              'AUTOMATIC',
              'Sunny Eats',
              '456',
              '90001',
              'Sunset Boulevard',
-             'SNACKBAR'
+             'SNACKBAR',
+          'https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,q_auto,w_750/f_auto/los-angeles-food-phptrdDoU'
          );
 
 INSERT INTO restaurant_time_slots (close_time, open_time, restaurant_id, day_of_week)
@@ -163,19 +166,20 @@ INSERT INTO dishes (
 -- Restaurant 3
 
 INSERT INTO restaurants (
-    id, city, contact_email, country, logo_url, manual_operation_state, name, number, postal_code, street, type
+    id, city, contact_email, country, logo_url, manual_operation_state, name, number, postal_code, street, type, cover_image_url
 ) VALUES (
              '323e4567-e89b-12d3-a456-426614174001',
              'Chicago',
              'chicagodeli@example.com',
              'USA',
-             'https://example.com/logo3.png',
+             'https://images.squarespace-cdn.com/content/v1/65c6a98a5fb57879a1854407/5a3173b4-de04-45ec-8251-7cd136ec83a4/IMG_0307.PNG',
              'AUTOMATIC',
              'Windy City Deli',
              '789',
              '60601',
              'Michigan Avenue',
-             'CASUAL_DINING'
+             'CASUAL_DINING',
+          'https://cdn11.bigcommerce.com/s-3xaaslonk2/images/stencil/original/image-manager/og-image-ultimate-combos.jpg'
          );
 
 INSERT INTO restaurant_time_slots (close_time, open_time, restaurant_id, day_of_week)
