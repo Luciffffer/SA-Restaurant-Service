@@ -26,6 +26,9 @@ public record RestaurantDto(
         @Pattern(regexp = "^https?://.*", message = "Logo URL must be a valid HTTP/HTTPS URL")
         String logoUrl,
 
+        @Pattern(regexp = "^https?://.*", message = "Cover image URL must be a valid HTTP/HTTPS URL")
+        String coverImageUrl,
+
         @NotBlank(message = "Contact email is required")
         @Email(message = "Invalid email format")
         String contactEmail,
@@ -49,6 +52,7 @@ public record RestaurantDto(
                 restaurant.getId().value(),
                 restaurant.getInfo().name(),
                 restaurant.getInfo().logoUrl(),
+                restaurant.getInfo().coverImageUrl(),
                 restaurant.getInfo().contactEmail(),
                 restaurant.getInfo().type(),
                 AddressDto.from(restaurant.getInfo().address()),

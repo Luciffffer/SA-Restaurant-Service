@@ -11,6 +11,7 @@ Content-Type: application/json
 {
   "name": "Burger King",
   "logoUrl": "https://logo.test/test",
+  "coverImageUrl": "https://coverimage.test/test",
   "contactEmail": "help@burgerking.com",
   "type": "0",
   "address": {

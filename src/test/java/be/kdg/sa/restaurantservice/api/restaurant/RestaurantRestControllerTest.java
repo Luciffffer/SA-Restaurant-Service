@@ -40,6 +40,7 @@ class RestaurantRestControllerTest {
                 {
                 	"name": "Burger King",
                     "logoUrl": "https://logo.test/test",
+                    "coverImageUrl": "https://cover.test/test",
                     "contactEmail": "help@burgerking.com",
                     "type": "0",
                     "address": {
@@ -80,6 +81,7 @@ class RestaurantRestControllerTest {
                 .andExpect(jsonPath("$.id").isNotEmpty())
                 .andExpect(jsonPath("$.name").value("Burger King"))
                 .andExpect(jsonPath("$.logoUrl").value("https://logo.test/test"))
+                .andExpect(jsonPath("$.coverImageUrl").value("https://cover.test/test"))
                 .andExpect(jsonPath("$.contactEmail").value("help@burgerking.com"))
                 .andExpect(jsonPath("$.type").value("SNACKBAR"))
                 .andExpect(jsonPath("$.address.street").value("Antwerpenstraat"))
@@ -369,6 +371,7 @@ class RestaurantRestControllerTest {
             {
                 "name": "Test Restaurant",
                 "logoUrl": "https://test.com/logo",
+                "coverImageUrl": "https://test.com/cover",
                 "contactEmail": "test@restaurant.com",
                 "type": "0",
                 "address": {
