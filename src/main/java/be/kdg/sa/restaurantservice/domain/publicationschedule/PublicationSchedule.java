@@ -107,4 +107,8 @@ public class PublicationSchedule {
     public String getCancellationReason() {
         return cancellationReason;
     }
+
+    public boolean containsAnyDish(List<DishId> dishIds) {
+        return this.dishIds.stream().anyMatch(dishIds::contains);
+    }
 }
