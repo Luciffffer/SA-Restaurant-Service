@@ -5,6 +5,8 @@ import be.kdg.sa.restaurantservice.api.restaurant.dto.DishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDishesResponse;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.application.RestaurantService;
+import be.kdg.sa.restaurantservice.domain.restaurant.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -30,6 +32,14 @@ public class RestaurantRestController {
                 .map(RestaurantDto::from)
                 .toList();
         return ResponseEntity.ok(restaurants);
+    }
+
+    @GetMapping("/{id}/is-open")
+    public ResponseEntity<Boolean> isOpen(@PathVariable UUID id) {
+        final RestaurantId restaurantId = new RestaurantId(id);
+        final Restaurant restaurant = restaurants.getById(restaurantId);
+
+        return ResponseEntity.ok(restaurant.isOpen());
     }
 
     @PostMapping
@@ -70,6 +80,15 @@ public class RestaurantRestController {
     ) {
         var restaurant = restaurants.getById(new RestaurantId(restaurantId));
         return ResponseEntity.ok(RestaurantDishesResponse.from(restaurant));
+    }
+
+    @GetMapping("/{restaurantId}/dishes/{dishId}")
+    public ResponseEntity<DishDto> getDish(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID dishId) {
+        var restaurant = restaurants.getById(new RestaurantId(restaurantId));
+        var dish = restaurant.findDishById(new DishId(dishId));
+        return ResponseEntity.ok(DishDto.from(dish));
     }
 
     @PostMapping("/{restaurantId}/dishes")

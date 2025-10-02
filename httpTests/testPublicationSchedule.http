@@ -3,7 +3,7 @@
 
 ### Create Publication Schedule
 
-POST http://localhost:8080/api/restaurants/{{restaurantId}}/publication-schedules
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/publication-schedules
 Content-Type: application/json
 
 {

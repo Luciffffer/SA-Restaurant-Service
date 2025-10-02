@@ -1,13 +1,19 @@
-@restaurantId = da1927a4-787b-4ac7-b2a9-6fbf0bef59e8
+@restaurantId = 11903f08-2582-411d-bf0f-3e6bdd30585f
+@dishOfRestaurantId = a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
 ### Get Dishes
 
-GET http://localhost:8080/api/restaurants/{{restaurantId}}/dishes
+GET http://localhost:8081/api/restaurants/{{restaurantId}}/dishes
+accept: application/json
+
+### Get Dish
+
+GET http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishOfRestaurantId}}
 accept: application/json
 
 ### Create Dish
 
-POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes
 Content-Type: application/json
 
 {
@@ -24,12 +30,12 @@ Content-Type: application/json
 
 ### Publish Dish
 
-POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/publish
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/publish
 Content-Type: application/json
 
 ### Revise Draft
 
-PATCH http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/draft
+PATCH http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/draft
 Content-Type: application/json
 
 {
@@ -41,20 +47,20 @@ Content-Type: application/json
 
 ### Unpublish Dish
 
-POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/unpublish
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/unpublish
 Content-Type: application/json
 
 ### Mark Dish Out of Stock
 
-POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/out-of-stock
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/out-of-stock
 Content-Type: application/json
 
 ### Mark Dish In Stock
 
-POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/back-in-stock
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/back-in-stock
 Content-Type: application/json
 
 ### Publish All Dishes
 
-POST http://localhost:8080/api/restaurants/{{restaurantId}}/dishes/publish-all
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/publish-all
 Content-Type: application/json
