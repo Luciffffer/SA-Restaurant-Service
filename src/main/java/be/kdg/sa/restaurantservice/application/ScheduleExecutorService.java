@@ -28,10 +28,14 @@ public class ScheduleExecutorService {
         var restaurant = restaurants.findById(schedule.getRestaurantId())
                 .orElseThrow(() -> new IllegalStateException("Restaurant with id " + schedule.getRestaurantId().value() + " not found"));
 
-        restaurant.publishDishes(schedule.getDishIds());
-        restaurants.save(restaurant);
+        try {
+            restaurant.publishDishes(schedule.getDishIds());
+            schedule.markAsExecuted();
+        } catch (IllegalStateException e) {
+            schedule.cancel(e.getMessage());
+        }
 
-        schedule.markAsExecuted();
+        restaurants.save(restaurant);
         publicationSchedules.save(schedule);
     }
 
