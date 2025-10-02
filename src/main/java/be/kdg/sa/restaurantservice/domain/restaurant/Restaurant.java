@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.domain.restaurant;
 
+import be.kdg.sa.restaurantservice.domain.DomainEvent;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
 import org.jmolecules.ddd.annotation.AggregateRoot;
@@ -12,6 +13,8 @@ import java.util.List;
 @AggregateRoot
 public class Restaurant {
 
+    public static final int MAX_PUBLISHED_DISHES = 10;
+
     @Identity
     private final RestaurantId id;
 
@@ -20,6 +23,8 @@ public class Restaurant {
     private ManualOperationState manualOperationState;
 
     private List<Dish> menu;
+
+    private final List<DomainEvent> domainEvents = new ArrayList<>();
 
     public Restaurant(
             RestaurantId id,
@@ -65,6 +70,10 @@ public class Restaurant {
         return manualOperationState;
     }
 
+    public List<DomainEvent> getDomainEvents() {
+        return new ArrayList<>(domainEvents);
+    }
+
     public boolean isOpen() {
         var now = LocalDateTime.now();
 
@@ -89,6 +98,14 @@ public class Restaurant {
         this.manualOperationState = ManualOperationState.AUTOMATIC;
     }
 
+    private void addDomainEvent(DomainEvent event) {
+        this.domainEvents.add(event);
+    }
+
+    public void clearDomainEvents() {
+        this.domainEvents.clear();
+    }
+
     // Methods to manage menu (add, update, remove dishes) can be added here
 
     public Dish findDishById(
@@ -98,6 +115,12 @@ public class Restaurant {
                 .filter(dish -> dish.getId().equals(dishId))
                 .findFirst()
                 .orElseThrow(() -> new NotFoundException("Dish with id " + dishId.value() + " not found in restaurant " + id.value()));
+    }
+
+    public long getPublishedDishCount() {
+        return menu.stream()
+                .filter(Dish::isPublished)
+                .count();
     }
 
     public Dish addDish(
@@ -120,8 +143,12 @@ public class Restaurant {
     public Dish publishDish(
             final DishId dishId
     ) {
+        validatePublishedDishLimit();
         var dish = findDishById(dishId);
         dish.publish();
+
+        addDomainEvent(new DishPublishedEvent(this.id, dishId));
+
         return dish;
     }
 
@@ -134,16 +161,25 @@ public class Restaurant {
     }
 
     public void publishDishes(final List<DishId> dishIds) {
+        var currentPublishedCount = getPublishedDishCount();
+        if (currentPublishedCount + dishIds.size() > MAX_PUBLISHED_DISHES) {
+            throw new IllegalStateException("Cannot publish " + dishIds.size() +
+                    " dishes. Would exceed maximum of " + MAX_PUBLISHED_DISHES + " dishes.");
+        }
+
         for (var dishId : dishIds) {
             var dish = findDishById(dishId);
             dish.publish();
+            addDomainEvent(new DishPublishedEvent(this.id, dishId));
         }
     }
 
     public void publishAllDishes() {
-        for (var dish : menu) {
-            dish.publish();
-        }
+        publishDishes(
+                menu.stream()
+                        .map(Dish::getId)
+                        .toList()
+        );
     }
 
     public Dish reviseDishDraft(
@@ -169,6 +205,15 @@ public class Restaurant {
         var dish = findDishById(dishId);
         dish.markOutOfStock(outOfStock);
         return dish;
+    }
+
+    // Methods
+
+    private void validatePublishedDishLimit() {
+        long publishedCount = getPublishedDishCount();
+        if (publishedCount >= MAX_PUBLISHED_DISHES) {
+            throw new IllegalStateException("Cannot publish more than " + MAX_PUBLISHED_DISHES + " dishes.");
+        }
     }
 
 }

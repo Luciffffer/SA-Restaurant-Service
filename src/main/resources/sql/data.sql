@@ -117,6 +117,187 @@ VALUES (
         'Bacon'
        );
 
+INSERT INTO dishes (
+    out_of_stock,
+    published_price,
+    id,
+    restaurant_id,
+    published_description,
+    published_image_url,
+    published_name)
+VALUES (
+           false,
+           18.99,
+           '3bdd2ee0-8d5f-4825-af0c-11e2baea4e6d',
+           '11903f08-2582-411d-bf0f-3e6bdd30585f',
+           'Spicy buffalo wings with ranch dipping sauce.',
+           'https://example.com/buffalo-wings.png',
+           'Buffalo Wings'
+       );
+
+INSERT INTO dishes (
+    out_of_stock,
+    published_price,
+    id,
+    restaurant_id,
+    published_description,
+    published_image_url,
+    published_name)
+VALUES (
+           false,
+           12.99,
+           'ebfbff49-1f12-4caf-912a-138a42ac138d',
+           '11903f08-2582-411d-bf0f-3e6bdd30585f',
+           'Crispy fish and chips with tartar sauce.',
+           'https://example.com/fish-chips.png',
+           'Fish & Chips'
+       );
+
+INSERT INTO dishes (
+    out_of_stock,
+    published_price,
+    id,
+    restaurant_id,
+    published_description,
+    published_image_url,
+    published_name)
+VALUES (
+           false,
+           8.99,
+           '2eff3dc2-611f-4e02-a73a-b161281214c6',
+           '11903f08-2582-411d-bf0f-3e6bdd30585f',
+           'Loaded nachos with cheese, jalapeños, and sour cream.',
+           'https://example.com/nachos.png',
+           'Loaded Nachos'
+       );
+
+INSERT INTO dishes (
+    out_of_stock,
+    published_price,
+    id,
+    restaurant_id,
+    published_description,
+    published_image_url,
+    published_name)
+VALUES (
+           false,
+           16.99,
+           '2efd2b3d-7246-476a-9e5b-bf76ce2d9437',
+           '11903f08-2582-411d-bf0f-3e6bdd30585f',
+           'Tender BBQ ribs with coleslaw and cornbread.',
+           'https://example.com/bbq-ribs.png',
+           'BBQ Ribs Platter'
+       );
+
+INSERT INTO dishes (
+    out_of_stock,
+    published_price,
+    id,
+    restaurant_id,
+    published_description,
+    published_image_url,
+    published_name)
+VALUES (
+           false,
+           6.99,
+           'db8a8886-de84-4b6c-b76a-08d22877c746',
+           '11903f08-2582-411d-bf0f-3e6bdd30585f',
+           'Classic chocolate milkshake with whipped cream.',
+           'https://example.com/chocolate-shake.png',
+           'Chocolate Milkshake'
+       );
+
+INSERT INTO dishes (
+    out_of_stock,
+    published_price,
+    id,
+    restaurant_id,
+    published_description,
+    published_image_url,
+    published_name)
+VALUES (
+           false,
+           4.99,
+           '0194cafc-03f6-4c02-9579-b17e5b8fe3ec',
+           '11903f08-2582-411d-bf0f-3e6bdd30585f',
+           'Fresh garden salad with choice of dressing.',
+           'https://example.com/garden-salad.png',
+           'Garden Salad'
+       );
+
+INSERT INTO dishes (
+    out_of_stock,
+    published_price,
+    id,
+    restaurant_id,
+    published_description,
+    published_image_url,
+    published_name)
+VALUES (
+           false,
+           14.99,
+           'a4802b4c-503c-4781-a42c-0e8f2cca2297',
+           '11903f08-2582-411d-bf0f-3e6bdd30585f',
+           'Crispy chicken tenders with honey mustard sauce.',
+           'https://example.com/chicken-tenders.png',
+           'Crispy Chicken Tenders'
+       );
+
+INSERT INTO dishes (
+    out_of_stock,
+    draft_price,
+    id,
+    restaurant_id,
+    draft_description,
+    draft_image_url,
+    draft_name)
+VALUES (
+           false,
+           11.99,
+           '200eb2b4-c216-4d57-8e2a-4aea03c1acc7',
+           '11903f08-2582-411d-bf0f-3e6bdd30585f',
+           'Grilled cheese sandwich with tomato soup.',
+           'https://example.com/grilled-cheese.png',
+           'Grilled Cheese Combo'
+       );
+
+INSERT INTO dishes (
+    out_of_stock,
+    draft_price,
+    id,
+    restaurant_id,
+    draft_description,
+    draft_image_url,
+    draft_name)
+VALUES (
+           false,
+           4.99,
+           'fb1fa8e9-d21d-4137-8af0-af441166e64d',
+           '11903f08-2582-411d-bf0f-3e6bdd30585f',
+           'Fresh garden salad with choice of dressing.',
+           'https://example.com/garden-salad.png',
+           'Garden Salad'
+       );
+
+INSERT INTO dishes (
+    out_of_stock,
+    draft_price,
+    id,
+    restaurant_id,
+    draft_description,
+    draft_image_url,
+    draft_name)
+VALUES (
+           false,
+           14.99,
+           'a493d125-db32-458a-a205-79e16ab674af',
+           '11903f08-2582-411d-bf0f-3e6bdd30585f',
+           'Crispy chicken tenders with honey mustard sauce.',
+           'https://example.com/chicken-tenders.png',
+           'Crispy Chicken Tenders'
+       );
+
+
 -- Restaurant 2
 
 INSERT INTO restaurants (

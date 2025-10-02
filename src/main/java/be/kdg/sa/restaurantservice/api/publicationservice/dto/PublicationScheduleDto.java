@@ -20,14 +20,24 @@ public record PublicationScheduleDto(
 
         @NotNull(message = "Publish date and time must not be null")
         @Future(message = "Publish date and time must be in the future")
-        LocalDateTime publishAt
+        LocalDateTime publishAt,
+
+        boolean isCancelled,
+
+        boolean isExecuted,
+
+        String cancellationReason
+
 ) {
     public static PublicationScheduleDto from(PublicationSchedule publicationSchedule) {
         return new PublicationScheduleDto(
                 publicationSchedule.getId().value(),
                 publicationSchedule.getRestaurantId().value(),
                 publicationSchedule.getDishIds().stream().map(dishId -> dishId.value()).toList(),
-                publicationSchedule.getPublishAt()
+                publicationSchedule.getPublishAt(),
+                publicationSchedule.isCancelled(),
+                publicationSchedule.isExecuted(),
+                publicationSchedule.getCancellationReason()
         );
     }
 }

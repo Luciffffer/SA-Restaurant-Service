@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 // Although PublicationSchedule is a different aggregate than Restaurant, we nest the endpoints
@@ -32,6 +33,21 @@ public class PublicationScheduleRestController {
                 dto
         );
         return ResponseEntity.ok(PublicationScheduleDto.from(schedule));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<PublicationScheduleDto>> getAll(
+            @PathVariable("restaurantId") UUID restaurantId
+    ) {
+        var schedules = publicationSchedules.getAll(
+                new RestaurantId(restaurantId)
+        );
+
+        return ResponseEntity.ok(
+                schedules.stream()
+                        .map(PublicationScheduleDto::from)
+                        .toList()
+        );
     }
 
 }

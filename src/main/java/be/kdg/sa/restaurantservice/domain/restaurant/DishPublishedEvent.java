@@ -1,0 +1,28 @@
+package be.kdg.sa.restaurantservice.domain.restaurant;
+
+import org.jmolecules.event.annotation.DomainEvent;
+
+import java.time.LocalDateTime;
+
+@DomainEvent
+public class DishPublishedEvent extends be.kdg.sa.restaurantservice.domain.DomainEvent {
+    private final RestaurantId restaurantId;
+    private final DishId dishId;
+
+    public DishPublishedEvent(
+            RestaurantId restaurantId,
+            DishId dishId
+    ) {
+        super();
+        this.restaurantId = restaurantId;
+        this.dishId = dishId;
+    }
+
+    public RestaurantId getRestaurantId() {
+        return restaurantId;
+    }
+
+    public DishId getDishId() {
+        return dishId;
+    }
+}

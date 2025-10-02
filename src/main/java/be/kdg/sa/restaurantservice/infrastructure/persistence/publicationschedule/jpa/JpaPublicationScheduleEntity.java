@@ -33,6 +33,10 @@ public class JpaPublicationScheduleEntity {
 
     private boolean executed;
 
+    private boolean cancelled;
+
+    private String cancellationReason;
+
     protected JpaPublicationScheduleEntity() {} // For JPA
 
     public JpaPublicationScheduleEntity(
@@ -40,13 +44,17 @@ public class JpaPublicationScheduleEntity {
             UUID restaurantId,
             List<UUID> dishIds,
             LocalDateTime publishAt,
-            boolean executed
+            boolean executed,
+            boolean cancelled,
+            String cancellationReason
     ) {
         this.id = id;
         this.restaurantId = restaurantId;
         this.dishIds = dishIds;
         this.publishAt = publishAt;
         this.executed = executed;
+        this.cancelled = cancelled;
+        this.cancellationReason = cancellationReason;
     }
 
     // Mapping methods
@@ -59,7 +67,9 @@ public class JpaPublicationScheduleEntity {
                 schedule.getRestaurantId().value(),
                 schedule.getDishIds().stream().map(DishId::value).toList(),
                 schedule.getPublishAt(),
-                schedule.isExecuted()
+                schedule.isExecuted(),
+                schedule.isCancelled(),
+                schedule.getCancellationReason()
         );
     }
 
@@ -69,7 +79,9 @@ public class JpaPublicationScheduleEntity {
                 new RestaurantId(this.restaurantId),
                 this.dishIds.stream().map(dishId -> new DishId(dishId)).toList(),
                 this.publishAt,
-                this.executed
+                this.executed,
+                this.cancelled,
+                this.cancellationReason
         );
     }
 

@@ -19,4 +19,16 @@ public interface JpaPublicationScheduleRepository extends JpaRepository<JpaPubli
     @Query("SELECT s FROM JpaPublicationScheduleEntity s " +
             "WHERE s.executed = false AND :dishId MEMBER OF s.dishIds")
     Optional<JpaPublicationScheduleEntity> findActiveScheduleByDishId(@Param("dishId") UUID dishId);
+
+    @Query("SELECT s FROM JpaPublicationScheduleEntity s " +
+            "WHERE s.executed = false AND s.restaurantId = :restaurantId")
+    List<JpaPublicationScheduleEntity> findPendingSchedulesByRestaurantId(
+            @Param("restaurantId") UUID restaurantId
+    );
+
+    @Query("SELECT s FROM JpaPublicationScheduleEntity s " +
+            "WHERE s.restaurantId = :restaurantId")
+    List<JpaPublicationScheduleEntity> findAllByRestaurantId(
+            @Param("restaurantId") UUID restaurantId
+    );
 }

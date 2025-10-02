@@ -19,6 +19,8 @@ public class PublicationSchedule {
     private final List<DishId> dishIds;
     private final LocalDateTime publishAt;
     private boolean executed;
+    private boolean cancelled;
+    private String cancellationReason;
 
     public PublicationSchedule(
             PublicationScheduleId id,
@@ -26,7 +28,7 @@ public class PublicationSchedule {
             List<DishId> dishIds,
             LocalDateTime publishAt
     ) {
-        this(id, restaurantId, dishIds, publishAt, false);
+        this(id, restaurantId, dishIds, publishAt, false, false, null);
     }
 
     public PublicationSchedule(
@@ -34,13 +36,17 @@ public class PublicationSchedule {
             RestaurantId restaurantId,
             List<DishId> dishIds,
             LocalDateTime publishAt,
-            boolean executed
+            boolean executed,
+            boolean cancelled,
+            String cancellationReason
     ) {
         this.id = id;
         this.restaurantId = restaurantId;
         this.dishIds = new ArrayList<>(dishIds);
         this.publishAt = publishAt;
         this.executed = executed;
+        this.cancelled = cancelled;
+        this.cancellationReason = cancellationReason;
     }
 
     // Setters
@@ -57,6 +63,11 @@ public class PublicationSchedule {
         if (!this.dishIds.contains(dishId)) {
             this.dishIds.add(dishId);
         }
+    }
+
+    public void cancel(String reason) {
+        this.cancelled = true;
+        this.cancellationReason = reason;
     }
 
     // Getters
@@ -87,5 +98,17 @@ public class PublicationSchedule {
 
     public boolean isEmpty() {
         return this.dishIds.isEmpty();
+    }
+
+    public boolean isCancelled() {
+        return cancelled;
+    }
+
+    public String getCancellationReason() {
+        return cancellationReason;
+    }
+
+    public boolean containsAnyDish(List<DishId> dishIds) {
+        return this.dishIds.stream().anyMatch(dishIds::contains);
     }
 }
