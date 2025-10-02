@@ -4,6 +4,7 @@ import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationSchedul
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleId;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleRepository;
 import be.kdg.sa.restaurantservice.domain.restaurant.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.infrastructure.persistence.publicationschedule.jpa.JpaPublicationScheduleEntity;
 import be.kdg.sa.restaurantservice.infrastructure.persistence.publicationschedule.jpa.JpaPublicationScheduleRepository;
 import org.slf4j.Logger;
@@ -55,6 +56,22 @@ public class DbPublicationScheduleRepository implements PublicationScheduleRepos
     public Optional<PublicationSchedule> findActiveScheduleByDishId(DishId dishId) {
         return jpaPublicationScheduleRepository.findActiveScheduleByDishId(dishId.value())
                 .map(JpaPublicationScheduleEntity::toDomain);
+    }
+
+    @Override
+    public List<PublicationSchedule> findPendingSchedulesByRestaurantId(RestaurantId restaurantId) {
+        return jpaPublicationScheduleRepository.findPendingSchedulesByRestaurantId(restaurantId.value())
+                .stream()
+                .map(JpaPublicationScheduleEntity::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<PublicationSchedule> findAllByRestaurantId(RestaurantId restaurantId) {
+        return jpaPublicationScheduleRepository.findAllByRestaurantId(restaurantId.value())
+                .stream()
+                .map(JpaPublicationScheduleEntity::toDomain)
+                .toList();
     }
 
     // INSERT / UPDATE

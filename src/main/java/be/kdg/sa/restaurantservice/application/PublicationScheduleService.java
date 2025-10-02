@@ -6,6 +6,7 @@ import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationSchedul
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleId;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleRepository;
 import be.kdg.sa.restaurantservice.domain.restaurant.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
 import org.springframework.stereotype.Service;
@@ -28,6 +29,14 @@ public class PublicationScheduleService {
         this.restaurants = restaurants;
     }
 
+    // GET
+
+    public java.util.List<PublicationSchedule> getAll(RestaurantId restaurantId) {
+        var restaurant = restaurants.findById(restaurantId)
+                .orElseThrow(() -> new NotFoundException("Restaurant with id " + restaurantId.value() + " not found"));
+        return publicationSchedules.findAllByRestaurantId(restaurantId);
+    }
+
     // ADD
 
     public PublicationSchedule add(
@@ -39,7 +48,20 @@ public class PublicationScheduleService {
         var restaurant = restaurants.findById(restaurantId)
                 .orElseThrow(() -> new NotFoundException("Restaurant with id " + restaurantId.value() + " not found"));
 
-        // Rule 1: validate dishes
+        // rule 1: validate max dishes
+        var currentPublishedCount = restaurant.getPublishedDishCount();
+        var scheduledDishCount = publicationSchedules
+                .findPendingSchedulesByRestaurantId(restaurantId)
+                .stream()
+                .mapToInt(s -> s.getDishIds().size())
+                .sum();
+        var newDishesCount = publicationScheduleDto.dishIds().size();
+
+        if (currentPublishedCount + scheduledDishCount + newDishesCount > Restaurant.MAX_PUBLISHED_DISHES) {
+            throw new IllegalStateException("Cannot schedule dishes, would exceed max published dishes");
+        }
+
+        // Rule 2: validate dishes
         for (UUID dishId : publicationScheduleDto.dishIds()) {
             var dish = restaurant.findDishById(new DishId(dishId));
             if (!dish.isSchedulable()) {
@@ -47,14 +69,14 @@ public class PublicationScheduleService {
             }
         }
 
-        // Rule 2: ensure dish is not already in another schedule
+        // Rule 3: ensure dish is not already in another schedule
         for (UUID dishId : publicationScheduleDto.dishIds()) {
             var existing = publicationSchedules.findActiveScheduleByDishId(new DishId(dishId));
             if (existing.isPresent()) {
                 var oldSchedule = existing.get();
                 oldSchedule.removeDish(new DishId(dishId));
                 if (oldSchedule.isEmpty()) {
-                    publicationSchedules.delete(oldSchedule); // Rule 3: delete empty schedules
+                    publicationSchedules.delete(oldSchedule); // Rule 4: delete empty schedules
                 } else {
                     publicationSchedules.save(oldSchedule);
                 }

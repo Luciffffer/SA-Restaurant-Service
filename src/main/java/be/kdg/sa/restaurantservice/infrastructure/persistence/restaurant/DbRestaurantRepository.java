@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant;
 
+import be.kdg.sa.restaurantservice.domain.restaurant.DomainEventPublisher;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
@@ -16,10 +17,15 @@ import java.util.Optional;
 public class DbRestaurantRepository implements RestaurantRepository {
 
     private final JpaRestaurantRepository jpaRestaurantRepository;
+    private final DomainEventPublisher domainEventPublisher;
     private static final Logger logger = LoggerFactory.getLogger(DbRestaurantRepository.class);
 
-    public DbRestaurantRepository(JpaRestaurantRepository jpaRestaurantRepository) {
+    public DbRestaurantRepository(
+            JpaRestaurantRepository jpaRestaurantRepository,
+            DomainEventPublisher domainEventPublisher
+    ) {
         this.jpaRestaurantRepository = jpaRestaurantRepository;
+        this.domainEventPublisher = domainEventPublisher;
     }
 
     // SELECT
@@ -44,6 +50,7 @@ public class DbRestaurantRepository implements RestaurantRepository {
     public void save(Restaurant restaurant) {
         try {
             jpaRestaurantRepository.save(JpaRestaurantEntity.fromDomain(restaurant));
+            domainEventPublisher.publishEvents(restaurant);
             logger.info("Saved restaurant with id: {}", restaurant.getId().value());
         } catch (Exception ex) {
             logger.error("Error saving restaurant with id: {}", restaurant.getId().value(), ex);

@@ -65,6 +65,10 @@ public class Dish {
         return this.draft != null;
     }
 
+    public boolean isPublished() {
+        return this.published != null;
+    }
+
     // Setters / Updaters
 
     public void publish() {

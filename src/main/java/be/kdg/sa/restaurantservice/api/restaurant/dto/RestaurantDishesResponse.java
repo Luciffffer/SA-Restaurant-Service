@@ -8,6 +8,7 @@ import java.util.UUID;
 public record RestaurantDishesResponse(
         UUID restaurantId,
         int draftCount,
+        long publishedCount,
         List<DishDto> dishes
 ) {
     public static RestaurantDishesResponse from(
@@ -20,6 +21,7 @@ public record RestaurantDishesResponse(
         return new RestaurantDishesResponse(
                 restaurant.getId().value(),
                 draftCount,
+                restaurant.getPublishedDishCount(),
                 restaurant.getMenu().stream()
                         .map(DishDto::from)
                         .toList()
