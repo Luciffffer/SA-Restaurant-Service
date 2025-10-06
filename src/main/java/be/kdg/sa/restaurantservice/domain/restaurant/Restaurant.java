@@ -2,6 +2,9 @@ package be.kdg.sa.restaurantservice.domain.restaurant;
 
 import be.kdg.sa.restaurantservice.domain.DomainEvent;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.Dish;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.Money;
 import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;

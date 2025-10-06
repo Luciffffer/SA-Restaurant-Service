@@ -3,7 +3,7 @@ package be.kdg.sa.restaurantservice.infrastructure.persistence.publicationschedu
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationSchedule;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleId;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleRepository;
-import be.kdg.sa.restaurantservice.domain.restaurant.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.infrastructure.persistence.publicationschedule.jpa.JpaPublicationScheduleEntity;
 import be.kdg.sa.restaurantservice.infrastructure.persistence.publicationschedule.jpa.JpaPublicationScheduleRepository;
@@ -14,7 +14,6 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Repository
 public class DbPublicationScheduleRepository implements PublicationScheduleRepository {

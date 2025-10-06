@@ -1,8 +1,7 @@
 package be.kdg.sa.restaurantservice.api.restaurant.dto;
 
-import be.kdg.sa.restaurantservice.domain.restaurant.Dish;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.Dish;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public record DishDto(

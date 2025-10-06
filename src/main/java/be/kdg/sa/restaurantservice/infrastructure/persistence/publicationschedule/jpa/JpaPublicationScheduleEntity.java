@@ -2,7 +2,7 @@ package be.kdg.sa.restaurantservice.infrastructure.persistence.publicationschedu
 
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationSchedule;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleId;
-import be.kdg.sa.restaurantservice.domain.restaurant.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 

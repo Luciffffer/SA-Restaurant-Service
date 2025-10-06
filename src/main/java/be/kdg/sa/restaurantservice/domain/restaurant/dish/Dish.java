@@ -1,9 +1,7 @@
-package be.kdg.sa.restaurantservice.domain.restaurant;
+package be.kdg.sa.restaurantservice.domain.restaurant.dish;
 
 import org.jmolecules.ddd.annotation.Entity;
 import org.jmolecules.ddd.annotation.Identity;
-
-import java.time.LocalDateTime;
 
 @Entity
 public class Dish {

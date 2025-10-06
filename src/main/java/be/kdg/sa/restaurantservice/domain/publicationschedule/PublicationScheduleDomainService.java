@@ -1,6 +1,6 @@
 package be.kdg.sa.restaurantservice.domain.publicationschedule;
 
-import be.kdg.sa.restaurantservice.domain.restaurant.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import org.springframework.stereotype.Service;
 

@@ -1,10 +1,12 @@
 package be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant.jpa;
 
-import be.kdg.sa.restaurantservice.domain.restaurant.*;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.Dish;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishVersion;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.Money;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
