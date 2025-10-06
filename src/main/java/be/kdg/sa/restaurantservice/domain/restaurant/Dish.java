@@ -69,6 +69,13 @@ public class Dish {
         return this.published != null;
     }
 
+    public Money getPrice() {
+        if (this.published == null) {
+            return null;
+        }
+        return this.published.price();
+    }
+
     // Setters / Updaters
 
     public void publish() {
