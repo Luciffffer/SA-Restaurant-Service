@@ -98,6 +98,18 @@ public class RestaurantRestController {
         return ResponseEntity.ok(dishes.stream().map(DishDto::from).toList());
     }
 
+    @GetMapping("/{restaurantId}/dishes/{dishId}")
+    public ResponseEntity<DishDto> getDish(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID dishId) {
+
+        var restaurant = restaurants.getById(new RestaurantId(restaurantId));
+
+        var dish = restaurant.findDishById(new DishId(dishId));
+        return ResponseEntity.ok(DishDto.from(dish));
+    }
+
+
     @PostMapping("/{restaurantId}/dishes")
     public ResponseEntity<DishDto> addDish(
             @PathVariable UUID restaurantId,
