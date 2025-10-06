@@ -171,4 +171,9 @@ public class Restaurant {
         return dish;
     }
 
+    public List<Dish> findDishesByIds(List<DishId> list) {
+        return menu.stream()
+                .filter(dish -> list.contains(dish.getId()))
+                .toList();
+    }
 }

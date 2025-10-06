@@ -82,13 +82,14 @@ public class RestaurantRestController {
         return ResponseEntity.ok(RestaurantDishesResponse.from(restaurant));
     }
 
-    @GetMapping("/{restaurantId}/dishes/{dishId}")
-    public ResponseEntity<DishDto> getDish(
+    @GetMapping("/{restaurantId}/dishes/by-ids")
+    public ResponseEntity<List<DishDto>> getDishesByIds(
             @PathVariable UUID restaurantId,
-            @PathVariable UUID dishId) {
+            @RequestParam List<UUID> dishIds
+    ) {
         var restaurant = restaurants.getById(new RestaurantId(restaurantId));
-        var dish = restaurant.findDishById(new DishId(dishId));
-        return ResponseEntity.ok(DishDto.from(dish));
+        var dishes = restaurant.findDishesByIds(dishIds.stream().map(DishId::new).toList());
+        return ResponseEntity.ok(dishes.stream().map(DishDto::from).toList());
     }
 
     @PostMapping("/{restaurantId}/dishes")
@@ -157,5 +158,4 @@ public class RestaurantRestController {
         var dish = restaurants.markDishOutOfStock(restaurantId, dishId, false);
         return ResponseEntity.ok(DishDto.from(dish));
     }
-
 }
