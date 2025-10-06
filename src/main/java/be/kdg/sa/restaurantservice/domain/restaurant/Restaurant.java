@@ -123,6 +123,12 @@ public class Restaurant {
                 .count();
     }
 
+    public List<Dish> getPublishedDishes() {
+        return menu.stream()
+                .filter(Dish::isPublished)
+                .toList();
+    }
+
     public Dish addDish(
             final String name,
             final String description,

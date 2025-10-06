@@ -6,6 +6,7 @@ import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDishesResponse;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.application.RestaurantService;
 import be.kdg.sa.restaurantservice.domain.restaurant.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.PriceCategoryDomainService;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.validation.Valid;
@@ -20,16 +21,21 @@ import java.util.UUID;
 public class RestaurantRestController {
 
     private final RestaurantService restaurants;
+    private final PriceCategoryDomainService priceCategoryDomainService;
 
-    public RestaurantRestController(final RestaurantService restaurants) {
+    public RestaurantRestController(
+            final RestaurantService restaurants,
+            final PriceCategoryDomainService priceCategoryDomainService
+    ) {
         this.restaurants = restaurants;
+        this.priceCategoryDomainService = priceCategoryDomainService;
     }
 
     @GetMapping
     public ResponseEntity<List<RestaurantDto>> getAll() {
         List<RestaurantDto> restaurants = this.restaurants.getAll()
                 .stream()
-                .map(RestaurantDto::from)
+                .map(restaurant -> RestaurantDto.from(restaurant, priceCategoryDomainService))
                 .toList();
         return ResponseEntity.ok(restaurants);
     }
@@ -45,7 +51,7 @@ public class RestaurantRestController {
     @PostMapping
     public ResponseEntity<RestaurantDto> add(@Valid @RequestBody RestaurantDto restaurantDto) {
         var restaurant = restaurants.add(restaurantDto);
-        return ResponseEntity.ok(RestaurantDto.from(restaurant));
+        return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
     }
 
     @PostMapping("/{restaurantId}/manually-open")
@@ -53,7 +59,7 @@ public class RestaurantRestController {
             @PathVariable UUID restaurantId
     ) {
         var restaurant = restaurants.overrideToOpen(new RestaurantId(restaurantId));
-        return ResponseEntity.ok(RestaurantDto.from(restaurant));
+        return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
     }
 
     @PostMapping("/{restaurantId}/manually-close")
@@ -61,7 +67,7 @@ public class RestaurantRestController {
             @PathVariable UUID restaurantId
     ) {
         var restaurant = restaurants.overrideToClose(new RestaurantId(restaurantId));
-        return ResponseEntity.ok(RestaurantDto.from(restaurant));
+        return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
     }
 
     @PostMapping("/{restaurantId}/reset-manual-override")
@@ -69,7 +75,7 @@ public class RestaurantRestController {
             @PathVariable UUID restaurantId
     ) {
         var restaurant = restaurants.resetManualOverride(new RestaurantId(restaurantId));
-        return ResponseEntity.ok(RestaurantDto.from(restaurant));
+        return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
     }
 
     // Dishes

@@ -1,9 +1,8 @@
 package be.kdg.sa.restaurantservice.api.restaurant.dto;
 
-import be.kdg.sa.restaurantservice.domain.restaurant.ManualOperationState;
-import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
+import be.kdg.sa.restaurantservice.domain.restaurant.*;
 import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
+import jakarta.persistence.Enumerated;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -36,6 +35,8 @@ public record RestaurantDto(
         @NotNull(message = "Type is required")
         RestaurantType type,
 
+        String priceCategory,
+
         @NotNull(message = "Address is required")
         @Valid
         AddressDto address,
@@ -47,7 +48,10 @@ public record RestaurantDto(
         @Valid
         Map<DayOfWeek, List<TimeSlotDto>> schedule
 ) {
-    public static RestaurantDto from(final Restaurant restaurant) {
+    public static RestaurantDto from(
+            final Restaurant restaurant,
+            final PriceCategoryDomainService priceCategoryService
+    ){
         return new RestaurantDto(
                 restaurant.getId().value(),
                 restaurant.getInfo().name(),
@@ -55,6 +59,7 @@ public record RestaurantDto(
                 restaurant.getInfo().coverImageUrl(),
                 restaurant.getInfo().contactEmail(),
                 restaurant.getInfo().type(),
+                priceCategoryService.calculateFor(restaurant).getSymbol(),
                 AddressDto.from(restaurant.getInfo().address()),
                 restaurant.isOpen(),
                 restaurant.getManualOperationState(),
