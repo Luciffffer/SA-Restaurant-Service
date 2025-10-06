@@ -1,6 +1,6 @@
-package be.kdg.sa.restaurantservice.domain.restaurant.pricecategorystrategy;
+package be.kdg.sa.restaurantservice.domain.restaurant.dish.pricecategorystrategy;
 
-import be.kdg.sa.restaurantservice.domain.restaurant.PriceCategory;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.PriceCategory;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 
 public interface PriceCategoryStrategy {

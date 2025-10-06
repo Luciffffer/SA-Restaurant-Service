@@ -1,8 +1,7 @@
 package be.kdg.sa.restaurantservice.domain.restaurant;
 
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import org.jmolecules.event.annotation.DomainEvent;
-
-import java.time.LocalDateTime;
 
 @DomainEvent
 public class DishPublishedEvent extends be.kdg.sa.restaurantservice.domain.DomainEvent {

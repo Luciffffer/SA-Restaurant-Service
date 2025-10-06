@@ -6,15 +6,13 @@ import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationSchedul
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleDomainService;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleId;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleRepository;
-import be.kdg.sa.restaurantservice.domain.restaurant.DishId;
-import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.UUID;
 
 @Service
 @Transactional

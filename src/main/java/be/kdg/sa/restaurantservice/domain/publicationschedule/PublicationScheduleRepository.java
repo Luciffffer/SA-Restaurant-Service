@@ -1,7 +1,7 @@
 package be.kdg.sa.restaurantservice.domain.publicationschedule;
 
 import be.kdg.sa.restaurantservice.domain.EntityRepository;
-import be.kdg.sa.restaurantservice.domain.restaurant.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 
 import java.time.LocalDateTime;

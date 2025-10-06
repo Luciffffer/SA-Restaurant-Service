@@ -5,7 +5,7 @@ import be.kdg.sa.restaurantservice.api.restaurant.dto.DishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDishesResponse;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.application.RestaurantService;
-import be.kdg.sa.restaurantservice.domain.restaurant.DishId;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.PriceCategoryDomainService;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;

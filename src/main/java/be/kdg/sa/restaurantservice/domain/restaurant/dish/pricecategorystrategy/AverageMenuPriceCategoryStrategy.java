@@ -1,8 +1,8 @@
-package be.kdg.sa.restaurantservice.domain.restaurant.pricecategorystrategy;
+package be.kdg.sa.restaurantservice.domain.restaurant.dish.pricecategorystrategy;
 
-import be.kdg.sa.restaurantservice.domain.restaurant.Dish;
-import be.kdg.sa.restaurantservice.domain.restaurant.Money;
-import be.kdg.sa.restaurantservice.domain.restaurant.PriceCategory;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.Dish;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.Money;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.PriceCategory;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import org.springframework.stereotype.Component;
 

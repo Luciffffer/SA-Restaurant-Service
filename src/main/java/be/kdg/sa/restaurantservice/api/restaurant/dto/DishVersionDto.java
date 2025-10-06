@@ -1,6 +1,6 @@
 package be.kdg.sa.restaurantservice.api.restaurant.dto;
 
-import be.kdg.sa.restaurantservice.domain.restaurant.DishVersion;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishVersion;
 
 import java.math.BigDecimal;
 
