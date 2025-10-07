@@ -56,10 +56,10 @@ VALUES (
         'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         '11903f08-2582-411d-bf0f-3e6bdd30585f',
         'A delicious burger with fresh ingredients.',
-        'https://example.com/burger.png',
+        'https://recipe-graphics.grocerywebsite.com/0_GraphicsRecipes/4589_4k.jpg',
         'Classic Burger',
         'A delicious burger with fresh ingredients.',
-        'https://example.com/burger.png',
+        'https://recipe-graphics.grocerywebsite.com/0_GraphicsRecipes/4589_4k.jpg',
         'Classic Burger'
        );
 
@@ -77,7 +77,7 @@ VALUES (
         'b2c3d4e5-f678-90ab-cdef-1234567890ab',
         '11903f08-2582-411d-bf0f-3e6bdd30585f',
         'Crispy fries with a side of ketchup.',
-        'https://example.com/fries.png',
+        'https://thumbs.dreamstime.com/b/crispy-golden-french-fries-served-side-rich-tomato-ketchup-sprinkled-salt-creating-delicious-satisfying-snack-352036184.jpg',
         'French Fries'
        );
 
@@ -95,7 +95,7 @@ VALUES (
         'c3d4e5f6-7890-abcd-ef12-34567890abcd',
         '11903f08-2582-411d-bf0f-3e6bdd30585f',
         'Big bucket of chicken.',
-        'https://example.com/soda.png',
+        'https://hips.hearstapps.com/hmg-prod/images/chicken-and-tenders-buckets-68755dd3d7b1f.jpg?crop=0.520xw:0.936xh;0.480xw,0.0642xh&resize=640:*',
         'Chicken Bucket'
        );
 
@@ -131,7 +131,7 @@ VALUES (
            '3bdd2ee0-8d5f-4825-af0c-11e2baea4e6d',
            '11903f08-2582-411d-bf0f-3e6bdd30585f',
            'Spicy buffalo wings with ranch dipping sauce.',
-           'https://example.com/buffalo-wings.png',
+           'https://www.budgetbytes.com/wp-content/uploads/2024/01/buffalo-wings-overhead-horizontal-WR-scaled.jpg',
            'Buffalo Wings'
        );
 
@@ -149,7 +149,7 @@ VALUES (
            'ebfbff49-1f12-4caf-912a-138a42ac138d',
            '11903f08-2582-411d-bf0f-3e6bdd30585f',
            'Crispy fish and chips with tartar sauce.',
-           'https://example.com/fish-chips.png',
+           'https://www.thespruceeats.com/thmb/sdVTq0h7xZvJjPr6bE2fhh5M3NI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/SES-best-fish-and-chips-recipe-434856-hero-01-27d8b57008414972822b866609d0af9b.jpg',
            'Fish & Chips'
        );
 
@@ -167,7 +167,7 @@ VALUES (
            '2eff3dc2-611f-4e02-a73a-b161281214c6',
            '11903f08-2582-411d-bf0f-3e6bdd30585f',
            'Loaded nachos with cheese, jalapeños, and sour cream.',
-           'https://example.com/nachos.png',
+           'https://www.allrecipes.com/thmb/wGUnIfJKpAeYrdLL-qCsFDMUBXU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/7489045loaded-beef-nachos-recipe-lutzflcat4x3-6c7ba4f55c514056894c920446cfd0b2.jpg',
            'Loaded Nachos'
        );
 
@@ -185,7 +185,7 @@ VALUES (
            '2efd2b3d-7246-476a-9e5b-bf76ce2d9437',
            '11903f08-2582-411d-bf0f-3e6bdd30585f',
            'Tender BBQ ribs with coleslaw and cornbread.',
-           'https://example.com/bbq-ribs.png',
+           'https://www.marthastewart.com/thmb/GL2chyMKQYGrNCVelNPJoh0J1Ck=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/MS-318389-oven-roasted-ribs-with-barbecue-sauce-hero-3x2-26714-f4b156a93dd44990b38fa7c6e6ef8c78.jpg',
            'BBQ Ribs Platter'
        );
 
@@ -203,7 +203,7 @@ VALUES (
            'db8a8886-de84-4b6c-b76a-08d22877c746',
            '11903f08-2582-411d-bf0f-3e6bdd30585f',
            'Classic chocolate milkshake with whipped cream.',
-           'https://example.com/chocolate-shake.png',
+           'https://images.immediate.co.uk/production/volatile/sites/30/2020/08/milkshake-b0d6105.jpg?quality=90&resize=440,400',
            'Chocolate Milkshake'
        );
 
@@ -221,7 +221,7 @@ VALUES (
            '0194cafc-03f6-4c02-9579-b17e5b8fe3ec',
            '11903f08-2582-411d-bf0f-3e6bdd30585f',
            'Fresh garden salad with choice of dressing.',
-           'https://example.com/garden-salad.png',
+           'https://feelgoodfoodie.net/wp-content/uploads/2023/03/Everyday-Garden-Salad-07.jpg',
            'Garden Salad'
        );
 
@@ -239,7 +239,7 @@ VALUES (
            'a4802b4c-503c-4781-a42c-0e8f2cca2297',
            '11903f08-2582-411d-bf0f-3e6bdd30585f',
            'Crispy chicken tenders with honey mustard sauce.',
-           'https://example.com/chicken-tenders.png',
+           'https://www.tasteofhome.com/wp-content/uploads/2018/01/Fried-Chicken-Strips_EXPS_FT24_25184_JR_0301_1.jpg',
            'Crispy Chicken Tenders'
        );
 
@@ -293,7 +293,7 @@ VALUES (
            'a493d125-db32-458a-a205-79e16ab674af',
            '11903f08-2582-411d-bf0f-3e6bdd30585f',
            'Crispy chicken tenders with honey mustard sauce.',
-           'https://example.com/chicken-tenders.png',
+           'https://www.tasteofhome.com/wp-content/uploads/2018/01/Fried-Chicken-Strips_EXPS_FT24_25184_JR_0301_1.jpg',
            'Crispy Chicken Tenders'
        );
 
