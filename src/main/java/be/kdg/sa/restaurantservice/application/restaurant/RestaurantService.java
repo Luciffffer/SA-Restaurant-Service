@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.application;
+package be.kdg.sa.restaurantservice.application.restaurant;
 
 import be.kdg.sa.restaurantservice.api.restaurant.dto.AddDishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;

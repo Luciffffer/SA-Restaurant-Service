@@ -1,5 +1,6 @@
-package be.kdg.sa.restaurantservice.domain.restaurant;
+package be.kdg.sa.restaurantservice.domain.restaurant.events;
 
+import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import org.jmolecules.event.annotation.DomainEvent;
 

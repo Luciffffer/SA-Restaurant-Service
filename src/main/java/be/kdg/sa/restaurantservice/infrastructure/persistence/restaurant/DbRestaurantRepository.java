@@ -1,6 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant;
 
-import be.kdg.sa.restaurantservice.domain.restaurant.DomainEventPublisher;
+import be.kdg.sa.restaurantservice.domain.DomainEventPublisher;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
@@ -49,8 +49,8 @@ public class DbRestaurantRepository implements RestaurantRepository {
     @Override
     public void save(Restaurant restaurant) {
         try {
-            jpaRestaurantRepository.save(JpaRestaurantEntity.fromDomain(restaurant));
             domainEventPublisher.publishEvents(restaurant);
+            jpaRestaurantRepository.save(JpaRestaurantEntity.fromDomain(restaurant));
             logger.info("Saved restaurant with id: {}", restaurant.getId().value());
         } catch (Exception ex) {
             logger.error("Error saving restaurant with id: {}", restaurant.getId().value(), ex);

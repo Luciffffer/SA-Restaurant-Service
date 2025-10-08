@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @AggregateRoot
-public class PublicationSchedule {
+public class PublicationSchedule extends be.kdg.sa.restaurantservice.domain.AggregateRoot {
 
     @Identity
     private final PublicationScheduleId id;

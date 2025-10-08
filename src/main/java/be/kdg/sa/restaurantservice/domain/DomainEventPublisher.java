@@ -1,6 +1,5 @@
-package be.kdg.sa.restaurantservice.domain.restaurant;
+package be.kdg.sa.restaurantservice.domain;
 
-import be.kdg.sa.restaurantservice.domain.DomainEvent;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
@@ -13,9 +12,9 @@ public class DomainEventPublisher {
         this.publisher = publisher;
     }
 
-    public void publishEvents(Restaurant restaurant) {
-        restaurant.getDomainEvents().forEach(this::publishEvent);
-        restaurant.clearDomainEvents();
+    public void publishEvents(AggregateRoot aggregateRoot) {
+        aggregateRoot.getDomainEvents().forEach(this::publishEvent);
+        aggregateRoot.clearDomainEvents();
     }
 
     private void publishEvent(DomainEvent domainEvent) {

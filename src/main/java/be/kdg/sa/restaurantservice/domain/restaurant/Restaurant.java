@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.restaurant.dish.Dish;
 import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.dish.Money;
+import be.kdg.sa.restaurantservice.domain.restaurant.events.DishPublishedEvent;
 import be.kdg.sa.restaurantservice.domain.restaurant.schedule.WeeklySchedule;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;
@@ -14,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @AggregateRoot
-public class Restaurant {
+public class Restaurant extends be.kdg.sa.restaurantservice.domain.AggregateRoot {
 
     public static final int MAX_PUBLISHED_DISHES = 10;
 
@@ -26,8 +27,6 @@ public class Restaurant {
     private ManualOperationState manualOperationState;
 
     private List<Dish> menu;
-
-    private final List<DomainEvent> domainEvents = new ArrayList<>();
 
     public Restaurant(
             RestaurantId id,
@@ -73,10 +72,6 @@ public class Restaurant {
         return manualOperationState;
     }
 
-    public List<DomainEvent> getDomainEvents() {
-        return new ArrayList<>(domainEvents);
-    }
-
     public boolean isOpen() {
         var now = LocalDateTime.now();
 
@@ -99,14 +94,6 @@ public class Restaurant {
 
     public void resetManualOverride() {
         this.manualOperationState = ManualOperationState.AUTOMATIC;
-    }
-
-    private void addDomainEvent(DomainEvent event) {
-        this.domainEvents.add(event);
-    }
-
-    public void clearDomainEvents() {
-        this.domainEvents.clear();
     }
 
     // Methods to manage menu (add, update, remove dishes) can be added here
