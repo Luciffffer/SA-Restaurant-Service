@@ -42,4 +42,40 @@ public class RestaurantOrderRestController {
         return ResponseEntity.ok(RestaurantOrderDto.from(order));
     }
 
+    @PostMapping("/{orderId}/reject")
+    public ResponseEntity<RestaurantOrderDto> rejectOrder(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID orderId)
+    {
+        restaurantOrders.rejectOrder(
+                new OrderId(orderId),
+                new RestaurantId(restaurantId)
+        );
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{orderId}/preparing")
+    public ResponseEntity<RestaurantOrderDto> markOrderAsPreparing(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID orderId
+    ) {
+        var order = restaurantOrders.markOrderAsPreparing(
+                new OrderId(orderId),
+                new RestaurantId(restaurantId)
+        );
+        return ResponseEntity.ok(RestaurantOrderDto.from(order));
+    }
+
+    @PostMapping("/{orderId}/ready-for-pickup")
+    public ResponseEntity<RestaurantOrderDto> markOrderAsReadyForPickup(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID orderId
+    ) {
+        var order = restaurantOrders.markOrderAsReadyForPickup(
+                new OrderId(orderId),
+                new RestaurantId(restaurantId)
+        );
+        return ResponseEntity.ok(RestaurantOrderDto.from(order));
+    }
+
 }

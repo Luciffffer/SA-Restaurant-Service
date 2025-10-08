@@ -10,24 +10,20 @@ import java.util.UUID;
 @Table(name = "order_lines")
 public class JpaOrderLineEntity {
 
-    // Surrogate key
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(name = "dish_id", nullable = false)
-    private UUID dishId;
+    @EmbeddedId
+    private JpaOrderLineId id;
 
     @Column(name = "quantity", nullable = false)
     private int quantity;
 
     @ManyToOne
+    @MapsId("orderId")
     private JpaRestaurantOrderEntity order;
 
     protected JpaOrderLineEntity() { } // For JPA
 
     public JpaOrderLineEntity(UUID dishId, int quantity) {
-        this.dishId = dishId;
+        this.id = new JpaOrderLineId(dishId);
         this.quantity = quantity;
     }
 
@@ -35,6 +31,7 @@ public class JpaOrderLineEntity {
 
     public void setOrder(JpaRestaurantOrderEntity order) {
         this.order = order;
+        this.id.setOrderId(order.getId());
     }
 
     // Mapping methods
@@ -48,7 +45,7 @@ public class JpaOrderLineEntity {
 
     public OrderLine toDomain() {
         return new OrderLine(
-                new DishId(dishId),
+                new DishId(id.getDishId()),
                 quantity
         );
     }

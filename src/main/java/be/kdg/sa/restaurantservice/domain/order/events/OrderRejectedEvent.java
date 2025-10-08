@@ -4,10 +4,10 @@ import be.kdg.sa.restaurantservice.domain.DomainEvent;
 
 import java.util.UUID;
 
-public class OrderDeclinedEvent extends DomainEvent {
+public class OrderRejectedEvent extends DomainEvent {
     private final UUID orderId;
 
-    public OrderDeclinedEvent(UUID orderId) {
+    public OrderRejectedEvent(UUID orderId) {
         super();
         this.orderId = orderId;
     }

@@ -42,9 +42,22 @@ public class RestaurantOrderService {
         return order;
     }
 
-    public RestaurantOrder declineOrder(OrderId orderId, RestaurantId restaurantId) {
+    public void rejectOrder(OrderId orderId, RestaurantId restaurantId) {
         var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
-        order.decline();
+        order.reject();
+        restaurantOrders.delete(order);
+    }
+
+    public RestaurantOrder markOrderAsPreparing(OrderId orderId, RestaurantId restaurantId) {
+        var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
+        order.markPreparing();
+        restaurantOrders.save(order);
+        return order;
+    }
+
+    public RestaurantOrder markOrderAsReadyForPickup(OrderId orderId, RestaurantId restaurantId) {
+        var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
+        order.markReadyForPickup();
         restaurantOrders.save(order);
         return order;
     }

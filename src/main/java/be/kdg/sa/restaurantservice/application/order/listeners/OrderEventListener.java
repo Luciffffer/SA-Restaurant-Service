@@ -1,6 +1,8 @@
 package be.kdg.sa.restaurantservice.application.order.listeners;
 
 import be.kdg.sa.restaurantservice.application.order.listeners.contracts.OrderCreatedEvent;
+import be.kdg.sa.restaurantservice.application.order.listeners.contracts.OrderPickedUpEvent;
+import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.infrastructure.messaging.RabbitMQTopology;
 import be.kdg.sa.restaurantservice.domain.order.OrderId;
 import be.kdg.sa.restaurantservice.domain.order.OrderLine;
@@ -26,7 +28,7 @@ public class OrderEventListener {
         this.restaurantOrders = restaurantOrders;
     }
 
-    @RabbitListener(queues = RabbitMQTopology.RESTAURANT_ORDER_QUEUE)
+    @RabbitListener(queues = RabbitMQTopology.RESTAURANT_ORDER_PLACED_QUEUE)
     void onOrderCreated(OrderCreatedEvent event) {
         logger.info("Received OrderCreatedEvent: {}", event.orderId());
 
@@ -40,6 +42,7 @@ public class OrderEventListener {
         // Start of the Order lifecycle in the Restaurant Service
         // - Create a new RestaurantOrder with status PENDING
         // - Accept/Reject the order (change status to ACCEPTED or REJECTED)
+        // - Mark order preparing (change status to PREPARING)
         // - Mark order ready for pickup (change status to READY_FOR_PICKUP)
         // - Lifecycle ends after the order was picked up (delete the order)
 
@@ -50,6 +53,21 @@ public class OrderEventListener {
         );
 
         restaurantOrders.save(order);
+    }
+
+    @RabbitListener(queues = RabbitMQTopology.RESTAURANT_DELIVERY_ASSIGNMENT_PICKED_UP_QUEUE)
+    void onOrderPickedUp(OrderPickedUpEvent event) {
+        logger.info("Received OrderPickedUpEvent: {}", event.orderId());
+
+        try {
+            var order = restaurantOrders.findById(new OrderId(event.orderId()))
+                    .orElseThrow(() -> new NotFoundException("Order with id" + event.orderId() + "not found"));
+
+            restaurantOrders.delete(order); // End of lifecycle
+        } catch (NotFoundException e) {
+            logger.error(e.getMessage());
+            // Do nothing
+        }
     }
 
 }

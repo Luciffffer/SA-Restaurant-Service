@@ -1,7 +1,9 @@
 package be.kdg.sa.restaurantservice.domain.order;
 
 import be.kdg.sa.restaurantservice.domain.order.events.OrderAcceptedEvent;
-import be.kdg.sa.restaurantservice.domain.order.events.OrderDeclinedEvent;
+import be.kdg.sa.restaurantservice.domain.order.events.OrderPreparingEvent;
+import be.kdg.sa.restaurantservice.domain.order.events.OrderReadyForPickupEvent;
+import be.kdg.sa.restaurantservice.domain.order.events.OrderRejectedEvent;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;
@@ -68,12 +70,27 @@ public class RestaurantOrder extends be.kdg.sa.restaurantservice.domain.Aggregat
         addDomainEvent(new OrderAcceptedEvent(orderId.value()));
     }
 
-    public void decline() {
+    public void reject() {
         if (this.status != OrderStatus.PENDING) {
             throw new IllegalStateException("Only pending orders can be declined");
         }
-        this.status = OrderStatus.DECLINED;
-        addDomainEvent(new OrderDeclinedEvent(orderId.value()));
+        addDomainEvent(new OrderRejectedEvent(orderId.value()));
+    }
+
+    public void markPreparing() {
+        if (this.status != OrderStatus.ACCEPTED) {
+            throw new IllegalStateException("Only accepted orders can be marked as preparing");
+        }
+        this.status = OrderStatus.PREPARING;
+        addDomainEvent(new OrderPreparingEvent(orderId.value()));
+    }
+
+    public void markReadyForPickup() {
+        if (this.status != OrderStatus.PREPARING) {
+            throw new IllegalStateException("Only orders that are being prepared can be marked as ready for pickup");
+        }
+        this.status = OrderStatus.READY_FOR_PICKUP;
+        addDomainEvent(new OrderReadyForPickupEvent(orderId.value()));
     }
 
 }

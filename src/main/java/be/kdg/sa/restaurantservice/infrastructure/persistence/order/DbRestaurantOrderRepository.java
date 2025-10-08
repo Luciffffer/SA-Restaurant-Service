@@ -66,6 +66,7 @@ public class DbRestaurantOrderRepository implements RestaurantOrderRepository {
 
     @Override
     public void delete(RestaurantOrder order) {
+        domainEventPublisher.publishEvents(order);
         jpaRestaurantOrderRepository.delete(JpaRestaurantOrderEntity.fromDomain(order));
         logger.info("Deleted RestaurantOrder with id: {}", order.getOrderId().value());
     }

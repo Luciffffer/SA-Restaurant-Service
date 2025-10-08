@@ -38,6 +38,12 @@ public class JpaRestaurantOrderEntity {
         this.status = status;
     }
 
+    // Getters
+
+    public UUID getId() {
+        return id;
+    }
+
     // Setters
 
     public void setOrderLines(List<JpaOrderLineEntity> orderLines) {

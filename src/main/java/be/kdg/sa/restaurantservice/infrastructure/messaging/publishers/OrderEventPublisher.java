@@ -1,7 +1,9 @@
 package be.kdg.sa.restaurantservice.infrastructure.messaging.publishers;
 
 import be.kdg.sa.restaurantservice.domain.order.events.OrderAcceptedEvent;
-import be.kdg.sa.restaurantservice.domain.order.events.OrderDeclinedEvent;
+import be.kdg.sa.restaurantservice.domain.order.events.OrderPreparingEvent;
+import be.kdg.sa.restaurantservice.domain.order.events.OrderReadyForPickupEvent;
+import be.kdg.sa.restaurantservice.domain.order.events.OrderRejectedEvent;
 import be.kdg.sa.restaurantservice.infrastructure.messaging.RabbitMQTopology;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,12 +36,34 @@ public class OrderEventPublisher {
     }
 
     @EventListener
-    public void handleOrderDeclinedEvent(OrderDeclinedEvent event) {
-        logger.info("Order Declined Event domain event received, publishing message to RabbitMQ: {}", event);
+    public void handleOrderRejectedEvent(OrderRejectedEvent event) {
+        logger.info("Order Rejected Event domain event received, publishing message to RabbitMQ: {}", event);
 
         rabbitTemplate.convertAndSend(
                 RabbitMQTopology.RESTAURANT_EXCHANGE_NAME,
-                "order.declined",
+                "order.rejected",
+                event
+        );
+    }
+
+    @EventListener
+    public void handleOrderPreparingEvent(OrderPreparingEvent event) {
+        logger.info("Order Preparing Event domain event received, publishing message to RabbitMQ: {}", event);
+
+        rabbitTemplate.convertAndSend(
+                RabbitMQTopology.RESTAURANT_EXCHANGE_NAME,
+                "order.preparing",
+                event
+        );
+    }
+
+    @EventListener
+    public void handleOrderReadyForPickupEvent(OrderReadyForPickupEvent event) {
+        logger.info("Order Ready For Pickup Event domain event received, publishing message to RabbitMQ: {}", event);
+
+        rabbitTemplate.convertAndSend(
+                RabbitMQTopology.RESTAURANT_EXCHANGE_NAME,
+                "order.ready-for-pickup",
                 event
         );
     }
