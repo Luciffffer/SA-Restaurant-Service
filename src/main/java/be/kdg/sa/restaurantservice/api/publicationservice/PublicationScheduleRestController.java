@@ -1,7 +1,7 @@
 package be.kdg.sa.restaurantservice.api.publicationservice;
 
 import be.kdg.sa.restaurantservice.api.publicationservice.dto.PublicationScheduleDto;
-import be.kdg.sa.restaurantservice.application.PublicationScheduleService;
+import be.kdg.sa.restaurantservice.application.publicationschedule.PublicationScheduleService;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;

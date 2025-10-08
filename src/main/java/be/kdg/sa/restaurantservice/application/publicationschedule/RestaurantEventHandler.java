@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.application;
+package be.kdg.sa.restaurantservice.application.publicationschedule;
 
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleRepository;
 import be.kdg.sa.restaurantservice.domain.restaurant.DishPublishedEvent;

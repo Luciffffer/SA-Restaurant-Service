@@ -1,6 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.scheduler;
 
-import be.kdg.sa.restaurantservice.application.ScheduleExecutorService;
+import be.kdg.sa.restaurantservice.application.publicationschedule.ScheduleExecutorService;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationSchedule;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleRepository;
 import org.slf4j.Logger;
