@@ -2,12 +2,10 @@ package be.kdg.sa.restaurantservice.api.order;
 
 import be.kdg.sa.restaurantservice.api.order.dto.RestaurantOrderDto;
 import be.kdg.sa.restaurantservice.application.order.RestaurantOrderService;
+import be.kdg.sa.restaurantservice.domain.order.OrderId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -16,20 +14,32 @@ import java.util.UUID;
 @RequestMapping("/api/restaurants/{restaurantId}/orders")
 public class RestaurantOrderRestController {
 
-    private final RestaurantOrderService restaurantOrderService;
+    private final RestaurantOrderService restaurantOrders;
 
-    public RestaurantOrderRestController(RestaurantOrderService restaurantOrderService) {
-        this.restaurantOrderService = restaurantOrderService;
+    public RestaurantOrderRestController(RestaurantOrderService restaurantOrders) {
+        this.restaurantOrders = restaurantOrders;
     }
 
     @GetMapping
     public ResponseEntity<List<RestaurantOrderDto>> getOrders(
             @PathVariable UUID restaurantId
     ) {
-        var order = restaurantOrderService.getOrdersByRestaurantId(new RestaurantId(restaurantId));
-        return ResponseEntity.ok(order.stream()
+        var orders = restaurantOrders.getOrdersByRestaurantId(new RestaurantId(restaurantId));
+        return ResponseEntity.ok(orders.stream()
                 .map(RestaurantOrderDto::from)
                 .toList());
+    }
+
+    @PostMapping("/{orderId}/accept")
+    public ResponseEntity<RestaurantOrderDto> acceptOrder(
+            @PathVariable UUID restaurantId,
+            @PathVariable UUID orderId
+    ) {
+        var order = restaurantOrders.acceptOrder(
+                new OrderId(orderId),
+                new RestaurantId(restaurantId)
+        );
+        return ResponseEntity.ok(RestaurantOrderDto.from(order));
     }
 
 }

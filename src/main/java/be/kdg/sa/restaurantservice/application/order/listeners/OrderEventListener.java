@@ -1,7 +1,7 @@
-package be.kdg.sa.restaurantservice.application.order.messaging;
+package be.kdg.sa.restaurantservice.application.order.listeners;
 
-import be.kdg.sa.restaurantservice.application.order.messaging.contracts.OrderCreatedEvent;
-import be.kdg.sa.restaurantservice.config.RabbitMQTopology;
+import be.kdg.sa.restaurantservice.application.order.listeners.contracts.OrderCreatedEvent;
+import be.kdg.sa.restaurantservice.infrastructure.messaging.RabbitMQTopology;
 import be.kdg.sa.restaurantservice.domain.order.OrderId;
 import be.kdg.sa.restaurantservice.domain.order.OrderLine;
 import be.kdg.sa.restaurantservice.domain.order.RestaurantOrder;
@@ -12,6 +12,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
+
+// Part of the application layer because it handles events AND executes tasks
 
 @Component
 public class OrderEventListener {
@@ -34,6 +36,12 @@ public class OrderEventListener {
                         line.quantity()
                 ))
                 .toList();
+
+        // Start of the Order lifecycle in the Restaurant Service
+        // - Create a new RestaurantOrder with status PENDING
+        // - Accept/Reject the order (change status to ACCEPTED or REJECTED)
+        // - Mark order ready for pickup (change status to READY_FOR_PICKUP)
+        // - Lifecycle ends after the order was picked up (delete the order)
 
         var order = RestaurantOrder.create(
                 new OrderId(event.orderId()),

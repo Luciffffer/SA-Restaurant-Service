@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.config;
+package be.kdg.sa.restaurantservice.infrastructure.messaging;
 
 import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;

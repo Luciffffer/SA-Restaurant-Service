@@ -39,7 +39,6 @@ public class RestaurantOrderService {
         var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
         order.accept();
         restaurantOrders.save(order);
-        // TODO: publish event
         return order;
     }
 
@@ -47,7 +46,6 @@ public class RestaurantOrderService {
         var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
         order.decline();
         restaurantOrders.save(order);
-        // TODO: publish event
         return order;
     }
 

@@ -1,7 +1,7 @@
 package be.kdg.sa.restaurantservice.application.publicationschedule;
 
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleRepository;
-import be.kdg.sa.restaurantservice.domain.restaurant.DishPublishedEvent;
+import be.kdg.sa.restaurantservice.domain.restaurant.events.DishPublishedEvent;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
 import org.springframework.context.event.EventListener;

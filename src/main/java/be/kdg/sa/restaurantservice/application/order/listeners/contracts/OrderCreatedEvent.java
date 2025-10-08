@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.application.order.messaging.contracts;
+package be.kdg.sa.restaurantservice.application.order.listeners.contracts;
 
 import java.time.LocalDateTime;
 import java.util.List;

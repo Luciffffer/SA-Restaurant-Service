@@ -1,5 +1,7 @@
 package be.kdg.sa.restaurantservice.domain.order;
 
+import be.kdg.sa.restaurantservice.domain.order.events.OrderAcceptedEvent;
+import be.kdg.sa.restaurantservice.domain.order.events.OrderDeclinedEvent;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;
@@ -8,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @AggregateRoot
-public class RestaurantOrder {
+public class RestaurantOrder extends be.kdg.sa.restaurantservice.domain.AggregateRoot {
 
     @Identity
     private final OrderId orderId;
@@ -63,6 +65,7 @@ public class RestaurantOrder {
             throw new IllegalStateException("Only pending orders can be accepted");
         }
         this.status = OrderStatus.ACCEPTED;
+        addDomainEvent(new OrderAcceptedEvent(orderId.value()));
     }
 
     public void decline() {
@@ -70,6 +73,7 @@ public class RestaurantOrder {
             throw new IllegalStateException("Only pending orders can be declined");
         }
         this.status = OrderStatus.DECLINED;
+        addDomainEvent(new OrderDeclinedEvent(orderId.value()));
     }
 
 }
