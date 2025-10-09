@@ -1,6 +1,5 @@
 package be.kdg.sa.restaurantservice.infrastructure.persistence.order;
 
-import be.kdg.sa.restaurantservice.domain.DomainEventPublisher;
 import be.kdg.sa.restaurantservice.domain.order.OrderId;
 import be.kdg.sa.restaurantservice.domain.order.RestaurantOrder;
 import be.kdg.sa.restaurantservice.domain.order.RestaurantOrderRepository;
@@ -18,15 +17,12 @@ import java.util.Optional;
 public class DbRestaurantOrderRepository implements RestaurantOrderRepository {
 
     private final JpaRestaurantOrderRepository jpaRestaurantOrderRepository;
-    private final DomainEventPublisher domainEventPublisher;
     private static final Logger logger = LoggerFactory.getLogger(DbRestaurantOrderRepository.class);
 
     public DbRestaurantOrderRepository(
-            JpaRestaurantOrderRepository jpaRestaurantOrderRepository,
-            DomainEventPublisher domainEventPublisher
+            JpaRestaurantOrderRepository jpaRestaurantOrderRepository
     ) {
         this.jpaRestaurantOrderRepository = jpaRestaurantOrderRepository;
-        this.domainEventPublisher = domainEventPublisher;
     }
 
     // SELECT
@@ -57,7 +53,6 @@ public class DbRestaurantOrderRepository implements RestaurantOrderRepository {
 
     @Override
     public void save(RestaurantOrder order) {
-        domainEventPublisher.publishEvents(order);
         jpaRestaurantOrderRepository.save(JpaRestaurantOrderEntity.fromDomain(order));
         logger.info("Saved RestaurantOrder with id: {}", order.getOrderId().value());
     }
@@ -66,7 +61,6 @@ public class DbRestaurantOrderRepository implements RestaurantOrderRepository {
 
     @Override
     public void delete(RestaurantOrder order) {
-        domainEventPublisher.publishEvents(order);
         jpaRestaurantOrderRepository.delete(JpaRestaurantOrderEntity.fromDomain(order));
         logger.info("Deleted RestaurantOrder with id: {}", order.getOrderId().value());
     }

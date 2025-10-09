@@ -3,6 +3,7 @@ package be.kdg.sa.restaurantservice.application.restaurant;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.AddDishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.TimeSlotDto;
+import be.kdg.sa.restaurantservice.domain.DomainEventPublisher;
 import be.kdg.sa.restaurantservice.domain.restaurant.Address;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.restaurant.*;
@@ -25,9 +26,14 @@ import java.util.UUID;
 public class RestaurantService {
 
     private final RestaurantRepository restaurants;
+    private final DomainEventPublisher domainEventPublisher;
 
-    public RestaurantService(RestaurantRepository restaurants) {
+    public RestaurantService(
+            RestaurantRepository restaurants,
+            DomainEventPublisher domainEventPublisher
+    ) {
         this.restaurants = restaurants;
+        this.domainEventPublisher = domainEventPublisher;
     }
 
     // GET
@@ -136,6 +142,7 @@ public class RestaurantService {
     ) {
         var restaurant = getById(new RestaurantId(restaurantId));
         var dish = restaurant.publishDish(new DishId(dishId));
+        domainEventPublisher.publishEvents(restaurant);
         restaurants.save(restaurant);
         return dish;
     }
@@ -155,6 +162,7 @@ public class RestaurantService {
     ) {
         var restaurant = getById(new RestaurantId(restaurantId));
         restaurant.publishAllDishes();
+        domainEventPublisher.publishEvents(restaurant);
         restaurants.save(restaurant);
         return restaurant;
     }
