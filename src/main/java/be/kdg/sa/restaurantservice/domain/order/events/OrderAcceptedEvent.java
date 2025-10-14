@@ -1,6 +1,5 @@
 package be.kdg.sa.restaurantservice.domain.order.events;
 
-import be.kdg.sa.restaurantservice.api.restaurant.dto.AddressDto;
 import be.kdg.sa.restaurantservice.domain.DomainEvent;
 
 import java.util.UUID;
