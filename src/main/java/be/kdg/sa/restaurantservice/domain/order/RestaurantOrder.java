@@ -67,7 +67,7 @@ public class RestaurantOrder extends be.kdg.sa.restaurantservice.domain.Aggregat
             throw new IllegalStateException("Only pending orders can be accepted");
         }
         this.status = OrderStatus.ACCEPTED;
-        addDomainEvent(new OrderAcceptedEvent(orderId.value()));
+        addDomainEvent(new OrderAcceptedEvent(orderId.value(), restaurantId.value()));
     }
 
     public void reject() {
