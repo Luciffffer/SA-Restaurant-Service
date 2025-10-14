@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.application.order;
 
+import be.kdg.sa.restaurantservice.domain.DomainEventPublisher;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.order.OrderId;
 import be.kdg.sa.restaurantservice.domain.order.RestaurantOrder;
@@ -15,9 +16,14 @@ import java.util.List;
 public class RestaurantOrderService {
 
     private final RestaurantOrderRepository restaurantOrders;
+    private final DomainEventPublisher domainEventPublisher;
 
-    public RestaurantOrderService(RestaurantOrderRepository restaurantOrders) {
+    public RestaurantOrderService(
+            RestaurantOrderRepository restaurantOrders,
+            DomainEventPublisher domainEventPublisher
+    ) {
         this.restaurantOrders = restaurantOrders;
+        this.domainEventPublisher = domainEventPublisher;
     }
 
     public List<RestaurantOrder> getOrdersByRestaurantId(RestaurantId restaurantId) {
@@ -38,6 +44,7 @@ public class RestaurantOrderService {
     public RestaurantOrder acceptOrder(OrderId orderId, RestaurantId restaurantId) {
         var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
         order.accept();
+        domainEventPublisher.publishEvents(order);
         restaurantOrders.save(order);
         return order;
     }
@@ -45,12 +52,14 @@ public class RestaurantOrderService {
     public void rejectOrder(OrderId orderId, RestaurantId restaurantId) {
         var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
         order.reject();
+        domainEventPublisher.publishEvents(order);
         restaurantOrders.delete(order);
     }
 
     public RestaurantOrder markOrderAsPreparing(OrderId orderId, RestaurantId restaurantId) {
         var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
         order.markPreparing();
+        domainEventPublisher.publishEvents(order);
         restaurantOrders.save(order);
         return order;
     }
@@ -58,6 +67,7 @@ public class RestaurantOrderService {
     public RestaurantOrder markOrderAsReadyForPickup(OrderId orderId, RestaurantId restaurantId) {
         var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
         order.markReadyForPickup();
+        domainEventPublisher.publishEvents(order);
         restaurantOrders.save(order);
         return order;
     }

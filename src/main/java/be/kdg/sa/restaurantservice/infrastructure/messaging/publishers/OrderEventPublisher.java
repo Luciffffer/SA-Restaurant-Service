@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.messaging.publishers;
 
+import be.kdg.sa.restaurantservice.application.order.applicationevents.OrderAcceptedApplicationEvent;
 import be.kdg.sa.restaurantservice.domain.order.events.OrderAcceptedEvent;
 import be.kdg.sa.restaurantservice.domain.order.events.OrderPreparingEvent;
 import be.kdg.sa.restaurantservice.domain.order.events.OrderReadyForPickupEvent;
@@ -24,8 +25,9 @@ public class OrderEventPublisher {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    @EventListener
-    public void handleOrderAcceptedEvent(OrderAcceptedEvent event) {
+    // Application event publishers
+
+    public void publishOrderAcceptedApplicationEvent(OrderAcceptedApplicationEvent event) {
         logger.info("Order Accepted Event domain event received, publishing message to RabbitMQ: {}", event);
 
         rabbitTemplate.convertAndSend(
@@ -34,6 +36,8 @@ public class OrderEventPublisher {
                 event
         );
     }
+
+    // Domain event listeners
 
     @EventListener
     public void handleOrderRejectedEvent(OrderRejectedEvent event) {
