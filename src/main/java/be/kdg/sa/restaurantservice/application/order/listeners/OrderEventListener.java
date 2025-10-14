@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 // Part of the application layer because it handles events AND executes tasks
 
@@ -55,6 +56,7 @@ public class OrderEventListener {
         restaurantOrders.save(order);
     }
 
+    @Transactional
     @RabbitListener(queues = RabbitMQTopology.RESTAURANT_DELIVERY_ASSIGNMENT_PICKED_UP_QUEUE)
     void onOrderPickedUp(OrderPickedUpEvent event) {
         logger.info("Received OrderPickedUpEvent: {}", event.orderId());
@@ -65,7 +67,7 @@ public class OrderEventListener {
 
             restaurantOrders.delete(order); // End of lifecycle
         } catch (NotFoundException e) {
-            logger.error(e.getMessage());
+            logger.error("Order with id {} not found, cannot delete", event.orderId());
             // Do nothing
         }
     }

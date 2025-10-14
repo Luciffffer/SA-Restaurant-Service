@@ -12,7 +12,7 @@ public class RabbitMQTopology {
     public static final String DELIVERY_EXCHANGE_NAME = "delivery.events";
 
     public static final String RESTAURANT_ORDER_PLACED_QUEUE = "restaurant.order.placed";
-    public static final String RESTAURANT_DELIVERY_ASSIGNMENT_PICKED_UP_QUEUE = "restaurant.delivery.picked.up";
+    public static final String RESTAURANT_DELIVERY_ASSIGNMENT_PICKED_UP_QUEUE = "restaurant.delivery.picked-up";
 
     // Exchanges
 
@@ -52,7 +52,7 @@ public class RabbitMQTopology {
 
     @Bean
     Binding deliveryOrderPickedUpBinding() {
-        return BindingBuilder.bind(deliveryOrderPickedUpQueue()).to(deliveryExchange()).with("order.picked.up");
+        return BindingBuilder.bind(deliveryOrderPickedUpQueue()).to(deliveryExchange()).with("order.picked-up");
     }
 
 }
