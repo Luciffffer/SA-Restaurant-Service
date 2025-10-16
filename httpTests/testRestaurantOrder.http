@@ -1,0 +1,32 @@
+### Restaurant variable
+
+@restaurantId = 11903f08-2582-411d-bf0f-3e6bdd30585f
+
+## Secured API calls
+
+### Get access token for restaurant-service
+
+POST http://localhost:8180/realms/keep-dishes-going/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id = restaurant-service &
+client_secret = i5kSfMCFn1DMPnY9HP619mimCAIm92lk &
+username = gert &
+password = gert &
+grant_type = password &
+scope = openid
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token)
+%}
+
+### Get all open orders for restaurant
+GET http://localhost:8081/api/secured/restaurants/{{restaurantId}}/orders
+Authorization: Bearer {{access_token}}
+Accept: application/json
+
+### Accept order
+POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/orders/57b3b4b8-09e7-44eb-a1e7-9e7f27109a8f/accept
+Authorization: Bearer {{access_token}}
+Accept: application/json
