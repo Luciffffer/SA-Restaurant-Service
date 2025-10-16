@@ -40,6 +40,12 @@ public class RestaurantRestController {
         return ResponseEntity.ok(restaurants);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<RestaurantDto> getById(@PathVariable UUID id) {
+        final Restaurant restaurant = restaurants.getById(new RestaurantId(id));
+        return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
+    }
+
     @GetMapping("/{id}/is-open")
     public ResponseEntity<Boolean> isOpen(@PathVariable UUID id) {
         final RestaurantId restaurantId = new RestaurantId(id);
