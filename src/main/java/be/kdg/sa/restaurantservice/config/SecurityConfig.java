@@ -31,6 +31,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/restaurants/*/dishes").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/restaurants/*/dishes/by-ids").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/restaurants/*/dishes/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/restaurants/*").permitAll()
                         .anyRequest().authenticated()
                 ).sessionManagement(mgmt -> mgmt.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .oauth2ResourceServer(rs -> rs.jwt(jwt -> jwtAuthenticationConverter()));
