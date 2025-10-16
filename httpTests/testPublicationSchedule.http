@@ -23,7 +23,7 @@ scope = openid
 
 ### Create Publication Schedule
 
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/publication-schedules
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/publication-schedules
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

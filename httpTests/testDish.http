@@ -5,12 +5,12 @@
 
 ### Get Dishes
 
-GET http://localhost:8081/api/public/restaurants/{{restaurantId}}/dishes
+GET http://localhost:8081/api/restaurants/{{restaurantId}}/dishes
 accept: application/json
 
 ### Get Dish
 
-GET http://localhost:8081/api/public/restaurants/{{restaurantId}}/dishes/{{dishOfRestaurantId}}
+GET http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishOfRestaurantId}}
 accept: application/json
 
 ## Secured API calls
@@ -34,7 +34,7 @@ scope = openid
 
 ### Create Dish
 
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/dishes
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -52,13 +52,13 @@ Authorization: Bearer {{access_token}}
 
 ### Publish Dish
 
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/dishes/{{dishId}}/publish
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/publish
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ### Revise Draft
 
-PATCH http://localhost:8081/api/secured/restaurants/{{restaurantId}}/dishes/{{dishId}}/draft
+PATCH http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/draft
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -71,24 +71,24 @@ Authorization: Bearer {{access_token}}
 
 ### Unpublish Dish
 
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/dishes/{{dishId}}/unpublish
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/unpublish
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ### Mark Dish Out of Stock
 
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/dishes/{{dishId}}/out-of-stock
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/out-of-stock
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ### Mark Dish In Stock
 
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/dishes/{{dishId}}/back-in-stock
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/back-in-stock
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ### Publish All Dishes
 
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/dishes/publish-all
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/publish-all
 Content-Type: application/json
 Authorization: Bearer {{access_token}}

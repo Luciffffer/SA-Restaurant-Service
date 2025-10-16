@@ -2,7 +2,11 @@
 
 ### Get Restaurants
 
-GET http://localhost:8081/api/public/restaurants
+GET http://localhost:8081/api/restaurants
+accept: application/json
+
+### Check if restaurant is open
+GET http://localhost:8081/api/restaurants/{{restaurantId}}/is-open
 accept: application/json
 
 ## Secured API calls
@@ -26,7 +30,7 @@ scope = openid
 
 ### Create Restaurant
 
-POST http://localhost:8081/api/secured/restaurants
+POST http://localhost:8081/api/restaurants
 Authorization: Bearer {{access_token}}
 Content-Type: application/json
 
@@ -69,15 +73,15 @@ Content-Type: application/json
 
 ### Manually close restaurant
 
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/manually-close
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/manually-close
 Authorization: Bearer {{access_token}}
 
 ### Manually open restaurant
 
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/manually-open
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/manually-open
 Authorization: Bearer {{access_token}}
 
 ### Reset manual status
 
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/reset-manual-override
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/reset-manual-override
 Authorization: Bearer {{access_token}}

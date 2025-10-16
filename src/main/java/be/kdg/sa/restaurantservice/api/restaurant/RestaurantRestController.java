@@ -19,12 +19,12 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/restaurants")
-public class SecuredRestaurantRestController {
+public class RestaurantRestController {
 
     private final RestaurantService restaurants;
     private final PriceCategoryDomainService priceCategoryDomainService;
 
-    public SecuredRestaurantRestController(
+    public RestaurantRestController(
             final RestaurantService restaurants,
             final PriceCategoryDomainService priceCategoryDomainService
     ) {

@@ -22,11 +22,11 @@ scope = openid
 %}
 
 ### Get all open orders for restaurant
-GET http://localhost:8081/api/secured/restaurants/{{restaurantId}}/orders
+GET http://localhost:8081/api/restaurants/{{restaurantId}}/orders
 Authorization: Bearer {{access_token}}
 Accept: application/json
 
 ### Accept order
-POST http://localhost:8081/api/secured/restaurants/{{restaurantId}}/orders/57b3b4b8-09e7-44eb-a1e7-9e7f27109a8f/accept
+POST http://localhost:8081/api/restaurants/{{restaurantId}}/orders/57b3b4b8-09e7-44eb-a1e7-9e7f27109a8f/accept
 Authorization: Bearer {{access_token}}
 Accept: application/json

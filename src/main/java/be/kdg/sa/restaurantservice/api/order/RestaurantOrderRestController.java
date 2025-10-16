@@ -12,12 +12,12 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/secured/restaurants/{restaurantId}/orders")
-public class SecuredRestaurantOrderRestController {
+@RequestMapping("/api/restaurants/{restaurantId}/orders")
+public class RestaurantOrderRestController {
 
     private final RestaurantOrderService restaurantOrders;
 
-    public SecuredRestaurantOrderRestController(RestaurantOrderService restaurantOrders) {
+    public RestaurantOrderRestController(RestaurantOrderService restaurantOrders) {
         this.restaurantOrders = restaurantOrders;
     }
 

@@ -15,12 +15,12 @@ import java.util.UUID;
 // because PublicationSchedules are always linked to a Restaurant.
 
 @RestController
-@RequestMapping("/api/secured/restaurants/{restaurantId}/publication-schedules")
-public class SecuredPublicationScheduleRestController {
+@RequestMapping("/api/restaurants/{restaurantId}/publication-schedules")
+public class PublicationScheduleRestController {
 
     private final PublicationScheduleService publicationSchedules;
 
-    public SecuredPublicationScheduleRestController(PublicationScheduleService publicationSchedules) {
+    public PublicationScheduleRestController(PublicationScheduleService publicationSchedules) {
         this.publicationSchedules = publicationSchedules;
     }
 
