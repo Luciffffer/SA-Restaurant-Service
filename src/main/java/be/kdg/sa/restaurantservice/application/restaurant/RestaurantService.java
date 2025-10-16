@@ -3,6 +3,7 @@ package be.kdg.sa.restaurantservice.application.restaurant;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.AddDishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.TimeSlotDto;
+import be.kdg.sa.restaurantservice.application.security.SecurityService;
 import be.kdg.sa.restaurantservice.domain.DomainEventPublisher;
 import be.kdg.sa.restaurantservice.domain.restaurant.Address;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
@@ -27,13 +28,16 @@ public class RestaurantService {
 
     private final RestaurantRepository restaurants;
     private final DomainEventPublisher domainEventPublisher;
+    private final SecurityService securityService;
 
     public RestaurantService(
             RestaurantRepository restaurants,
-            DomainEventPublisher domainEventPublisher
+            DomainEventPublisher domainEventPublisher,
+            SecurityService securityService
     ) {
         this.restaurants = restaurants;
         this.domainEventPublisher = domainEventPublisher;
+        this.securityService = securityService;
     }
 
     // GET
@@ -50,14 +54,14 @@ public class RestaurantService {
     // ADD
 
     public Restaurant add(
-        final RestaurantDto restaurantDto
+            final RestaurantDto restaurantDto
     ) {
         var address = new Address(
-            restaurantDto.address().street(),
-            restaurantDto.address().number(),
-            restaurantDto.address().city(),
-            restaurantDto.address().postalCode(),
-            restaurantDto.address().country()
+                restaurantDto.address().street(),
+                restaurantDto.address().number(),
+                restaurantDto.address().city(),
+                restaurantDto.address().postalCode(),
+                restaurantDto.address().country()
         );
 
         var info = new RestaurantInfo.Builder()

@@ -5,25 +5,23 @@ import be.kdg.sa.restaurantservice.api.restaurant.dto.DishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDishesResponse;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.application.restaurant.RestaurantService;
-import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.PriceCategoryDomainService;
-import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/restaurants")
-public class RestaurantRestController {
+@RequestMapping("/api/secured/restaurants")
+public class SecuredRestaurantRestController {
 
     private final RestaurantService restaurants;
     private final PriceCategoryDomainService priceCategoryDomainService;
 
-    public RestaurantRestController(
+    public SecuredRestaurantRestController(
             final RestaurantService restaurants,
             final PriceCategoryDomainService priceCategoryDomainService
     ) {
@@ -31,30 +29,15 @@ public class RestaurantRestController {
         this.priceCategoryDomainService = priceCategoryDomainService;
     }
 
-    @GetMapping
-    public ResponseEntity<List<RestaurantDto>> getAll() {
-        List<RestaurantDto> restaurants = this.restaurants.getAll()
-                .stream()
-                .map(restaurant -> RestaurantDto.from(restaurant, priceCategoryDomainService))
-                .toList();
-        return ResponseEntity.ok(restaurants);
-    }
-
-    @GetMapping("/{id}/is-open")
-    public ResponseEntity<Boolean> isOpen(@PathVariable UUID id) {
-        final RestaurantId restaurantId = new RestaurantId(id);
-        final Restaurant restaurant = restaurants.getById(restaurantId);
-
-        return ResponseEntity.ok(restaurant.isOpen());
-    }
-
     @PostMapping
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantDto> add(@Valid @RequestBody RestaurantDto restaurantDto) {
         var restaurant = restaurants.add(restaurantDto);
         return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
     }
 
     @PostMapping("/{restaurantId}/manually-open")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantDto> overrideToOpen(
             @PathVariable UUID restaurantId
     ) {
@@ -63,6 +46,7 @@ public class RestaurantRestController {
     }
 
     @PostMapping("/{restaurantId}/manually-close")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantDto> overrideToClose(
             @PathVariable UUID restaurantId
     ) {
@@ -71,6 +55,7 @@ public class RestaurantRestController {
     }
 
     @PostMapping("/{restaurantId}/reset-manual-override")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantDto> resetManualOverride(
             @PathVariable UUID restaurantId
     ) {
@@ -80,37 +65,8 @@ public class RestaurantRestController {
 
     // Dishes
 
-    @GetMapping("/{restaurantId}/dishes")
-    public ResponseEntity<RestaurantDishesResponse> getDishes(
-            @PathVariable UUID restaurantId
-    ) {
-        var restaurant = restaurants.getById(new RestaurantId(restaurantId));
-        return ResponseEntity.ok(RestaurantDishesResponse.from(restaurant));
-    }
-
-    @GetMapping("/{restaurantId}/dishes/by-ids")
-    public ResponseEntity<List<DishDto>> getDishesByIds(
-            @PathVariable UUID restaurantId,
-            @RequestParam List<UUID> dishIds
-    ) {
-        var restaurant = restaurants.getById(new RestaurantId(restaurantId));
-        var dishes = restaurant.findDishesByIds(dishIds.stream().map(DishId::new).toList());
-        return ResponseEntity.ok(dishes.stream().map(DishDto::from).toList());
-    }
-
-    @GetMapping("/{restaurantId}/dishes/{dishId}")
-    public ResponseEntity<DishDto> getDish(
-            @PathVariable UUID restaurantId,
-            @PathVariable UUID dishId) {
-
-        var restaurant = restaurants.getById(new RestaurantId(restaurantId));
-
-        var dish = restaurant.findDishById(new DishId(dishId));
-        return ResponseEntity.ok(DishDto.from(dish));
-    }
-
-
     @PostMapping("/{restaurantId}/dishes")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<DishDto> addDish(
             @PathVariable UUID restaurantId,
             @Valid @RequestBody AddDishDto dishDto
@@ -120,6 +76,7 @@ public class RestaurantRestController {
     }
 
     @PatchMapping("/{restaurantId}/dishes/{dishId}/draft")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<DishDto> updateDish(
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId,
@@ -134,6 +91,7 @@ public class RestaurantRestController {
     }
 
     @PostMapping("/{restaurantId}/dishes/{dishId}/publish")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<DishDto> publishDish(
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
@@ -143,6 +101,7 @@ public class RestaurantRestController {
     }
 
     @PostMapping("/{restaurantId}/dishes/{dishId}/unpublish")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<DishDto> unpublishDish(
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
@@ -152,6 +111,7 @@ public class RestaurantRestController {
     }
 
     @PostMapping("/{restaurantId}/dishes/publish-all")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantDishesResponse> publishAllDishes(
             @PathVariable UUID restaurantId
     ) {
@@ -160,6 +120,7 @@ public class RestaurantRestController {
     }
 
     @PostMapping("/{restaurantId}/dishes/{dishId}/out-of-stock")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<DishDto> markDishOutOfStock(
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
@@ -169,6 +130,7 @@ public class RestaurantRestController {
     }
 
     @PostMapping("/{restaurantId}/dishes/{dishId}/back-in-stock")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<DishDto> markDishBackInStock(
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId

@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.application.order.RestaurantOrderService;
 import be.kdg.sa.restaurantservice.domain.order.OrderId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,6 +22,7 @@ public class RestaurantOrderRestController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<List<RestaurantOrderDto>> getOrders(
             @PathVariable UUID restaurantId
     ) {
@@ -31,6 +33,7 @@ public class RestaurantOrderRestController {
     }
 
     @PostMapping("/{orderId}/accept")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantOrderDto> acceptOrder(
             @PathVariable UUID restaurantId,
             @PathVariable UUID orderId
@@ -43,6 +46,7 @@ public class RestaurantOrderRestController {
     }
 
     @PostMapping("/{orderId}/reject")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantOrderDto> rejectOrder(
             @PathVariable UUID restaurantId,
             @PathVariable UUID orderId)
@@ -55,6 +59,7 @@ public class RestaurantOrderRestController {
     }
 
     @PostMapping("/{orderId}/preparing")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantOrderDto> markOrderAsPreparing(
             @PathVariable UUID restaurantId,
             @PathVariable UUID orderId
@@ -67,6 +72,7 @@ public class RestaurantOrderRestController {
     }
 
     @PostMapping("/{orderId}/ready-for-pickup")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantOrderDto> markOrderAsReadyForPickup(
             @PathVariable UUID restaurantId,
             @PathVariable UUID orderId

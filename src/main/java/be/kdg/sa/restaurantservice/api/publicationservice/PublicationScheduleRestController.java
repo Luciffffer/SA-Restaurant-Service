@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.application.publicationschedule.PublicationSc
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,6 +25,7 @@ public class PublicationScheduleRestController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<PublicationScheduleDto> add(
             @PathVariable("restaurantId") UUID restaurantId,
             @Valid @RequestBody PublicationScheduleDto dto
@@ -36,6 +38,7 @@ public class PublicationScheduleRestController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<List<PublicationScheduleDto>> getAll(
             @PathVariable("restaurantId") UUID restaurantId
     ) {
