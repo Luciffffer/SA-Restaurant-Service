@@ -9,7 +9,7 @@ POST http://localhost:8180/realms/keep-dishes-going/protocol/openid-connect/toke
 Content-Type: application/x-www-form-urlencoded
 
 client_id = restaurant-service &
-client_secret = i5kSfMCFn1DMPnY9HP619mimCAIm92lk &
+client_secret = 7BkqlwyLOhZ6nWyfcWoSod8XAsTJgGCi &
 username = gert &
 password = gert &
 grant_type = password &

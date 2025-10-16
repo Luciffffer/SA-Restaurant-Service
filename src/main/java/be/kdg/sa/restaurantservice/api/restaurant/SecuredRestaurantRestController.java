@@ -7,6 +7,7 @@ import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.application.restaurant.RestaurantService;
 import be.kdg.sa.restaurantservice.domain.restaurant.PriceCategoryDomainService;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
+import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -71,7 +72,7 @@ public class SecuredRestaurantRestController {
             @PathVariable UUID restaurantId,
             @Valid @RequestBody AddDishDto dishDto
     ) {
-        var dish = restaurants.addDish(restaurantId, dishDto);
+        var dish = restaurants.addDish(new RestaurantId(restaurantId), dishDto);
         return ResponseEntity.ok(DishDto.from(dish));
     }
 
@@ -83,8 +84,8 @@ public class SecuredRestaurantRestController {
             @Valid @RequestBody AddDishDto dishDto
     ) {
         var dish = restaurants.reviseDishDraft(
-                restaurantId,
-                dishId,
+                new RestaurantId(restaurantId),
+                new DishId(dishId),
                 dishDto
         );
         return ResponseEntity.ok(DishDto.from(dish));
@@ -96,7 +97,7 @@ public class SecuredRestaurantRestController {
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
     ) {
-        var dish = restaurants.publishDish(restaurantId, dishId);
+        var dish = restaurants.publishDish(new RestaurantId(restaurantId), new DishId(dishId));
         return ResponseEntity.ok(DishDto.from(dish));
     }
 
@@ -106,7 +107,7 @@ public class SecuredRestaurantRestController {
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
     ) {
-        var dish = restaurants.unpublishDish(restaurantId, dishId);
+        var dish = restaurants.unpublishDish(new RestaurantId(restaurantId), new DishId(dishId));
         return ResponseEntity.ok(DishDto.from(dish));
     }
 
@@ -115,7 +116,7 @@ public class SecuredRestaurantRestController {
     public ResponseEntity<RestaurantDishesResponse> publishAllDishes(
             @PathVariable UUID restaurantId
     ) {
-        var restaurant = restaurants.publishAllDishes(restaurantId);
+        var restaurant = restaurants.publishAllDishes(new RestaurantId(restaurantId));
         return ResponseEntity.ok(RestaurantDishesResponse.from(restaurant));
     }
 
@@ -125,7 +126,7 @@ public class SecuredRestaurantRestController {
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
     ) {
-        var dish = restaurants.markDishOutOfStock(restaurantId, dishId, true);
+        var dish = restaurants.markDishOutOfStock(new RestaurantId(restaurantId), new DishId(dishId), true);
         return ResponseEntity.ok(DishDto.from(dish));
     }
 
@@ -135,7 +136,7 @@ public class SecuredRestaurantRestController {
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
     ) {
-        var dish = restaurants.markDishOutOfStock(restaurantId, dishId, false);
+        var dish = restaurants.markDishOutOfStock(new RestaurantId(restaurantId), new DishId(dishId), false);
         return ResponseEntity.ok(DishDto.from(dish));
     }
 }

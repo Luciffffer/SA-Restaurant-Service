@@ -2,6 +2,7 @@ package be.kdg.sa.restaurantservice.domain.restaurant;
 
 import be.kdg.sa.restaurantservice.domain.DomainEvent;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.dish.Dish;
 import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.dish.Money;
@@ -21,7 +22,7 @@ public class Restaurant extends be.kdg.sa.restaurantservice.domain.AggregateRoot
 
     @Identity
     private final RestaurantId id;
-
+    private final OwnerId ownerId;
     private RestaurantInfo info;
     private WeeklySchedule weeklySchedule;
     private ManualOperationState manualOperationState;
@@ -31,19 +32,20 @@ public class Restaurant extends be.kdg.sa.restaurantservice.domain.AggregateRoot
     public Restaurant(
             RestaurantId id,
             RestaurantInfo info,
-            WeeklySchedule weeklySchedule
+            WeeklySchedule weeklySchedule, OwnerId ownerId
     ) {
-        this(id, info, weeklySchedule, new ArrayList<>(), ManualOperationState.AUTOMATIC);
+        this(id, ownerId, info, weeklySchedule, new ArrayList<>(), ManualOperationState.AUTOMATIC);
     }
 
     public Restaurant(
-            RestaurantId id,
+            RestaurantId id, OwnerId ownerId,
             RestaurantInfo info,
             WeeklySchedule weeklySchedule,
             List<Dish> menu,
             ManualOperationState manualOperationState
     ) {
         this.id = id;
+        this.ownerId = ownerId;
         this.info = info;
         this.weeklySchedule = weeklySchedule;
         this.menu = menu != null ? new ArrayList<>(menu) : new ArrayList<>();
@@ -70,6 +72,10 @@ public class Restaurant extends be.kdg.sa.restaurantservice.domain.AggregateRoot
 
     public ManualOperationState getManualOperationState() {
         return manualOperationState;
+    }
+
+    public OwnerId getOwnerId() {
+        return ownerId;
     }
 
     public boolean isOpen() {
