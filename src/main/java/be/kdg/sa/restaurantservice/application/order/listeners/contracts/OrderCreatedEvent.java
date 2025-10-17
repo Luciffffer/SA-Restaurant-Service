@@ -11,7 +11,7 @@ public record OrderCreatedEvent(
         LocalDateTime createdAt
 ) {
     public record OrderLineData(
-            UUID productId,
+            UUID dishId,
             int quantity
     ) { }
 }

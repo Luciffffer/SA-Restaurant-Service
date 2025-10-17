@@ -35,7 +35,7 @@ public class OrderEventListener {
 
         var orderLines = event.orderLines().stream()
                 .map(line -> new OrderLine(
-                        new DishId(line.productId()),
+                        new DishId(line.dishId()),
                         line.quantity()
                 ))
                 .toList();
