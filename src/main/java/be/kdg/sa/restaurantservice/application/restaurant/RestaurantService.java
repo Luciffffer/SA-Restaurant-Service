@@ -3,6 +3,7 @@ package be.kdg.sa.restaurantservice.application.restaurant;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.AddDishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.TimeSlotDto;
+import be.kdg.sa.restaurantservice.domain.exceptions.OwnerAlreadyHasRestaurantException;
 import be.kdg.sa.restaurantservice.domain.exceptions.UnauthorizedException;
 import be.kdg.sa.restaurantservice.application.security.SecurityService;
 import be.kdg.sa.restaurantservice.domain.DomainEventPublisher;
@@ -22,7 +23,6 @@ import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 @Service
 @Transactional
@@ -55,11 +55,14 @@ public class RestaurantService {
 
     // ADD
 
+
     public Restaurant add(
             final RestaurantDto restaurantDto
     ) {
 
         OwnerId ownerId = new OwnerId(securityService.getUserId());
+
+        ensureOwnerHasNoRestaurant(ownerId);
 
         var address = new Address(
                 restaurantDto.address().street(),
@@ -89,6 +92,12 @@ public class RestaurantService {
 
         restaurants.save(restaurant);
         return restaurant;
+    }
+
+    private void ensureOwnerHasNoRestaurant(OwnerId ownerId) {
+        if (restaurants.existsByOwnerId(ownerId)) {
+            throw new OwnerAlreadyHasRestaurantException("Owner already has a restaurant");
+        }
     }
 
     public Dish addDish(

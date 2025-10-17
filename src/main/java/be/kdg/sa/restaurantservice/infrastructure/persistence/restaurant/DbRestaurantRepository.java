@@ -65,4 +65,9 @@ public class DbRestaurantRepository implements RestaurantRepository {
     public boolean isOwnerOfRestaurant(OwnerId ownerId, RestaurantId restaurantId) {
         return jpaRestaurantRepository.isOwnerOfRestaurant(ownerId.value(), restaurantId.value());
     }
+
+    @Override
+    public boolean existsByOwnerId(OwnerId ownerId) {
+        return jpaRestaurantRepository.existsByOwnerId(ownerId.value());
+    }
 }

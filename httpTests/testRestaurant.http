@@ -41,7 +41,7 @@ Content-Type: application/json
   "contactEmail": "help@burgerking.com",
   "type": "0",
   "address": {
-    "street": "antwerpenstraat",
+    "street": "Antwerpenstraat",
     "number": "128",
     "city": "Antwerp",
     "postalCode": "6969",

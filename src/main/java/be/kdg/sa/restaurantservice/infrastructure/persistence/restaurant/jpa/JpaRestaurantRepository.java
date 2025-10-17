@@ -20,4 +20,6 @@ public interface JpaRestaurantRepository extends JpaRepository<JpaRestaurantEnti
             @Param("ownerId") UUID ownerId,
             @Param("restaurantId") UUID restaurantId
     );
+
+    boolean existsByOwnerId(UUID value);
 }
