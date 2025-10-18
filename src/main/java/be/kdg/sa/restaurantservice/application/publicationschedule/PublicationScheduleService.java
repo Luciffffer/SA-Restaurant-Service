@@ -1,6 +1,6 @@
 package be.kdg.sa.restaurantservice.application.publicationschedule;
 
-import be.kdg.sa.restaurantservice.api.publicationservice.dto.PublicationScheduleDto;
+import be.kdg.sa.restaurantservice.api.publicationschedule.dto.PublicationScheduleDto;
 import be.kdg.sa.restaurantservice.application.restaurant.RestaurantService;
 import be.kdg.sa.restaurantservice.application.security.SecurityService;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;

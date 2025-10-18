@@ -1,14 +1,19 @@
 package be.kdg.sa.restaurantservice.api.restaurant;
 
+import be.kdg.sa.restaurantservice.config.TestSecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.UUID;
 
+import static be.kdg.sa.restaurantservice.util.TestHelper.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -16,6 +21,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@Import(TestSecurityConfig.class)
 class RestaurantRestControllerTest {
 
     @Autowired
@@ -35,6 +41,106 @@ class RestaurantRestControllerTest {
 
     @Test
     void shouldAddRestaurant() throws Exception {
+        // Arrange
+        var ownerId = generateRandomUserId();
+
+        String newRestaurantJson = """
+                {
+                	"name": "Burger King",
+                    "logoUrl": "https://logo.test/test",
+                    "coverImageUrl": "https://cover.test/test",
+                    "contactEmail": "help@burgerking.com",
+                    "type": "0",
+                    "address": {
+                        "street": "Antwerpenstraat",
+                        "number": "128",
+                        "city": "Antwerp",
+                        "postalCode": "6969",
+                        "country": "Belgium"
+                    },
+                    "schedule": {
+                        "tuesday": [
+                            {
+                                "open": "09:00",
+                                "close": "12:00"
+                            },
+                            {
+                                "open": "13:00",
+                                "close": "18:00"
+                            }
+                        ],
+                        "monday": [
+                            {
+                                "open": "09:30",
+                                "close": "17:00"
+                            }
+                        ]
+                    }
+                }
+                """;
+
+        // Act & Assert
+        mockMvc.perform(post("/api/restaurants")
+                        .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner")))
+                        .accept(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(newRestaurantJson))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.id").isNotEmpty())
+                .andExpect(jsonPath("$.name").value("Burger King"))
+                .andExpect(jsonPath("$.logoUrl").value("https://logo.test/test"))
+                .andExpect(jsonPath("$.coverImageUrl").value("https://cover.test/test"))
+                .andExpect(jsonPath("$.contactEmail").value("help@burgerking.com"))
+                .andExpect(jsonPath("$.type").value("SNACKBAR"))
+                .andExpect(jsonPath("$.address.street").value("Antwerpenstraat"))
+                .andExpect(jsonPath("$.address.number").value("128"))
+                .andExpect(jsonPath("$.address.city").value("Antwerp"))
+                .andExpect(jsonPath("$.address.postalCode").value("6969"))
+                .andExpect(jsonPath("$.address.country").value("Belgium"))
+                .andExpect(jsonPath("$.schedule.MONDAY[0].open").value("09:30"))
+                .andExpect(jsonPath("$.schedule.MONDAY[0].close").value("17:00"))
+                .andExpect(jsonPath("$.schedule.TUESDAY[0].open").value("09:00"))
+                .andExpect(jsonPath("$.schedule.TUESDAY[0].close").value("12:00"))
+                .andExpect(jsonPath("$.schedule.TUESDAY[1].open").value("13:00"))
+                .andExpect(jsonPath("$.schedule.TUESDAY[1].close").value("18:00"));
+    }
+
+    @Test
+    void shouldReturnBadRequestWhenAddingInvalidRestaurant() throws Exception {
+        // Arrange
+        var ownerId = generateRandomUserId();
+
+        String newRestaurantJson = """
+                {
+                	"name": "",
+                    "logoUrl": "invalid-url",
+                    "contactEmail": "not-an-email",
+                    "type": "5",
+                    "address": {
+                        "street": "",
+                        "number": "",
+                        "city": "",
+                        "postalCode": "",
+                        "country": ""
+                    },
+                    "schedule": {}
+                }
+                """;
+
+        // Act & Assert
+        mockMvc.perform(post("/api/restaurants")
+                        .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner")))
+                        .accept(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(newRestaurantJson))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldReturnUnauthorizedWhenAddingRestaurantWithoutAuth() throws Exception {
         // Arrange
         String newRestaurantJson = """
                 {
@@ -76,53 +182,7 @@ class RestaurantRestControllerTest {
                         .accept(MediaType.APPLICATION_JSON)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(newRestaurantJson))
-                .andExpect(status().isOk())
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.id").isNotEmpty())
-                .andExpect(jsonPath("$.name").value("Burger King"))
-                .andExpect(jsonPath("$.logoUrl").value("https://logo.test/test"))
-                .andExpect(jsonPath("$.coverImageUrl").value("https://cover.test/test"))
-                .andExpect(jsonPath("$.contactEmail").value("help@burgerking.com"))
-                .andExpect(jsonPath("$.type").value("SNACKBAR"))
-                .andExpect(jsonPath("$.address.street").value("Antwerpenstraat"))
-                .andExpect(jsonPath("$.address.number").value("128"))
-                .andExpect(jsonPath("$.address.city").value("Antwerp"))
-                .andExpect(jsonPath("$.address.postalCode").value("6969"))
-                .andExpect(jsonPath("$.address.country").value("Belgium"))
-                .andExpect(jsonPath("$.schedule.MONDAY[0].open").value("09:30"))
-                .andExpect(jsonPath("$.schedule.MONDAY[0].close").value("17:00"))
-                .andExpect(jsonPath("$.schedule.TUESDAY[0].open").value("09:00"))
-                .andExpect(jsonPath("$.schedule.TUESDAY[0].close").value("12:00"))
-                .andExpect(jsonPath("$.schedule.TUESDAY[1].open").value("13:00"))
-                .andExpect(jsonPath("$.schedule.TUESDAY[1].close").value("18:00"));
-    }
-
-    @Test
-    void shouldReturnBadRequestWhenAddingInvalidRestaurant() throws Exception {
-        // Arrange
-        String newRestaurantJson = """
-                {
-                	"name": "",
-                    "logoUrl": "invalid-url",
-                    "contactEmail": "not-an-email",
-                    "type": "5",
-                    "address": {
-                        "street": "",
-                        "number": "",
-                        "city": "",
-                        "postalCode": "",
-                        "country": ""
-                    },
-                    "schedule": {}
-                }
-                """;
-
-        // Act & Assert
-        mockMvc.perform(post("/api/restaurants")
-                        .accept(MediaType.APPLICATION_JSON)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(newRestaurantJson))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isUnauthorized());
     }
 
     // Get dishes of a restaurant
@@ -130,7 +190,8 @@ class RestaurantRestControllerTest {
     @Test
     void shouldGetRestaurantDishes() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
 
         // Act & Assert
         mockMvc.perform(get("/api/restaurants/{restaurantId}/dishes", restaurantId))
@@ -146,7 +207,8 @@ class RestaurantRestControllerTest {
     @Test
     void shouldAddDishToRestaurant() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
 
         String newDishJson = """
                 {
@@ -158,8 +220,10 @@ class RestaurantRestControllerTest {
                 """;
 
         mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes", restaurantId)
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content(newDishJson))
+                        .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner")))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(newDishJson))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.id").isNotEmpty())
@@ -173,7 +237,8 @@ class RestaurantRestControllerTest {
     @Test
     void shouldReturnBadRequestWhenAddingInvalidDish() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
 
         String newDishJson = """
                 {
@@ -186,9 +251,35 @@ class RestaurantRestControllerTest {
 
         // Act & Assert
         mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes", restaurantId)
+                        .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner")))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(newDishJson))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldReturnUnauthorizedWhenAddingDishWithNonOwnerAuth() throws Exception {
+        // Arrange
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
+
+        String newDishJson = """
+                {
+                    "name": "Cheeseburger",
+                    "description": "A delicious cheeseburger with lettuce, tomato, and cheese.",
+                    "price": 8.99,
+                    "imageUrl": "https://test.com/cheeseburger.jpg"
+                }
+                """;
+
+        // Act & Assert
+        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes", restaurantId)
+                        .with(jwt().jwt(jwt -> jwt.claim("sub", "3abb7eed-5133-4d8e-b490-d9795f90678b"))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner")))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(newDishJson))
+                .andExpect(status().isForbidden());
     }
 
     // Update dish draft
@@ -196,8 +287,9 @@ class RestaurantRestControllerTest {
     @Test
     void shouldUpdateDishDraft() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
-        var dishId = createTestDish(restaurantId);
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
+        var dishId = createTestDish(mockMvc, restaurantId, ownerId);
 
         String updatedDishJson = """
                 {
@@ -210,6 +302,8 @@ class RestaurantRestControllerTest {
 
         // Act & Assert
         mockMvc.perform(patch("/api/restaurants/{restaurantId}/dishes/{dishId}/draft", restaurantId, dishId)
+                        .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner")))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(updatedDishJson))
                 .andExpect(status().isOk())
@@ -224,8 +318,9 @@ class RestaurantRestControllerTest {
     @Test
     void shouldReturnBadRequestWhenUpdatingDishWithInvalidData() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
-        var dishId = createTestDish(restaurantId);
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
+        var dishId = createTestDish(mockMvc, restaurantId, ownerId);
 
         String updatedDishJson = """
                 {
@@ -238,6 +333,8 @@ class RestaurantRestControllerTest {
 
         // Act & Assert
         mockMvc.perform(patch("/api/restaurants/{restaurantId}/dishes/{dishId}/draft", restaurantId, dishId)
+                        .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner")))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(updatedDishJson))
                 .andExpect(status().isBadRequest());
@@ -248,11 +345,14 @@ class RestaurantRestControllerTest {
     @Test
     void shouldPublishDish() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
-        var dishId = createTestDish(restaurantId);
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
+        var dishId = createTestDish(mockMvc, restaurantId, ownerId);
 
         // Act & Assert
-        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/publish", restaurantId, dishId))
+        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/publish", restaurantId, dishId)
+                        .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                            .authorities(new SimpleGrantedAuthority("ROLE_owner"))))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.id").value(dishId.toString()))
@@ -265,15 +365,20 @@ class RestaurantRestControllerTest {
     @Test
     void shouldUnpublishDish() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
-        var dishId = createTestDish(restaurantId);
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
+        var dishId = createTestDish(mockMvc, restaurantId, ownerId);
 
         // First, publish the dish
-        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/publish", restaurantId, dishId))
+        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/publish", restaurantId, dishId)
+                .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner"))))
                 .andExpect(status().isOk());
 
         // Act & Assert
-        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/unpublish", restaurantId, dishId))
+        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/unpublish", restaurantId, dishId)
+                        .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner"))))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.id").value(dishId.toString()))
@@ -286,12 +391,15 @@ class RestaurantRestControllerTest {
     @Test
     void shouldPublishAllDishes() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
-        var dishId1 = createTestDish(restaurantId);
-        var dishId2 = createTestDish(restaurantId);
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
+        var dishId1 = createTestDish(mockMvc, restaurantId, ownerId);
+        var dishId2 = createTestDish(mockMvc, restaurantId, ownerId);
 
         // Act & Assert
-        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/publish-all", restaurantId))
+        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/publish-all", restaurantId)
+                        .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner"))))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.restaurantId").value(restaurantId.toString()))
@@ -310,11 +418,14 @@ class RestaurantRestControllerTest {
     @Test
     void shouldMarkDishOutOfStock() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
-        var dishId = createTestDish(restaurantId);
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
+        var dishId = createTestDish(mockMvc, restaurantId, ownerId);
 
         // Act & Assert
-        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/out-of-stock", restaurantId, dishId))
+        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/out-of-stock", restaurantId, dishId)
+                .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner"))))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.id").value(dishId.toString()))
@@ -326,15 +437,20 @@ class RestaurantRestControllerTest {
     @Test
     void shouldMarkDishBackInStock() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
-        var dishId = createTestDish(restaurantId);
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
+        var dishId = createTestDish(mockMvc, restaurantId, ownerId);
 
         // First, mark the dish out of stock
-        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/out-of-stock", restaurantId, dishId))
+        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/out-of-stock", restaurantId, dishId)
+                .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner"))))
                 .andExpect(status().isOk());
 
         // Act & Assert
-        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/back-in-stock", restaurantId, dishId))
+        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/back-in-stock", restaurantId, dishId)
+                .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner"))))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.id").value(dishId.toString()))
@@ -356,71 +472,15 @@ class RestaurantRestControllerTest {
     @Test
     void shouldReturnNotFoundForNonExistentDish() throws Exception {
         // Arrange
-        var restaurantId = createTestRestaurant();
+        var ownerId = generateRandomUserId();
+        var restaurantId = createTestRestaurant(mockMvc, ownerId);
         var nonExistentDishId = UUID.randomUUID();
 
         // Act & Assert
-        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/publish", restaurantId, nonExistentDishId))
+        mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes/{dishId}/publish", restaurantId, nonExistentDishId)
+                .with(jwt().jwt(jwt -> jwt.claim("sub", ownerId))
+                                .authorities(new SimpleGrantedAuthority("ROLE_owner"))))
                 .andExpect(status().isNotFound());
     }
 
-    // Helpers
-
-    private UUID createTestRestaurant() throws Exception {
-        String restaurantJson = """
-            {
-                "name": "Test Restaurant",
-                "logoUrl": "https://test.com/logo",
-                "coverImageUrl": "https://test.com/cover",
-                "contactEmail": "test@restaurant.com",
-                "type": "0",
-                "address": {
-                    "street": "Test Street",
-                    "number": "123",
-                    "city": "Test City",
-                    "postalCode": "1234",
-                    "country": "Belgium"
-                },
-                "schedule": {
-                    "monday": [{"open": "09:00", "close": "17:00"}]
-                }
-            }
-            """;
-
-        var result = mockMvc.perform(post("/api/restaurants")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(restaurantJson))
-                .andExpect(status().isOk())
-                .andReturn();
-
-        String response = result.getResponse().getContentAsString();
-
-        return extractIdFromResponse(response);
-    }
-
-    private UUID createTestDish(UUID restaurantId) throws Exception {
-        String dishJson = """
-                {
-                    "name": "Test Dish",
-                    "description": "A delicious test dish.",
-                    "price": 9.99,
-                    "imageUrl": "https://test.com/dish.jpg"
-                }
-                """;
-
-        var result = mockMvc.perform(post("/api/restaurants/{restaurantId}/dishes", restaurantId)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(dishJson))
-                .andExpect(status().isOk())
-                .andReturn();
-
-        String response = result.getResponse().getContentAsString();
-
-        return extractIdFromResponse(response);
-    }
-
-    private UUID extractIdFromResponse(String response) {
-        String idString = response.split("\"id\":\"")[1].split("\"")[0];
-        return UUID.fromString(idString);
-    }
 }

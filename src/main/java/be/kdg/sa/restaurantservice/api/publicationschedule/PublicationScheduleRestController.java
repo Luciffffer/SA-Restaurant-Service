@@ -1,6 +1,6 @@
-package be.kdg.sa.restaurantservice.api.publicationservice;
+package be.kdg.sa.restaurantservice.api.publicationschedule;
 
-import be.kdg.sa.restaurantservice.api.publicationservice.dto.PublicationScheduleDto;
+import be.kdg.sa.restaurantservice.api.publicationschedule.dto.PublicationScheduleDto;
 import be.kdg.sa.restaurantservice.application.publicationschedule.PublicationScheduleService;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.validation.Valid;

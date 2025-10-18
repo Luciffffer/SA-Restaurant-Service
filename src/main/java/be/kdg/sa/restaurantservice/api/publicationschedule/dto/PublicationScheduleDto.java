@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.api.publicationservice.dto;
+package be.kdg.sa.restaurantservice.api.publicationschedule.dto;
 
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationSchedule;
 import jakarta.validation.constraints.Future;

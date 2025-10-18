@@ -1,5 +1,5 @@
-@restaurantId = da1927a4-787b-4ac7-b2a9-6fbf0bef59e8
-@dishId = f883fd54-7773-436e-971d-a2425ba54fb5
+@restaurantId = e4126af3-45e2-4c48-8eb8-88a45b5cea3f
+@dishId = 29f1440f-f3fb-48f2-b529-5f2abd989b30
 
 ## Secured API calls
 
@@ -9,7 +9,7 @@ POST http://localhost:8180/realms/keep-dishes-going/protocol/openid-connect/toke
 Content-Type: application/x-www-form-urlencoded
 
 client_id = restaurant-service &
-client_secret = 7BkqlwyLOhZ6nWyfcWoSod8XAsTJgGCi &
+client_secret = p2oBsm9hD7LcYk0QwKJBcvmT5fQqYMZ9 &
 username = gert &
 password = gert &
 grant_type = password &
@@ -31,5 +31,5 @@ Authorization: Bearer {{access_token}}
     "dishIds": [
         "{{dishId}}"
     ],
-    "publishAt": "2025-09-29T05:04:18"
+    "publishAt": "2025-12-29T05:04:18"
 }

@@ -1,4 +1,4 @@
-@restaurantId = 11903f08-2582-411d-bf0f-3e6bdd30585f
+@restaurantId = e4126af3-45e2-4c48-8eb8-88a45b5cea3f
 @dishOfRestaurantId = a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
 ## Public API calls
@@ -21,7 +21,7 @@ POST http://localhost:8180/realms/keep-dishes-going/protocol/openid-connect/toke
 Content-Type: application/x-www-form-urlencoded
 
 client_id = restaurant-service &
-client_secret = 7BkqlwyLOhZ6nWyfcWoSod8XAsTJgGCi &
+client_secret = p2oBsm9hD7LcYk0QwKJBcvmT5fQqYMZ9 &
 username = gert &
 password = gert &
 grant_type = password &
