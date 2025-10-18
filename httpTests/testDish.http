@@ -1,5 +1,7 @@
-@restaurantId = 11903f08-2582-411d-bf0f-3e6bdd30585f
+@restaurantId = e4126af3-45e2-4c48-8eb8-88a45b5cea3f
 @dishOfRestaurantId = a1b2c3d4-e5f6-7890-abcd-ef1234567890
+
+## Public API calls
 
 ### Get Dishes
 
@@ -11,10 +13,30 @@ accept: application/json
 GET http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishOfRestaurantId}}
 accept: application/json
 
+## Secured API calls
+
+### Get access token for restaurant-service
+
+POST http://localhost:8180/realms/keep-dishes-going/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id = restaurant-service &
+client_secret = p2oBsm9hD7LcYk0QwKJBcvmT5fQqYMZ9 &
+username = gert &
+password = gert &
+grant_type = password &
+scope = openid
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token)
+%}
+
 ### Create Dish
 
 POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "name": "test",
@@ -32,11 +54,13 @@ Content-Type: application/json
 
 POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/publish
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 ### Revise Draft
 
 PATCH http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/draft
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "name": "Revised Dish Draft",
@@ -49,18 +73,22 @@ Content-Type: application/json
 
 POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/unpublish
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 ### Mark Dish Out of Stock
 
 POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/out-of-stock
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 ### Mark Dish In Stock
 
 POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/{{dishId}}/back-in-stock
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 ### Publish All Dishes
 
 POST http://localhost:8081/api/restaurants/{{restaurantId}}/dishes/publish-all
 Content-Type: application/json
+Authorization: Bearer {{access_token}}

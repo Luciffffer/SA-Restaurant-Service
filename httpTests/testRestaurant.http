@@ -1,11 +1,37 @@
+## Public API calls
+
 ### Get Restaurants
 
 GET http://localhost:8081/api/restaurants
 accept: application/json
 
+### Check if restaurant is open
+GET http://localhost:8081/api/restaurants/{{restaurantId}}/is-open
+accept: application/json
+
+## Secured API calls
+
+### Get access token for restaurant-service
+
+POST http://localhost:8180/realms/keep-dishes-going/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id = restaurant-service &
+client_secret = p2oBsm9hD7LcYk0QwKJBcvmT5fQqYMZ9 &
+username = gert &
+password = gert &
+grant_type = password &
+scope = openid
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token)
+%}
+
 ### Create Restaurant
 
 POST http://localhost:8081/api/restaurants
+Authorization: Bearer {{access_token}}
 Content-Type: application/json
 
 {
@@ -15,7 +41,7 @@ Content-Type: application/json
   "contactEmail": "help@burgerking.com",
   "type": "0",
   "address": {
-    "street": "antwerpenstraat",
+    "street": "Antwerpenstraat",
     "number": "128",
     "city": "Antwerp",
     "postalCode": "6969",
@@ -43,16 +69,19 @@ Content-Type: application/json
 
 ### Restaurant variable
 
-@restaurantId = 6c1a1e55-6020-419d-bd36-b75a1f36f2f4
+@restaurantId = 11903f08-2582-411d-bf0f-3e6bdd30585f
 
 ### Manually close restaurant
 
 POST http://localhost:8081/api/restaurants/{{restaurantId}}/manually-close
+Authorization: Bearer {{access_token}}
 
 ### Manually open restaurant
 
 POST http://localhost:8081/api/restaurants/{{restaurantId}}/manually-open
+Authorization: Bearer {{access_token}}
 
 ### Reset manual status
 
 POST http://localhost:8081/api/restaurants/{{restaurantId}}/reset-manual-override
+Authorization: Bearer {{access_token}}

@@ -1,14 +1,35 @@
-@restaurantId = da1927a4-787b-4ac7-b2a9-6fbf0bef59e8
-@dishId = f883fd54-7773-436e-971d-a2425ba54fb5
+@restaurantId = e4126af3-45e2-4c48-8eb8-88a45b5cea3f
+@dishId = 29f1440f-f3fb-48f2-b529-5f2abd989b30
+
+## Secured API calls
+
+### Get access token for restaurant-service
+
+POST http://localhost:8180/realms/keep-dishes-going/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id = restaurant-service &
+client_secret = p2oBsm9hD7LcYk0QwKJBcvmT5fQqYMZ9 &
+username = gert &
+password = gert &
+grant_type = password &
+scope = openid
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token)
+%}
+
 
 ### Create Publication Schedule
 
 POST http://localhost:8081/api/restaurants/{{restaurantId}}/publication-schedules
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
     "dishIds": [
         "{{dishId}}"
     ],
-    "publishAt": "2025-09-29T05:04:18"
+    "publishAt": "2025-12-29T05:04:18"
 }

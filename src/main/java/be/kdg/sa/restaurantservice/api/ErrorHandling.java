@@ -1,5 +1,7 @@
 package be.kdg.sa.restaurantservice.api;
 
+import be.kdg.sa.restaurantservice.domain.exceptions.OwnerAlreadyHasRestaurantException;
+import be.kdg.sa.restaurantservice.domain.exceptions.UnauthorizedException;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -40,7 +42,20 @@ public class ErrorHandling {
         return ResponseEntity.status(409).body(errorResponse);
     }
 
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<ErrorResponse> handleUnauthorizedException(final UnauthorizedException ex) {
+        ErrorResponse errorResponse = new ErrorResponse(ex.getMessage());
+        return ResponseEntity.status(403).body(errorResponse);
+    }
+
+    @ExceptionHandler(OwnerAlreadyHasRestaurantException.class)
+    public ResponseEntity<ErrorResponse> handleOwnerAlreadyHasRestaurantException(final OwnerAlreadyHasRestaurantException ex) {
+        ErrorResponse errorResponse = new ErrorResponse(ex.getMessage());
+        return ResponseEntity.status(409).body(errorResponse);
+    }
+
     public record ErrorResponse(
             String message
-    ) { }
+    ) {
+    }
 }

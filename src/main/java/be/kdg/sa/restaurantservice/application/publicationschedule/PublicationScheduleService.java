@@ -1,7 +1,11 @@
 package be.kdg.sa.restaurantservice.application.publicationschedule;
 
-import be.kdg.sa.restaurantservice.api.publicationservice.dto.PublicationScheduleDto;
+import be.kdg.sa.restaurantservice.api.publicationschedule.dto.PublicationScheduleDto;
+import be.kdg.sa.restaurantservice.application.restaurant.RestaurantService;
+import be.kdg.sa.restaurantservice.application.security.SecurityService;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
+import be.kdg.sa.restaurantservice.domain.exceptions.UnauthorizedException;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationSchedule;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleDomainService;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleId;
@@ -20,21 +24,26 @@ public class PublicationScheduleService {
 
     private final PublicationScheduleRepository publicationSchedules;
     private final RestaurantRepository restaurants;
+    private final RestaurantService restaurantService;
     private final PublicationScheduleDomainService publicationScheduleDomainService;
+    private final SecurityService securityService;
 
     public PublicationScheduleService(
             PublicationScheduleRepository publicationSchedules,
-            RestaurantRepository restaurants,
-            PublicationScheduleDomainService publicationScheduleDomainService
+            RestaurantRepository restaurants, RestaurantService restaurantService,
+            PublicationScheduleDomainService publicationScheduleDomainService, SecurityService securityService
     ) {
         this.publicationSchedules = publicationSchedules;
         this.restaurants = restaurants;
+        this.restaurantService = restaurantService;
         this.publicationScheduleDomainService = publicationScheduleDomainService;
+        this.securityService = securityService;
     }
 
     // GET
 
     public java.util.List<PublicationSchedule> getAll(RestaurantId restaurantId) {
+        verifyOwnership(restaurantId);
         var restaurant = restaurants.findById(restaurantId)
                 .orElseThrow(() -> new NotFoundException("Restaurant with id " + restaurantId.value() + " not found"));
         return publicationSchedules.findAllByRestaurantId(restaurantId);
@@ -43,9 +52,10 @@ public class PublicationScheduleService {
     // ADD
 
     public PublicationSchedule add(
-        RestaurantId restaurantId,
-        PublicationScheduleDto publicationScheduleDto
+            RestaurantId restaurantId,
+            PublicationScheduleDto publicationScheduleDto
     ) {
+        verifyOwnership(restaurantId);
         var restaurant = restaurants.findById(restaurantId)
                 .orElseThrow(() -> new NotFoundException("Restaurant with id " + restaurantId.value() + " not found"));
 
@@ -58,7 +68,6 @@ public class PublicationScheduleService {
         var updatedSchedules = publicationScheduleDomainService.prepareScheduleUpdates(dishIds, existingSchedules);
 
         handleScheduleUpdates(updatedSchedules);
-
 
 
         var newSchedule = new PublicationSchedule(
@@ -79,6 +88,15 @@ public class PublicationScheduleService {
             } else {
                 publicationSchedules.save(schedule);
             }
+        }
+    }
+
+    private void verifyOwnership(RestaurantId restaurantId) {
+        // This is the owner (user) that comes out of the security context
+        OwnerId currentOwnerId = new OwnerId(securityService.getUserId());
+
+        if (!restaurantService.isOwnerOfRestaurant(currentOwnerId, restaurantId)) {
+            throw new UnauthorizedException("User not owner of this restaurant");
         }
     }
 

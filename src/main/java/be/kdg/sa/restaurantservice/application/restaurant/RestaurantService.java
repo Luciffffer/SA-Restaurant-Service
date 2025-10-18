@@ -3,7 +3,11 @@ package be.kdg.sa.restaurantservice.application.restaurant;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.AddDishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.TimeSlotDto;
+import be.kdg.sa.restaurantservice.domain.exceptions.OwnerAlreadyHasRestaurantException;
+import be.kdg.sa.restaurantservice.domain.exceptions.UnauthorizedException;
+import be.kdg.sa.restaurantservice.application.security.SecurityService;
 import be.kdg.sa.restaurantservice.domain.DomainEventPublisher;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.Address;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.restaurant.*;
@@ -19,7 +23,6 @@ import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 @Service
 @Transactional
@@ -27,13 +30,16 @@ public class RestaurantService {
 
     private final RestaurantRepository restaurants;
     private final DomainEventPublisher domainEventPublisher;
+    private final SecurityService securityService;
 
     public RestaurantService(
             RestaurantRepository restaurants,
-            DomainEventPublisher domainEventPublisher
+            DomainEventPublisher domainEventPublisher,
+            SecurityService securityService
     ) {
         this.restaurants = restaurants;
         this.domainEventPublisher = domainEventPublisher;
+        this.securityService = securityService;
     }
 
     // GET
@@ -49,15 +55,21 @@ public class RestaurantService {
 
     // ADD
 
+
     public Restaurant add(
-        final RestaurantDto restaurantDto
+            final RestaurantDto restaurantDto
     ) {
+
+        OwnerId ownerId = new OwnerId(securityService.getUserId());
+
+        ensureOwnerHasNoRestaurant(ownerId);
+
         var address = new Address(
-            restaurantDto.address().street(),
-            restaurantDto.address().number(),
-            restaurantDto.address().city(),
-            restaurantDto.address().postalCode(),
-            restaurantDto.address().country()
+                restaurantDto.address().street(),
+                restaurantDto.address().number(),
+                restaurantDto.address().city(),
+                restaurantDto.address().postalCode(),
+                restaurantDto.address().country()
         );
 
         var info = new RestaurantInfo.Builder()
@@ -74,18 +86,27 @@ public class RestaurantService {
         final var restaurant = new Restaurant(
                 RestaurantId.create(),
                 info,
-                schedule
+                schedule,
+                ownerId
         );
 
         restaurants.save(restaurant);
         return restaurant;
     }
 
+    private void ensureOwnerHasNoRestaurant(OwnerId ownerId) {
+        if (restaurants.existsByOwnerId(ownerId)) {
+            throw new OwnerAlreadyHasRestaurantException("Owner already has a restaurant");
+        }
+    }
+
     public Dish addDish(
-            final UUID restaurantId,
+            final RestaurantId restaurantId,
             final AddDishDto dishDto
     ) {
-        var restaurant = getById(new RestaurantId(restaurantId));
+        verifyOwnership(restaurantId);
+        var restaurant = getById(restaurantId);
+
         var dish = restaurant.addDish(
                 dishDto.name(),
                 dishDto.description(),
@@ -99,6 +120,7 @@ public class RestaurantService {
     // UPDATE
 
     public Restaurant overrideToOpen(final RestaurantId id) {
+        verifyOwnership(id);
         var restaurant = getById(id);
         restaurant.overrideToOpen();
         restaurants.save(restaurant);
@@ -106,6 +128,7 @@ public class RestaurantService {
     }
 
     public Restaurant overrideToClose(final RestaurantId id) {
+        verifyOwnership(id);
         var restaurant = getById(id);
         restaurant.overrideToClosed();
         restaurants.save(restaurant);
@@ -113,6 +136,7 @@ public class RestaurantService {
     }
 
     public Restaurant resetManualOverride(final RestaurantId id) {
+        verifyOwnership(id);
         var restaurant = getById(id);
         restaurant.resetManualOverride();
         restaurants.save(restaurant);
@@ -120,13 +144,14 @@ public class RestaurantService {
     }
 
     public Dish reviseDishDraft(
-            final UUID restaurantId,
-            final UUID dishId,
+            final RestaurantId restaurantId,
+            final DishId dishId,
             final AddDishDto dishDto
     ) {
-        var restaurant = getById(new RestaurantId(restaurantId));
+        verifyOwnership(restaurantId);
+        var restaurant = getById(restaurantId);
         var dish = restaurant.reviseDishDraft(
-                new DishId(dishId),
+                dishId,
                 dishDto.name(),
                 dishDto.description(),
                 dishDto.imageUrl(),
@@ -137,30 +162,33 @@ public class RestaurantService {
     }
 
     public Dish publishDish(
-            final UUID restaurantId,
-            final UUID dishId
+            final RestaurantId restaurantId,
+            final DishId dishId
     ) {
-        var restaurant = getById(new RestaurantId(restaurantId));
-        var dish = restaurant.publishDish(new DishId(dishId));
+        verifyOwnership(restaurantId);
+        var restaurant = getById(restaurantId);
+        var dish = restaurant.publishDish(dishId);
         domainEventPublisher.publishEvents(restaurant);
         restaurants.save(restaurant);
         return dish;
     }
 
     public Dish unpublishDish(
-            final UUID restaurantId,
-            final UUID dishId
+            final RestaurantId restaurantId,
+            final DishId dishId
     ) {
-        var restaurant = getById(new RestaurantId(restaurantId));
-        var dish = restaurant.unpublishDish(new DishId(dishId));
+        verifyOwnership(restaurantId);
+        var restaurant = getById(restaurantId);
+        var dish = restaurant.unpublishDish(dishId);
         restaurants.save(restaurant);
         return dish;
     }
 
     public Restaurant publishAllDishes(
-            final UUID restaurantId
+            final RestaurantId restaurantId
     ) {
-        var restaurant = getById(new RestaurantId(restaurantId));
+        verifyOwnership(restaurantId);
+        var restaurant = getById(restaurantId);
         restaurant.publishAllDishes();
         domainEventPublisher.publishEvents(restaurant);
         restaurants.save(restaurant);
@@ -168,15 +196,13 @@ public class RestaurantService {
     }
 
     public Dish markDishOutOfStock(
-            final UUID restaurantId,
-            final UUID dishId,
+            final RestaurantId restaurantId,
+            final DishId dishId,
             final boolean outOfStock
     ) {
-        var restaurant = getById(new RestaurantId(restaurantId));
-        var dish = restaurant.markDishOutOfStock(
-                new DishId(dishId),
-                outOfStock
-        );
+        verifyOwnership(restaurantId);
+        var restaurant = getById(restaurantId);
+        var dish = restaurant.markDishOutOfStock(dishId, outOfStock);
         restaurants.save(restaurant);
         return dish;
     }
@@ -210,5 +236,18 @@ public class RestaurantService {
         }
 
         return builder.build();
+    }
+
+    private void verifyOwnership(RestaurantId restaurantId) {
+        // This is the owner (user) that comes out of the security context
+        OwnerId currentOwnerId = new OwnerId(securityService.getUserId());
+
+        if (!isOwnerOfRestaurant(currentOwnerId, restaurantId)) {
+            throw new UnauthorizedException("User not owner of this restaurant");
+        }
+    }
+
+    public boolean isOwnerOfRestaurant(OwnerId ownerId, RestaurantId restaurantId) {
+        return restaurants.isOwnerOfRestaurant(ownerId, restaurantId);
     }
 }

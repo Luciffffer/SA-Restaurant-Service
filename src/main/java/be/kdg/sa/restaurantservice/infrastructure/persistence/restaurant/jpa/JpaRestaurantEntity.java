@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant.jpa;
 
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.ManualOperationState;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
@@ -15,6 +16,9 @@ public class JpaRestaurantEntity {
     @Id
     private UUID id;
 
+    @Column(name = "owner_id")
+    private UUID ownerId;
+
     @Column(name = "manual_operation_state", nullable = false)
     @Enumerated(EnumType.STRING)
     private ManualOperationState manualOperationState;
@@ -28,14 +32,17 @@ public class JpaRestaurantEntity {
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<JpaDishEntity> dishes;
 
-    protected JpaRestaurantEntity() {} // For JPA
+    protected JpaRestaurantEntity() {
+    } // For JPA
 
     public JpaRestaurantEntity(
             UUID id,
+            UUID ownerId,
             JpaRestaurantInfoEmbeddable info,
             ManualOperationState manualOperationState
     ) {
         this.id = id;
+        this.ownerId = ownerId;
         this.info = info;
         this.manualOperationState = manualOperationState;
     }
@@ -65,6 +72,7 @@ public class JpaRestaurantEntity {
 
         var entity = new JpaRestaurantEntity(
                 restaurant.getId().value(),
+                restaurant.getOwnerId().value(),
                 info,
                 restaurant.getManualOperationState()
         );
@@ -84,6 +92,7 @@ public class JpaRestaurantEntity {
     public Restaurant toDomain() {
         return new Restaurant(
                 new RestaurantId(this.id),
+                new OwnerId(this.ownerId),
                 this.info.toDomain(),
                 JpaTimeSlotEntity.toDomain(this.timeSlots),
                 this.dishes.stream()

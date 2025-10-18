@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.persistence.restaurant;
 
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
@@ -58,5 +59,15 @@ public class DbRestaurantRepository implements RestaurantRepository {
     @Override
     public void delete(Restaurant restaurant) {
         jpaRestaurantRepository.delete(JpaRestaurantEntity.fromDomain(restaurant));
+    }
+
+    @Override
+    public boolean isOwnerOfRestaurant(OwnerId ownerId, RestaurantId restaurantId) {
+        return jpaRestaurantRepository.isOwnerOfRestaurant(ownerId.value(), restaurantId.value());
+    }
+
+    @Override
+    public boolean existsByOwnerId(OwnerId ownerId) {
+        return jpaRestaurantRepository.existsByOwnerId(ownerId.value());
     }
 }
