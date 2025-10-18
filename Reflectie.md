@@ -1,4 +1,4 @@
-# Zelfreflectie 1
+``# Zelfreflectie 1
 ## Pre coaching
 
 ### Geschatte Progress (in procent): 27%
@@ -42,3 +42,28 @@ We hebben ook gekozen voor een pipeline met een build & test stage te testen bij
 - Is het de bedoeling dat we zelf issues toevoegen op GitLab buiten de user stories die we gekregen hebben?
 - Zit de package structuur in de projecten goed?
 - Volgens wat ik vind mag je in een application service repositories van meerdere aggregates gebruiken, maar ik wil het graag nog is navragen. Is dit correct?
+
+## Post coaching
+### Feedback
+
+We moesten erop letten dat de weights van de user stories goed in balans waren tussen ons beiden. Dit hebben we opgelost door van tevoren issues te claimen en zorgvuldig te letten op de weights, zodat er een mooie verdeling ontstond.
+
+# Zelfreflectie 2
+## Pre coaching
+
+### Geschatte Progress (in procent): 90%
+
+### Status
+
+We zijn bijna klaar met de implementatie van alle user stories. Omdat sommige issues enorm vroeg in het project gemaakt zijn, hebben we ervoor gekozen om de issues die klaar zijn op review te zetten.
+
+Na het laatste evaluatiemoment zullen we de user stories die op review staan nakijken en afronden.
+
+### Stories
+
+### Quality
+
+We zijn enorm tevreden over de kwaliteit van ons project, ookal moeten we nog wel een aantal dingen opschonen en afwerken.
+
+
+### Vragen
