@@ -46,7 +46,7 @@ We hebben ook gekozen voor een pipeline met een build & test stage te testen bij
 ## Post coaching
 ### Feedback
 
-We moesten erop letten dat de weights van de user stories goed in balans waren tussen ons beiden. Dit hebben we opgelost door van tevoren issues te claimen en zorgvuldig te letten op de weights, zodat er een mooie verdeling ontstond.
+We moesten erop letten dat de weights van de user stories goed in balans bleven tussen ons beiden. Dit hebben we opgelost door van tevoren issues te claimen en zorgvuldig te letten op de weights, zodat er een mooie verdeling ontstond.
 
 # Zelfreflectie 2
 ## Pre coaching
