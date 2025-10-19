@@ -11,8 +11,8 @@ public class RabbitMQTopology {
     public static final String ORDER_EXCHANGE_NAME = "order.events";
     public static final String DELIVERY_EXCHANGE_NAME = "delivery.events";
 
-    public static final String RESTAURANT_ORDER_PLACED_QUEUE = "restaurant.order.placed";
-    public static final String RESTAURANT_DELIVERY_ASSIGNMENT_PICKED_UP_QUEUE = "restaurant.delivery.picked-up";
+    public static final String RESTAURANT_ORDER_QUEUE = "restaurant.order";
+    public static final String RESTAURANT_DELIVERY_QUEUE = "restaurant.delivery";
 
     // Exchanges
 
@@ -34,25 +34,25 @@ public class RabbitMQTopology {
     // Queues
 
     @Bean
-    Queue restaurantOrderPlacedQueue() {
-        return QueueBuilder.nonDurable(RESTAURANT_ORDER_PLACED_QUEUE).build();
+    Queue restaurantOrderQueue() {
+        return QueueBuilder.nonDurable(RESTAURANT_ORDER_QUEUE).build();
     }
 
     @Bean
-    Queue deliveryOrderPickedUpQueue() {
-        return QueueBuilder.nonDurable(RESTAURANT_DELIVERY_ASSIGNMENT_PICKED_UP_QUEUE).build();
+    Queue restaurantDeliveryQueue() {
+        return QueueBuilder.nonDurable(RESTAURANT_DELIVERY_QUEUE).build();
     }
 
     // Bindings
 
     @Bean
     Binding orderPlacedBinding() {
-        return BindingBuilder.bind(restaurantOrderPlacedQueue()).to(orderExchange()).with("order.placed");
+        return BindingBuilder.bind(restaurantOrderQueue()).to(orderExchange()).with("order.placed");
     }
 
     @Bean
     Binding deliveryOrderPickedUpBinding() {
-        return BindingBuilder.bind(deliveryOrderPickedUpQueue()).to(deliveryExchange()).with("order.picked-up");
+        return BindingBuilder.bind(restaurantDeliveryQueue()).to(deliveryExchange()).with("order.picked-up");
     }
 
 }

@@ -1,39 +1,36 @@
-package be.kdg.sa.restaurantservice.application.order.listeners;
+package be.kdg.sa.restaurantservice.application.order.messaging;
 
-import be.kdg.sa.restaurantservice.application.order.listeners.contracts.OrderCreatedEvent;
-import be.kdg.sa.restaurantservice.application.order.listeners.contracts.OrderPickedUpEvent;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
-import be.kdg.sa.restaurantservice.infrastructure.messaging.RabbitMQTopology;
 import be.kdg.sa.restaurantservice.domain.order.OrderId;
 import be.kdg.sa.restaurantservice.domain.order.OrderLine;
 import be.kdg.sa.restaurantservice.domain.order.RestaurantOrder;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
+import be.kdg.sa.restaurantservice.infrastructure.messaging.events.OrderPlacedMessagingEvent;
 import be.kdg.sa.restaurantservice.infrastructure.persistence.order.DbRestaurantOrderRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.amqp.rabbit.annotation.RabbitListener;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-// Part of the application layer because it handles events AND executes tasks
+import java.util.List;
 
-@Component
-public class OrderEventListener {
-
-    private static final Logger logger = LoggerFactory.getLogger(OrderEventListener.class);
-
+@Service
+public class OrderMessageEventHandlerImpl implements OrderMessageEventHandler {
+    private static final Logger logger = LoggerFactory.getLogger(OrderMessageEventHandlerImpl.class);
     private final DbRestaurantOrderRepository restaurantOrders;
 
-    public OrderEventListener(DbRestaurantOrderRepository restaurantOrders) {
+    public OrderMessageEventHandlerImpl(DbRestaurantOrderRepository restaurantOrders) {
         this.restaurantOrders = restaurantOrders;
     }
 
-    @RabbitListener(queues = RabbitMQTopology.RESTAURANT_ORDER_PLACED_QUEUE)
-    void onOrderCreated(OrderCreatedEvent event) {
-        logger.info("Received OrderCreatedEvent: {}", event.orderId());
-
-        var orderLines = event.orderLines().stream()
+    @Override
+    public void handleOrderPlaced(
+            final OrderId orderId,
+            final RestaurantId restaurantId,
+            final List<OrderPlacedMessagingEvent.OrderLineData> lineData
+    ) {
+        var orderLines = lineData.stream()
                 .map(line -> new OrderLine(
                         new DishId(line.dishId()),
                         line.quantity()
@@ -48,26 +45,24 @@ public class OrderEventListener {
         // - Lifecycle ends after the order was picked up (delete the order)
 
         var order = RestaurantOrder.create(
-                new OrderId(event.orderId()),
-                new RestaurantId(event.restaurantId()),
+                orderId,
+                restaurantId,
                 orderLines
         );
 
         restaurantOrders.save(order);
     }
 
+    @Override
     @Transactional
-    @RabbitListener(queues = RabbitMQTopology.RESTAURANT_DELIVERY_ASSIGNMENT_PICKED_UP_QUEUE)
-    void onOrderPickedUp(OrderPickedUpEvent event) {
-        logger.info("Received OrderPickedUpEvent: {}", event.orderId());
-
+    public void handleOrderPickedUp(final OrderId orderId) {
         try {
-            var order = restaurantOrders.findById(new OrderId(event.orderId()))
-                    .orElseThrow(() -> new NotFoundException("Order with id" + event.orderId() + "not found"));
+            var order = restaurantOrders.findById(orderId)
+                    .orElseThrow(() -> new NotFoundException("Order with id" + orderId.value() + "not found"));
 
             restaurantOrders.delete(order); // End of lifecycle
         } catch (NotFoundException e) {
-            logger.error("Order with id {} not found, cannot delete", event.orderId());
+            logger.error("Order with id {} not found, cannot delete", orderId.value());
             // Do nothing
         }
     }

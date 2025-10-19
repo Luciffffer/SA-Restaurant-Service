@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.config;
+package be.kdg.sa.restaurantservice.infrastructure.config;
 
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.core.GrantedAuthority;

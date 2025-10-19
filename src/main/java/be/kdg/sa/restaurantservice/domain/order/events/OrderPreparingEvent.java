@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.domain.DomainEvent;
 import java.util.UUID;
 
 public class OrderPreparingEvent extends DomainEvent {
+    public static final String EVENT_TYPE = "OrderPreparing";
     private final UUID orderId;
 
     public OrderPreparingEvent(UUID orderId) {

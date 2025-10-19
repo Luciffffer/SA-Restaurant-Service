@@ -8,6 +8,7 @@ import java.util.UUID;
 // with possibly some extra information added.
 
 public class OrderAcceptedApplicationEvent extends OrderAcceptedEvent {
+    public static final String EVENT_TYPE = "OrderAccepted";
     private final String restaurantName;
     private final String restaurantStreet;
     private final String restaurantNumber;
