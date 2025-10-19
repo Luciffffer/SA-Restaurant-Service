@@ -63,7 +63,15 @@ Na het laatste evaluatiemoment zullen we de user stories die op review staan nak
 
 ### Quality
 
-We zijn enorm tevreden over de kwaliteit van ons project, ookal moeten we nog wel een aantal dingen opschonen en afwerken.
-
+We zijn enorm tevreden over de kwaliteit van ons project, ook al moeten we nog wel veel details die we moeten opschonen en afwerken.
 
 ### Vragen
+
+- Ik heb zoals u gevraagd heeft de messaging event listeners verplaatst naar de infrastructure laag. Verder heb ik ook geprobeerd om de gerelateerde events te laten lopen via 1 queue. Dit was echter echt een nachtmerrie. Ik heb hiervoor een eigen converter opgezet en ook met reflectie gewerkt waardoor de code dus erg begint te lijken op een soort framework, maar ik vond echt geen andere manier. Zou u dit even kunnen nakijken en mogelijk zeggen als er een betere manier is want ik ben echt tegen een muur aangelopen. De gerelateerde klassen zijn:
+  - `infrastructure.messaging.EventTypeBasedMessageConverter`
+  - `infrastructure.messaging.RabbitMQOrderEventListener`
+  - `domain.DomainEvent`
+
+Even ter extra uitleg: het probleem was dat conversie via \_\_TypeId\_\_ in RabbitMQ niet werkte waardoor de message in een random methode kwamen. De custom converter samen met de DomainEvent class vertaald messages via de eventType property naar de juiste class. Dit kan dan gebruikt worden voor routing naar de juiste methode.
+
+Ik vond dit het gemakkelijkste om verder uit te breiden en te onderhouden naar de toekomst toe.
