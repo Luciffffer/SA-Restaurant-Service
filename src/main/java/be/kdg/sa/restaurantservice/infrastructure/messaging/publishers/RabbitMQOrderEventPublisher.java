@@ -1,7 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.messaging.publishers;
 
 import be.kdg.sa.restaurantservice.application.order.applicationevents.OrderAcceptedApplicationEvent;
-import be.kdg.sa.restaurantservice.domain.order.events.OrderAcceptedEvent;
 import be.kdg.sa.restaurantservice.domain.order.events.OrderPreparingEvent;
 import be.kdg.sa.restaurantservice.domain.order.events.OrderReadyForPickupEvent;
 import be.kdg.sa.restaurantservice.domain.order.events.OrderRejectedEvent;
@@ -16,12 +15,12 @@ import org.springframework.stereotype.Component;
 // and sending them to the message broker
 
 @Component
-public class OrderEventPublisher {
+public class RabbitMQOrderEventPublisher {
 
     private final RabbitTemplate rabbitTemplate;
-    private static final Logger logger = LoggerFactory.getLogger(OrderEventPublisher.class);
+    private static final Logger logger = LoggerFactory.getLogger(RabbitMQOrderEventPublisher.class);
 
-    public OrderEventPublisher(RabbitTemplate rabbitTemplate) {
+    public RabbitMQOrderEventPublisher(RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
     }
 

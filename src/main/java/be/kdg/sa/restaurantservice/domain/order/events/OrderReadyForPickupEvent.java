@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.domain.DomainEvent;
 import java.util.UUID;
 
 public class OrderReadyForPickupEvent extends DomainEvent {
+    public static final String EVENT_TYPE = "OrderReadyForPickup";
     private final UUID orderId;
 
     public OrderReadyForPickupEvent(UUID orderId) {

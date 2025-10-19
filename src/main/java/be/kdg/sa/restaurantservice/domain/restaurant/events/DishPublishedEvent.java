@@ -6,6 +6,7 @@ import org.jmolecules.event.annotation.DomainEvent;
 
 @DomainEvent
 public class DishPublishedEvent extends be.kdg.sa.restaurantservice.domain.DomainEvent {
+    public static final String EVENT_TYPE = "DishPublished";
     private final RestaurantId restaurantId;
     private final DishId dishId;
 

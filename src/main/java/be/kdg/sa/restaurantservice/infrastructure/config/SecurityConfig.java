@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.config;
+package be.kdg.sa.restaurantservice.infrastructure.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
