@@ -63,7 +63,7 @@ Na het laatste evaluatiemoment zullen we de user stories die op review staan nak
 
 ### Quality
 
-We zijn enorm tevreden over de kwaliteit van ons project, ook al moeten we nog wel veel details die we moeten opschonen en afwerken.
+We zijn enorm tevreden over de kwaliteit van ons project, ook al zijn er nog wel veel details die we moeten opschonen en afwerken.
 
 ### Vragen
 
