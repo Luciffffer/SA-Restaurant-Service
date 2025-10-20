@@ -6,6 +6,7 @@ import be.kdg.sa.restaurantservice.domain.order.OrderId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.infrastructure.messaging.EventTypeBasedMessageConverter;
 import be.kdg.sa.restaurantservice.infrastructure.messaging.RabbitMQTopology;
+import be.kdg.sa.restaurantservice.infrastructure.messaging.events.OrderCancelledMessagingEvent;
 import be.kdg.sa.restaurantservice.infrastructure.messaging.events.OrderPickedUpMessagingEvent;
 import be.kdg.sa.restaurantservice.infrastructure.messaging.events.OrderPlacedMessagingEvent;
 import org.slf4j.Logger;
@@ -31,10 +32,14 @@ public class RabbitMQOrderEventListener {
             case OrderPlacedMessagingEvent event -> this.orderMessageEventHandler.handleOrderPlaced(
                     new OrderId(event.getOrderId()),
                     new RestaurantId(event.getRestaurantId()),
+                    event.getCreatedAt(),
                     event.getOrderLines()
             );
             case OrderPickedUpMessagingEvent event ->
                     this.orderMessageEventHandler.handleOrderPickedUp(new OrderId(event.getOrderId()));
+            case OrderCancelledMessagingEvent event -> this.orderMessageEventHandler.handleOrderCancelled(
+                            new OrderId(event.getOrderId())
+                    );
             default -> {
                 log.warn("Received unknown order event type: {}", message.getClass().getName());
                 throw new IllegalArgumentException("Received unknown order event type: " + message.getClass().getName());

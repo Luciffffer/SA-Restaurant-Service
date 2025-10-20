@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.api.order;
 
+import be.kdg.sa.restaurantservice.api.order.dto.RejectRestaurantOrderRequest;
 import be.kdg.sa.restaurantservice.api.order.dto.RestaurantOrderDto;
 import be.kdg.sa.restaurantservice.application.order.RestaurantOrderService;
 import be.kdg.sa.restaurantservice.domain.order.OrderId;
@@ -49,11 +50,13 @@ public class RestaurantOrderRestController {
     @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantOrderDto> rejectOrder(
             @PathVariable UUID restaurantId,
-            @PathVariable UUID orderId)
+            @PathVariable UUID orderId,
+            @RequestBody RejectRestaurantOrderRequest request)
     {
         restaurantOrders.rejectOrder(
                 new OrderId(orderId),
-                new RestaurantId(restaurantId)
+                new RestaurantId(restaurantId),
+                request.reason()
         );
         return ResponseEntity.noContent().build();
     }

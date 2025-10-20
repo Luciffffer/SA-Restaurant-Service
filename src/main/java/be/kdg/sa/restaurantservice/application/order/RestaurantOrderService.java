@@ -60,10 +60,10 @@ public class RestaurantOrderService {
         return order;
     }
 
-    public void rejectOrder(OrderId orderId, RestaurantId restaurantId) {
+    public void rejectOrder(OrderId orderId, RestaurantId restaurantId, String reason) {
         verifyOwnership(restaurantId);
         var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
-        order.reject();
+        order.reject(reason);
         domainEventPublisher.publishEvents(order);
         restaurantOrders.delete(order);
     }

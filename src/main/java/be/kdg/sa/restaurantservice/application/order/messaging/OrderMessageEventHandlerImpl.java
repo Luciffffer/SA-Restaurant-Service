@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -28,6 +29,7 @@ public class OrderMessageEventHandlerImpl implements OrderMessageEventHandler {
     public void handleOrderPlaced(
             final OrderId orderId,
             final RestaurantId restaurantId,
+            final Instant placedAt,
             final List<OrderPlacedMessagingEvent.OrderLineData> lineData
     ) {
         var orderLines = lineData.stream()
@@ -47,6 +49,7 @@ public class OrderMessageEventHandlerImpl implements OrderMessageEventHandler {
         var order = RestaurantOrder.create(
                 orderId,
                 restaurantId,
+                placedAt,
                 orderLines
         );
 
@@ -63,6 +66,22 @@ public class OrderMessageEventHandlerImpl implements OrderMessageEventHandler {
             restaurantOrders.delete(order); // End of lifecycle
         } catch (NotFoundException e) {
             logger.error("Order with id {} not found, cannot delete", orderId.value());
+            // Do nothing
+        }
+    }
+
+    @Override
+    @Transactional
+    public void handleOrderCancelled(
+            final OrderId orderId
+    ) {
+        try {
+            var order = restaurantOrders.findById(orderId)
+                    .orElseThrow(() -> new NotFoundException("Order with id" + orderId.value() + "not found"));
+
+            restaurantOrders.delete(order); // End of lifecycle
+        } catch (NotFoundException e) {
+            logger.warn("Order with id {} not found, cannot delete", orderId.value());
             // Do nothing
         }
     }
