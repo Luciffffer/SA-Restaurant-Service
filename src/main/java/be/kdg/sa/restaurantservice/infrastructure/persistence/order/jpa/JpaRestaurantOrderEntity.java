@@ -6,6 +6,7 @@ import be.kdg.sa.restaurantservice.domain.order.RestaurantOrder;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -19,6 +20,9 @@ public class JpaRestaurantOrderEntity {
     @Column(name = "restaurant_id", nullable = false)
     private UUID restaurantId;
 
+    @Column(name = "placed_at", nullable = false, updatable = false)
+    private Instant placedAt;
+
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
@@ -31,10 +35,12 @@ public class JpaRestaurantOrderEntity {
     public JpaRestaurantOrderEntity(
             UUID id,
             UUID restaurantId,
+            Instant placedAt,
             OrderStatus status
     ) {
         this.id = id;
         this.restaurantId = restaurantId;
+        this.placedAt = placedAt;
         this.status = status;
     }
 
@@ -57,6 +63,7 @@ public class JpaRestaurantOrderEntity {
         var entity = new JpaRestaurantOrderEntity(
                 order.getOrderId().value(),
                 order.getRestaurantId().value(),
+                order.getPlacedAt(),
                 order.getStatus()
         );
 
@@ -75,6 +82,7 @@ public class JpaRestaurantOrderEntity {
                 this.orderLines.stream()
                         .map(JpaOrderLineEntity::toDomain)
                         .toList(),
+                this.placedAt,
                 this.status
         );
     }

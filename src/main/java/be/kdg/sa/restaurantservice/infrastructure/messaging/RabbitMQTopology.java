@@ -55,4 +55,9 @@ public class RabbitMQTopology {
         return BindingBuilder.bind(restaurantDeliveryQueue()).to(deliveryExchange()).with("order.picked-up");
     }
 
+    @Bean
+    Binding orderCancelledBinding() {
+        return BindingBuilder.bind(restaurantOrderQueue()).to(orderExchange()).with("order.cancelled");
+    }
+
 }

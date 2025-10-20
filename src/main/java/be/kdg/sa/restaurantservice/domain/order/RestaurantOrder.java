@@ -8,6 +8,7 @@ import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,6 +20,7 @@ public class RestaurantOrder extends be.kdg.sa.restaurantservice.domain.Aggregat
 
     private final RestaurantId restaurantId;
     private final List<OrderLine> orderLines;
+    private final Instant placedAt;
 
     private OrderStatus status;
 
@@ -26,20 +28,23 @@ public class RestaurantOrder extends be.kdg.sa.restaurantservice.domain.Aggregat
             final OrderId orderId,
             final RestaurantId restaurantId,
             final List<OrderLine> orderLines,
+            final Instant placedAt,
             final OrderStatus status
     ) {
         this.orderId = orderId;
         this.restaurantId = restaurantId;
         this.orderLines = new ArrayList<>(orderLines);
+        this.placedAt = placedAt;
         this.status = status;
     }
 
     public static RestaurantOrder create(
             final OrderId orderId,
             final RestaurantId restaurantId,
+            final Instant placedAt,
             final List<OrderLine> orderLines
     ) {
-        return new RestaurantOrder(orderId, restaurantId, orderLines, OrderStatus.PENDING);
+        return new RestaurantOrder(orderId, restaurantId, orderLines, placedAt, OrderStatus.PENDING);
     }
 
     // Getters
@@ -50,6 +55,10 @@ public class RestaurantOrder extends be.kdg.sa.restaurantservice.domain.Aggregat
 
     public RestaurantId getRestaurantId() {
         return restaurantId;
+    }
+
+    public Instant getPlacedAt() {
+        return placedAt;
     }
 
     public List<OrderLine> getOrderLines() {
@@ -70,11 +79,11 @@ public class RestaurantOrder extends be.kdg.sa.restaurantservice.domain.Aggregat
         addDomainEvent(new OrderAcceptedEvent(orderId.value(), restaurantId.value()));
     }
 
-    public void reject() {
+    public void reject(String reason) {
         if (this.status != OrderStatus.PENDING) {
             throw new IllegalStateException("Only pending orders can be declined");
         }
-        addDomainEvent(new OrderRejectedEvent(orderId.value()));
+        addDomainEvent(new OrderRejectedEvent(orderId.value(), reason));
     }
 
     public void markPreparing() {
