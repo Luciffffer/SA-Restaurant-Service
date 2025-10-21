@@ -40,7 +40,7 @@ public class RestaurantRestController {
     @PostMapping
     @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantDto> add(@Valid @RequestBody RestaurantDto restaurantDto) {
-        var restaurant = restaurants.add(restaurantDto);
+        var restaurant = restaurants.add(restaurantDto, new OwnerId(authenticatedUserProvider.getUserId()));
         return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
     }
 

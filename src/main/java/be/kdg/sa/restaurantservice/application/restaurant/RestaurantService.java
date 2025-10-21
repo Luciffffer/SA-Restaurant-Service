@@ -30,16 +30,12 @@ public class RestaurantService {
 
     private final RestaurantRepository restaurants;
     private final DomainEventPublisher domainEventPublisher;
-    private final AuthenticatedUserProvider authenticatedUserProvider;
 
     public RestaurantService(
             RestaurantRepository restaurants,
-            DomainEventPublisher domainEventPublisher,
-            AuthenticatedUserProvider authenticatedUserProvider
-    ) {
+            DomainEventPublisher domainEventPublisher) {
         this.restaurants = restaurants;
         this.domainEventPublisher = domainEventPublisher;
-        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     // GET
@@ -57,10 +53,9 @@ public class RestaurantService {
 
 
     public Restaurant add(
-            final RestaurantDto restaurantDto
+            final RestaurantDto restaurantDto,
+            final OwnerId ownerId
     ) {
-
-        OwnerId ownerId = new OwnerId(authenticatedUserProvider.getUserId());
 
         ensureOwnerHasNoRestaurant(ownerId);
 
