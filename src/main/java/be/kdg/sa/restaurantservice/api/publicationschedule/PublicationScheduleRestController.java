@@ -1,7 +1,9 @@
 package be.kdg.sa.restaurantservice.api.publicationschedule;
 
 import be.kdg.sa.restaurantservice.api.publicationschedule.dto.PublicationScheduleDto;
+import be.kdg.sa.restaurantservice.api.security.AuthenticatedUserProvider;
 import be.kdg.sa.restaurantservice.application.publicationschedule.PublicationScheduleService;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -19,9 +21,11 @@ import java.util.UUID;
 public class PublicationScheduleRestController {
 
     private final PublicationScheduleService publicationSchedules;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
-    public PublicationScheduleRestController(PublicationScheduleService publicationSchedules) {
+    public PublicationScheduleRestController(PublicationScheduleService publicationSchedules, AuthenticatedUserProvider authenticatedUserProvider) {
         this.publicationSchedules = publicationSchedules;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @PostMapping
@@ -32,6 +36,7 @@ public class PublicationScheduleRestController {
     ) {
         var schedule = publicationSchedules.add(
                 new RestaurantId(restaurantId),
+                new OwnerId(authenticatedUserProvider.getUserId()),
                 dto
         );
         return ResponseEntity.ok(PublicationScheduleDto.from(schedule));
@@ -43,7 +48,8 @@ public class PublicationScheduleRestController {
             @PathVariable("restaurantId") UUID restaurantId
     ) {
         var schedules = publicationSchedules.getAll(
-                new RestaurantId(restaurantId)
+                new RestaurantId(restaurantId),
+                new OwnerId(authenticatedUserProvider.getUserId())
         );
 
         return ResponseEntity.ok(

@@ -5,7 +5,7 @@ import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.TimeSlotDto;
 import be.kdg.sa.restaurantservice.domain.exceptions.OwnerAlreadyHasRestaurantException;
 import be.kdg.sa.restaurantservice.domain.exceptions.UnauthorizedException;
-import be.kdg.sa.restaurantservice.application.security.SecurityService;
+import be.kdg.sa.restaurantservice.api.security.AuthenticatedUserProvider;
 import be.kdg.sa.restaurantservice.domain.DomainEventPublisher;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.Address;
@@ -30,16 +30,16 @@ public class RestaurantService {
 
     private final RestaurantRepository restaurants;
     private final DomainEventPublisher domainEventPublisher;
-    private final SecurityService securityService;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
     public RestaurantService(
             RestaurantRepository restaurants,
             DomainEventPublisher domainEventPublisher,
-            SecurityService securityService
+            AuthenticatedUserProvider authenticatedUserProvider
     ) {
         this.restaurants = restaurants;
         this.domainEventPublisher = domainEventPublisher;
-        this.securityService = securityService;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     // GET
@@ -60,7 +60,7 @@ public class RestaurantService {
             final RestaurantDto restaurantDto
     ) {
 
-        OwnerId ownerId = new OwnerId(securityService.getUserId());
+        OwnerId ownerId = new OwnerId(authenticatedUserProvider.getUserId());
 
         ensureOwnerHasNoRestaurant(ownerId);
 
@@ -102,9 +102,10 @@ public class RestaurantService {
 
     public Dish addDish(
             final RestaurantId restaurantId,
+            final OwnerId ownerId,
             final AddDishDto dishDto
     ) {
-        verifyOwnership(restaurantId);
+        verifyOwnership(restaurantId, ownerId);
         var restaurant = getById(restaurantId);
 
         var dish = restaurant.addDish(
@@ -119,25 +120,25 @@ public class RestaurantService {
 
     // UPDATE
 
-    public Restaurant overrideToOpen(final RestaurantId id) {
-        verifyOwnership(id);
-        var restaurant = getById(id);
+    public Restaurant overrideToOpen(final RestaurantId restaurantId, final OwnerId ownerId) {
+        verifyOwnership(restaurantId, ownerId);
+        var restaurant = getById(restaurantId);
         restaurant.overrideToOpen();
         restaurants.save(restaurant);
         return restaurant;
     }
 
-    public Restaurant overrideToClose(final RestaurantId id) {
-        verifyOwnership(id);
-        var restaurant = getById(id);
+    public Restaurant overrideToClose(final RestaurantId restaurantId, final OwnerId ownerId) {
+        verifyOwnership(restaurantId, ownerId);
+        var restaurant = getById(restaurantId);
         restaurant.overrideToClosed();
         restaurants.save(restaurant);
         return restaurant;
     }
 
-    public Restaurant resetManualOverride(final RestaurantId id) {
-        verifyOwnership(id);
-        var restaurant = getById(id);
+    public Restaurant resetManualOverride(final RestaurantId restaurantId, final OwnerId ownerId) {
+        verifyOwnership(restaurantId, ownerId);
+        var restaurant = getById(restaurantId);
         restaurant.resetManualOverride();
         restaurants.save(restaurant);
         return restaurant;
@@ -146,9 +147,10 @@ public class RestaurantService {
     public Dish reviseDishDraft(
             final RestaurantId restaurantId,
             final DishId dishId,
+            final OwnerId ownerId,
             final AddDishDto dishDto
     ) {
-        verifyOwnership(restaurantId);
+        verifyOwnership(restaurantId, ownerId);
         var restaurant = getById(restaurantId);
         var dish = restaurant.reviseDishDraft(
                 dishId,
@@ -163,9 +165,10 @@ public class RestaurantService {
 
     public Dish publishDish(
             final RestaurantId restaurantId,
-            final DishId dishId
+            final DishId dishId,
+            final OwnerId ownerId
     ) {
-        verifyOwnership(restaurantId);
+        verifyOwnership(restaurantId, ownerId);
         var restaurant = getById(restaurantId);
         var dish = restaurant.publishDish(dishId);
         domainEventPublisher.publishEvents(restaurant);
@@ -175,9 +178,10 @@ public class RestaurantService {
 
     public Dish unpublishDish(
             final RestaurantId restaurantId,
-            final DishId dishId
+            final DishId dishId,
+            final OwnerId ownerId
     ) {
-        verifyOwnership(restaurantId);
+        verifyOwnership(restaurantId, ownerId);
         var restaurant = getById(restaurantId);
         var dish = restaurant.unpublishDish(dishId);
         restaurants.save(restaurant);
@@ -185,9 +189,10 @@ public class RestaurantService {
     }
 
     public Restaurant publishAllDishes(
-            final RestaurantId restaurantId
+            final RestaurantId restaurantId,
+            final OwnerId ownerId
     ) {
-        verifyOwnership(restaurantId);
+        verifyOwnership(restaurantId, ownerId);
         var restaurant = getById(restaurantId);
         restaurant.publishAllDishes();
         domainEventPublisher.publishEvents(restaurant);
@@ -198,9 +203,10 @@ public class RestaurantService {
     public Dish markDishOutOfStock(
             final RestaurantId restaurantId,
             final DishId dishId,
+            final OwnerId ownerId,
             final boolean outOfStock
     ) {
-        verifyOwnership(restaurantId);
+        verifyOwnership(restaurantId, ownerId);
         var restaurant = getById(restaurantId);
         var dish = restaurant.markDishOutOfStock(dishId, outOfStock);
         restaurants.save(restaurant);
@@ -238,16 +244,13 @@ public class RestaurantService {
         return builder.build();
     }
 
-    private void verifyOwnership(RestaurantId restaurantId) {
-        // This is the owner (user) that comes out of the security context
-        OwnerId currentOwnerId = new OwnerId(securityService.getUserId());
-
-        if (!isOwnerOfRestaurant(currentOwnerId, restaurantId)) {
+    private void verifyOwnership(final RestaurantId restaurantId, final OwnerId ownerId) {
+        if (!isOwnerOfRestaurant(ownerId, restaurantId)) {
             throw new UnauthorizedException("User not owner of this restaurant");
         }
     }
 
-    public boolean isOwnerOfRestaurant(OwnerId ownerId, RestaurantId restaurantId) {
+    public boolean isOwnerOfRestaurant(final OwnerId ownerId, final RestaurantId restaurantId) {
         return restaurants.isOwnerOfRestaurant(ownerId, restaurantId);
     }
 }

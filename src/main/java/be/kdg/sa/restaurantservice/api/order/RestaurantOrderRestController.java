@@ -2,8 +2,10 @@ package be.kdg.sa.restaurantservice.api.order;
 
 import be.kdg.sa.restaurantservice.api.order.dto.RejectRestaurantOrderRequest;
 import be.kdg.sa.restaurantservice.api.order.dto.RestaurantOrderDto;
+import be.kdg.sa.restaurantservice.api.security.AuthenticatedUserProvider;
 import be.kdg.sa.restaurantservice.application.order.RestaurantOrderService;
 import be.kdg.sa.restaurantservice.domain.order.OrderId;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -17,9 +19,11 @@ import java.util.UUID;
 public class RestaurantOrderRestController {
 
     private final RestaurantOrderService restaurantOrders;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
-    public RestaurantOrderRestController(RestaurantOrderService restaurantOrders) {
+    public RestaurantOrderRestController(RestaurantOrderService restaurantOrders, AuthenticatedUserProvider authenticatedUserProvider) {
         this.restaurantOrders = restaurantOrders;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @GetMapping
@@ -27,7 +31,7 @@ public class RestaurantOrderRestController {
     public ResponseEntity<List<RestaurantOrderDto>> getOrders(
             @PathVariable UUID restaurantId
     ) {
-        var orders = restaurantOrders.getOrdersByRestaurantId(new RestaurantId(restaurantId));
+        var orders = restaurantOrders.getOrdersByRestaurantIdAndOwnerId(new RestaurantId(restaurantId), new OwnerId(authenticatedUserProvider.getUserId()));
         return ResponseEntity.ok(orders.stream()
                 .map(RestaurantOrderDto::from)
                 .toList());
@@ -41,7 +45,8 @@ public class RestaurantOrderRestController {
     ) {
         var order = restaurantOrders.acceptOrder(
                 new OrderId(orderId),
-                new RestaurantId(restaurantId)
+                new RestaurantId(restaurantId),
+                new OwnerId(authenticatedUserProvider.getUserId())
         );
         return ResponseEntity.ok(RestaurantOrderDto.from(order));
     }
@@ -51,11 +56,11 @@ public class RestaurantOrderRestController {
     public ResponseEntity<RestaurantOrderDto> rejectOrder(
             @PathVariable UUID restaurantId,
             @PathVariable UUID orderId,
-            @RequestBody RejectRestaurantOrderRequest request)
-    {
+            @RequestBody RejectRestaurantOrderRequest request) {
         restaurantOrders.rejectOrder(
                 new OrderId(orderId),
                 new RestaurantId(restaurantId),
+                new OwnerId(authenticatedUserProvider.getUserId()),
                 request.reason()
         );
         return ResponseEntity.noContent().build();
@@ -69,7 +74,8 @@ public class RestaurantOrderRestController {
     ) {
         var order = restaurantOrders.markOrderAsPreparing(
                 new OrderId(orderId),
-                new RestaurantId(restaurantId)
+                new RestaurantId(restaurantId),
+                new OwnerId(authenticatedUserProvider.getUserId())
         );
         return ResponseEntity.ok(RestaurantOrderDto.from(order));
     }
@@ -82,7 +88,8 @@ public class RestaurantOrderRestController {
     ) {
         var order = restaurantOrders.markOrderAsReadyForPickup(
                 new OrderId(orderId),
-                new RestaurantId(restaurantId)
+                new RestaurantId(restaurantId),
+                new OwnerId(authenticatedUserProvider.getUserId())
         );
         return ResponseEntity.ok(RestaurantOrderDto.from(order));
     }
