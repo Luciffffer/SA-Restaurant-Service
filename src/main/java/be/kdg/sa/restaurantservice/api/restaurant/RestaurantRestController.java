@@ -4,7 +4,9 @@ import be.kdg.sa.restaurantservice.api.restaurant.dto.AddDishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.DishDto;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDishesResponse;
 import be.kdg.sa.restaurantservice.api.restaurant.dto.RestaurantDto;
+import be.kdg.sa.restaurantservice.api.security.AuthenticatedUserProvider;
 import be.kdg.sa.restaurantservice.application.restaurant.RestaurantService;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.PriceCategoryDomainService;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
@@ -23,19 +25,22 @@ public class RestaurantRestController {
 
     private final RestaurantService restaurants;
     private final PriceCategoryDomainService priceCategoryDomainService;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
+
 
     public RestaurantRestController(
             final RestaurantService restaurants,
-            final PriceCategoryDomainService priceCategoryDomainService
+            final PriceCategoryDomainService priceCategoryDomainService, AuthenticatedUserProvider authenticatedUserProvider
     ) {
         this.restaurants = restaurants;
         this.priceCategoryDomainService = priceCategoryDomainService;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @PostMapping
     @PreAuthorize("hasRole('owner')")
     public ResponseEntity<RestaurantDto> add(@Valid @RequestBody RestaurantDto restaurantDto) {
-        var restaurant = restaurants.add(restaurantDto);
+        var restaurant = restaurants.add(restaurantDto, new OwnerId(authenticatedUserProvider.getUserId()));
         return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
     }
 
@@ -44,7 +49,7 @@ public class RestaurantRestController {
     public ResponseEntity<RestaurantDto> overrideToOpen(
             @PathVariable UUID restaurantId
     ) {
-        var restaurant = restaurants.overrideToOpen(new RestaurantId(restaurantId));
+        var restaurant = restaurants.overrideToOpen(new RestaurantId(restaurantId), new OwnerId(authenticatedUserProvider.getUserId()));
         return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
     }
 
@@ -53,7 +58,7 @@ public class RestaurantRestController {
     public ResponseEntity<RestaurantDto> overrideToClose(
             @PathVariable UUID restaurantId
     ) {
-        var restaurant = restaurants.overrideToClose(new RestaurantId(restaurantId));
+        var restaurant = restaurants.overrideToClose(new RestaurantId(restaurantId), new OwnerId(authenticatedUserProvider.getUserId()));
         return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
     }
 
@@ -62,7 +67,7 @@ public class RestaurantRestController {
     public ResponseEntity<RestaurantDto> resetManualOverride(
             @PathVariable UUID restaurantId
     ) {
-        var restaurant = restaurants.resetManualOverride(new RestaurantId(restaurantId));
+        var restaurant = restaurants.resetManualOverride(new RestaurantId(restaurantId), new OwnerId(authenticatedUserProvider.getUserId()));
         return ResponseEntity.ok(RestaurantDto.from(restaurant, priceCategoryDomainService));
     }
 
@@ -74,7 +79,7 @@ public class RestaurantRestController {
             @PathVariable UUID restaurantId,
             @Valid @RequestBody AddDishDto dishDto
     ) {
-        var dish = restaurants.addDish(new RestaurantId(restaurantId), dishDto);
+        var dish = restaurants.addDish(new RestaurantId(restaurantId), new OwnerId(authenticatedUserProvider.getUserId()), dishDto);
         return ResponseEntity.ok(DishDto.from(dish));
     }
 
@@ -88,6 +93,7 @@ public class RestaurantRestController {
         var dish = restaurants.reviseDishDraft(
                 new RestaurantId(restaurantId),
                 new DishId(dishId),
+                new OwnerId(authenticatedUserProvider.getUserId()),
                 dishDto
         );
         return ResponseEntity.ok(DishDto.from(dish));
@@ -99,7 +105,7 @@ public class RestaurantRestController {
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
     ) {
-        var dish = restaurants.publishDish(new RestaurantId(restaurantId), new DishId(dishId));
+        var dish = restaurants.publishDish(new RestaurantId(restaurantId), new DishId(dishId), new OwnerId(authenticatedUserProvider.getUserId()));
         return ResponseEntity.ok(DishDto.from(dish));
     }
 
@@ -109,7 +115,7 @@ public class RestaurantRestController {
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
     ) {
-        var dish = restaurants.unpublishDish(new RestaurantId(restaurantId), new DishId(dishId));
+        var dish = restaurants.unpublishDish(new RestaurantId(restaurantId), new DishId(dishId), new OwnerId(authenticatedUserProvider.getUserId()));
         return ResponseEntity.ok(DishDto.from(dish));
     }
 
@@ -118,7 +124,7 @@ public class RestaurantRestController {
     public ResponseEntity<RestaurantDishesResponse> publishAllDishes(
             @PathVariable UUID restaurantId
     ) {
-        var restaurant = restaurants.publishAllDishes(new RestaurantId(restaurantId));
+        var restaurant = restaurants.publishAllDishes(new RestaurantId(restaurantId), new OwnerId(authenticatedUserProvider.getUserId()));
         return ResponseEntity.ok(RestaurantDishesResponse.from(restaurant));
     }
 
@@ -128,7 +134,7 @@ public class RestaurantRestController {
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
     ) {
-        var dish = restaurants.markDishOutOfStock(new RestaurantId(restaurantId), new DishId(dishId), true);
+        var dish = restaurants.markDishOutOfStock(new RestaurantId(restaurantId), new DishId(dishId), new OwnerId(authenticatedUserProvider.getUserId()), true);
         return ResponseEntity.ok(DishDto.from(dish));
     }
 
@@ -138,7 +144,7 @@ public class RestaurantRestController {
             @PathVariable UUID restaurantId,
             @PathVariable UUID dishId
     ) {
-        var dish = restaurants.markDishOutOfStock(new RestaurantId(restaurantId), new DishId(dishId), false);
+        var dish = restaurants.markDishOutOfStock(new RestaurantId(restaurantId), new DishId(dishId), new OwnerId(authenticatedUserProvider.getUserId()), false);
         return ResponseEntity.ok(DishDto.from(dish));
     }
 

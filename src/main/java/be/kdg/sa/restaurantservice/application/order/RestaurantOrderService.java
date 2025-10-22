@@ -2,7 +2,6 @@ package be.kdg.sa.restaurantservice.application.order;
 
 import be.kdg.sa.restaurantservice.domain.exceptions.UnauthorizedException;
 import be.kdg.sa.restaurantservice.application.restaurant.RestaurantService;
-import be.kdg.sa.restaurantservice.application.security.SecurityService;
 import be.kdg.sa.restaurantservice.domain.DomainEventPublisher;
 import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.order.OrderId;
@@ -22,25 +21,23 @@ public class RestaurantOrderService {
     private final RestaurantOrderRepository restaurantOrders;
     private final DomainEventPublisher domainEventPublisher;
     private final RestaurantService restaurantService;
-    private final SecurityService securityService;
 
     public RestaurantOrderService(
             RestaurantOrderRepository restaurantOrders,
-            DomainEventPublisher domainEventPublisher, RestaurantService restaurantService, SecurityService securityService
+            DomainEventPublisher domainEventPublisher, RestaurantService restaurantService
     ) {
         this.restaurantOrders = restaurantOrders;
         this.domainEventPublisher = domainEventPublisher;
         this.restaurantService = restaurantService;
-        this.securityService = securityService;
     }
 
-    public List<RestaurantOrder> getOrdersByRestaurantId(RestaurantId restaurantId) {
-        verifyOwnership(restaurantId);
+    public List<RestaurantOrder> getOrdersByRestaurantIdAndOwnerId(RestaurantId restaurantId, OwnerId ownerId) {
+        verifyOwnership(restaurantId, ownerId);
         return restaurantOrders.findByRestaurantId(restaurantId);
     }
 
-    private RestaurantOrder getOrderByIdAndRestaurantId(OrderId orderId, RestaurantId restaurantId) {
-        verifyOwnership(restaurantId);
+    private RestaurantOrder getOrderByIdAndRestaurantIdAndOwnerId(OrderId orderId, RestaurantId restaurantId, OwnerId ownerId) {
+        verifyOwnership(restaurantId, ownerId);
         var order = restaurantOrders.findById(orderId)
                 .orElseThrow(() -> new NotFoundException("Order not found"));
 
@@ -51,46 +48,43 @@ public class RestaurantOrderService {
         return order;
     }
 
-    public RestaurantOrder acceptOrder(OrderId orderId, RestaurantId restaurantId) {
-        verifyOwnership(restaurantId);
-        var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
+    public RestaurantOrder acceptOrder(OrderId orderId, RestaurantId restaurantId, OwnerId ownerId) {
+        verifyOwnership(restaurantId, ownerId);
+        var order = getOrderByIdAndRestaurantIdAndOwnerId(orderId, restaurantId, ownerId);
         order.accept();
         domainEventPublisher.publishEvents(order);
         restaurantOrders.save(order);
         return order;
     }
 
-    public void rejectOrder(OrderId orderId, RestaurantId restaurantId, String reason) {
-        verifyOwnership(restaurantId);
-        var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
+    public void rejectOrder(OrderId orderId, RestaurantId restaurantId, OwnerId ownerId, String reason) {
+        verifyOwnership(restaurantId, ownerId);
+        var order = getOrderByIdAndRestaurantIdAndOwnerId(orderId, restaurantId, ownerId);
         order.reject(reason);
         domainEventPublisher.publishEvents(order);
         restaurantOrders.delete(order);
     }
 
-    public RestaurantOrder markOrderAsPreparing(OrderId orderId, RestaurantId restaurantId) {
-        verifyOwnership(restaurantId);
-        var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
+    public RestaurantOrder markOrderAsPreparing(OrderId orderId, RestaurantId restaurantId, OwnerId ownerId) {
+        verifyOwnership(restaurantId, ownerId);
+        var order = getOrderByIdAndRestaurantIdAndOwnerId(orderId, restaurantId, ownerId);
         order.markPreparing();
         domainEventPublisher.publishEvents(order);
         restaurantOrders.save(order);
         return order;
     }
 
-    public RestaurantOrder markOrderAsReadyForPickup(OrderId orderId, RestaurantId restaurantId) {
-        verifyOwnership(restaurantId);
-        var order = getOrderByIdAndRestaurantId(orderId, restaurantId);
+    public RestaurantOrder markOrderAsReadyForPickup(OrderId orderId, RestaurantId restaurantId, OwnerId ownerId) {
+        verifyOwnership(restaurantId, ownerId);
+        var order = getOrderByIdAndRestaurantIdAndOwnerId(orderId, restaurantId, ownerId);
         order.markReadyForPickup();
         domainEventPublisher.publishEvents(order);
         restaurantOrders.save(order);
         return order;
     }
 
-    private void verifyOwnership(RestaurantId restaurantId) {
-        // This is the owner (user) that comes out of the security context
-        OwnerId currentOwnerId = new OwnerId(securityService.getUserId());
-
-        if (!restaurantService.isOwnerOfRestaurant(currentOwnerId, restaurantId)) {
+    private void verifyOwnership(RestaurantId restaurantId, OwnerId ownerId) {
+        if (!restaurantService.isOwnerOfRestaurant(ownerId, restaurantId)) {
             throw new UnauthorizedException("User not owner of this restaurant");
         }
     }
