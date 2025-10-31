@@ -29,16 +29,26 @@ public class DbRestaurantRepository implements RestaurantRepository {
 
     @Override
     public Optional<Restaurant> findById(RestaurantId id) {
-        return jpaRestaurantRepository.findById(id.value())
-                .map(JpaRestaurantEntity::toDomain);
+        try {
+            return jpaRestaurantRepository.findById(id.value())
+                    .map(JpaRestaurantEntity::toDomain);
+        } catch (Exception e) {
+            logger.error("Error while retrieving restaurant with id: {}", id.value(), e);
+            throw e;
+        }
     }
 
     @Override
     public List<Restaurant> findAll() {
-        return jpaRestaurantRepository.findAll()
-                .stream()
-                .map(JpaRestaurantEntity::toDomain)
-                .toList();
+        try {
+            return jpaRestaurantRepository.findAll()
+                    .stream()
+                    .map(JpaRestaurantEntity::toDomain)
+                    .toList();
+        } catch (Exception e) {
+            logger.error("Error while retrieving all restaurants", e);
+            throw e;
+        }
     }
 
     // INSERT / UPDATE
@@ -58,7 +68,13 @@ public class DbRestaurantRepository implements RestaurantRepository {
 
     @Override
     public void delete(Restaurant restaurant) {
-        jpaRestaurantRepository.delete(JpaRestaurantEntity.fromDomain(restaurant));
+        try {
+            logger.debug("Deleting restaurant with id: {}", restaurant.getId().value());
+            jpaRestaurantRepository.delete(JpaRestaurantEntity.fromDomain(restaurant));
+        } catch (Exception ex) {
+            logger.error("Database error while deleting restaurant with id: {}", restaurant.getId().value(), ex);
+            throw ex;
+        }
     }
 
     @Override
