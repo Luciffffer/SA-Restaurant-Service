@@ -20,7 +20,6 @@ public class ErrorHandling {
 
     private static final Logger log = LoggerFactory.getLogger(ErrorHandling.class);
 
-
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFoundException(final NotFoundException ex) {
         log.warn("Resource not found: {}", ex.getMessage());

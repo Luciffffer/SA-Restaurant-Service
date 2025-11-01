@@ -29,8 +29,8 @@ public class DbRestaurantOrderRepository implements RestaurantOrderRepository {
 
     @Override
     public Optional<RestaurantOrder> findById(OrderId id) {
+        logger.debug("Retrieving RestaurantOrder with id: {}", id.value());
         try {
-            logger.debug("Retrieving RestaurantOrder with id: {}", id.value());
             return jpaRestaurantOrderRepository.findById(id.value())
                     .map(JpaRestaurantOrderEntity::toDomain);
         } catch (Exception e) {
@@ -41,8 +41,8 @@ public class DbRestaurantOrderRepository implements RestaurantOrderRepository {
 
     @Override
     public List<RestaurantOrder> findByRestaurantId(RestaurantId restaurantId) {
+        logger.debug("Retrieving RestaurantOrders for restaurant id: {}", restaurantId.value());
         try {
-            logger.debug("Retrieving RestaurantOrders for restaurant id: {}", restaurantId.value());
             return jpaRestaurantOrderRepository.findByRestaurantId(restaurantId.value()).stream()
                     .map(JpaRestaurantOrderEntity::toDomain)
                     .toList();
@@ -54,8 +54,8 @@ public class DbRestaurantOrderRepository implements RestaurantOrderRepository {
 
     @Override
     public List<RestaurantOrder> findAll() {
+        logger.debug("Retrieving all RestaurantOrders");
         try {
-            logger.debug("Retrieving all RestaurantOrders");
             return jpaRestaurantOrderRepository.findAll()
                     .stream()
                     .map(JpaRestaurantOrderEntity::toDomain)
