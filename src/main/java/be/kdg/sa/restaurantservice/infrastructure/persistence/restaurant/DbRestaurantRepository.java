@@ -29,6 +29,7 @@ public class DbRestaurantRepository implements RestaurantRepository {
 
     @Override
     public Optional<Restaurant> findById(RestaurantId id) {
+        logger.debug("Retrieving restaurant with id: {}", id.value());
         try {
             return jpaRestaurantRepository.findById(id.value())
                     .map(JpaRestaurantEntity::toDomain);
@@ -40,6 +41,7 @@ public class DbRestaurantRepository implements RestaurantRepository {
 
     @Override
     public List<Restaurant> findAll() {
+        logger.debug("Retrieving all restaurants");
         try {
             return jpaRestaurantRepository.findAll()
                     .stream()
@@ -55,6 +57,7 @@ public class DbRestaurantRepository implements RestaurantRepository {
 
     @Override
     public void save(Restaurant restaurant) {
+        logger.debug("Saving restaurant with id: {}", restaurant.getId().value());
         try {
             jpaRestaurantRepository.save(JpaRestaurantEntity.fromDomain(restaurant));
             logger.info("Saved restaurant with id: {}", restaurant.getId().value());
@@ -68,9 +71,10 @@ public class DbRestaurantRepository implements RestaurantRepository {
 
     @Override
     public void delete(Restaurant restaurant) {
+        logger.debug("Deleting restaurant with id: {}", restaurant.getId().value());
         try {
-            logger.debug("Deleting restaurant with id: {}", restaurant.getId().value());
             jpaRestaurantRepository.delete(JpaRestaurantEntity.fromDomain(restaurant));
+            logger.info("Deleted restaurant with id: {}", restaurant.getId().value());
         } catch (Exception ex) {
             logger.error("Database error while deleting restaurant with id: {}", restaurant.getId().value(), ex);
             throw ex;

@@ -31,52 +31,89 @@ public class DbPublicationScheduleRepository implements PublicationScheduleRepos
 
     @Override
     public Optional<PublicationSchedule> findById(PublicationScheduleId id) {
-        return jpaPublicationScheduleRepository.findById(id.value())
-                .map(JpaPublicationScheduleEntity::toDomain);
+        try {
+            logger.debug("Retrieving publication schedule with id: {}", id.value());
+            return jpaPublicationScheduleRepository.findById(id.value())
+                    .map(JpaPublicationScheduleEntity::toDomain);
+        } catch (Exception e) {
+            logger.error("Error retrieving publication schedule with id: {}", id.value(), e);
+            throw e;
+        }
     }
 
     @Override
     public List<PublicationSchedule> findAll() {
-        return jpaPublicationScheduleRepository.findAll()
-                .stream()
-                .map(JpaPublicationScheduleEntity::toDomain)
-                .toList();
+        try {
+            logger.debug("Retrieving all publication schedules");
+            return jpaPublicationScheduleRepository.findAll()
+                    .stream()
+                    .map(JpaPublicationScheduleEntity::toDomain)
+                    .toList();
+        } catch (Exception e) {
+            logger.error("Error retrieving all publication schedules", e);
+            throw e;
+        }
     }
 
     @Override
     public List<PublicationSchedule> findDueSchedules(LocalDateTime now) {
-        return jpaPublicationScheduleRepository.findDueSchedules(now)
-                .stream()
-                .map(JpaPublicationScheduleEntity::toDomain)
-                .toList();
+        try {
+            logger.debug("Retrieving due publication schedules at {}", now);
+            return jpaPublicationScheduleRepository.findDueSchedules(now)
+                    .stream()
+                    .map(JpaPublicationScheduleEntity::toDomain)
+                    .toList();
+        } catch (Exception e) {
+            logger.error("Error retrieving due publication schedules at {}", now, e);
+            throw e;
+        }
     }
 
     @Override
     public Optional<PublicationSchedule> findActiveScheduleByDishId(DishId dishId) {
-        return jpaPublicationScheduleRepository.findActiveScheduleByDishId(dishId.value())
-                .map(JpaPublicationScheduleEntity::toDomain);
+        try {
+            logger.debug("Retrieving active publication schedule for dish id: {}", dishId.value());
+            return jpaPublicationScheduleRepository.findActiveScheduleByDishId(dishId.value())
+                    .map(JpaPublicationScheduleEntity::toDomain);
+        } catch (Exception e) {
+            logger.error("Error retrieving active publication schedule for dish id: {}", dishId.value(), e);
+            throw e;
+        }
     }
 
     @Override
     public List<PublicationSchedule> findPendingSchedulesByRestaurantId(RestaurantId restaurantId) {
-        return jpaPublicationScheduleRepository.findPendingSchedulesByRestaurantId(restaurantId.value())
-                .stream()
-                .map(JpaPublicationScheduleEntity::toDomain)
-                .toList();
+        try {
+            logger.debug("Retrieving pending publication schedules for restaurant id: {}", restaurantId.value());
+            return jpaPublicationScheduleRepository.findPendingSchedulesByRestaurantId(restaurantId.value())
+                    .stream()
+                    .map(JpaPublicationScheduleEntity::toDomain)
+                    .toList();
+        } catch (Exception e) {
+            logger.error("Error retrieving pending publication schedules for restaurant id: {}", restaurantId.value(), e);
+            throw e;
+        }
     }
 
     @Override
     public List<PublicationSchedule> findAllByRestaurantId(RestaurantId restaurantId) {
-        return jpaPublicationScheduleRepository.findAllByRestaurantId(restaurantId.value())
-                .stream()
-                .map(JpaPublicationScheduleEntity::toDomain)
-                .toList();
+        try {
+            logger.debug("Retrieving all publication schedules for restaurant id: {}", restaurantId.value());
+            return jpaPublicationScheduleRepository.findAllByRestaurantId(restaurantId.value())
+                    .stream()
+                    .map(JpaPublicationScheduleEntity::toDomain)
+                    .toList();
+        } catch (Exception e) {
+            logger.error("Error retrieving all publication schedules for restaurant id: {}", restaurantId.value(), e);
+            throw e;
+        }
     }
 
     // INSERT / UPDATE
 
     @Override
     public void save(PublicationSchedule schedule) {
+        logger.debug("Saving publicationSchedule with id: {}", schedule.getId().value());
         try {
             jpaPublicationScheduleRepository.save(JpaPublicationScheduleEntity.fromDomain(schedule));
             logger.info("Saved publicationSchedule with id: {}", schedule.getId().value());
@@ -90,6 +127,7 @@ public class DbPublicationScheduleRepository implements PublicationScheduleRepos
 
     @Override
     public void delete(PublicationSchedule schedule) {
+        logger.debug("Deleting publicationSchedule with id: {}", schedule.getId().value());
         try {
             jpaPublicationScheduleRepository.delete(JpaPublicationScheduleEntity.fromDomain(schedule));
             logger.info("Deleted publicationSchedule with id: {}", schedule.getId().value());
@@ -98,5 +136,4 @@ public class DbPublicationScheduleRepository implements PublicationScheduleRepos
             throw ex;
         }
     }
-
 }
