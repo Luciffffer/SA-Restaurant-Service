@@ -33,7 +33,7 @@ public class OrderEventHandler {
 
     @EventListener
     public void handleOrderAccepted(OrderAcceptedEvent event) {
-        logger.info("Order Accepted Event enricher received event: {}", event);
+        logger.debug("Order Accepted Event enricher received event: {}", event);
 
         var restaurant = restaurants.findById(new RestaurantId(event.getRestaurantId()))
                 .orElseThrow(() -> new NotFoundException("Restaurant not found: " + event.getRestaurantId()));
@@ -51,5 +51,6 @@ public class OrderEventHandler {
         );
 
         rabbitMQOrderEventPublisher.publishOrderAcceptedApplicationEvent(compositeEvent);
+        logger.info("Published OrderAcceptedApplicationEvent for order id: {}", event.getOrderId());
     }
 }

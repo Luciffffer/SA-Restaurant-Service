@@ -29,22 +29,35 @@ public class DbRestaurantRepository implements RestaurantRepository {
 
     @Override
     public Optional<Restaurant> findById(RestaurantId id) {
-        return jpaRestaurantRepository.findById(id.value())
-                .map(JpaRestaurantEntity::toDomain);
+        logger.debug("Retrieving restaurant with id: {}", id.value());
+        try {
+            return jpaRestaurantRepository.findById(id.value())
+                    .map(JpaRestaurantEntity::toDomain);
+        } catch (Exception e) {
+            logger.error("Error while retrieving restaurant with id: {}", id.value(), e);
+            throw e;
+        }
     }
 
     @Override
     public List<Restaurant> findAll() {
-        return jpaRestaurantRepository.findAll()
-                .stream()
-                .map(JpaRestaurantEntity::toDomain)
-                .toList();
+        logger.debug("Retrieving all restaurants");
+        try {
+            return jpaRestaurantRepository.findAll()
+                    .stream()
+                    .map(JpaRestaurantEntity::toDomain)
+                    .toList();
+        } catch (Exception e) {
+            logger.error("Error while retrieving all restaurants", e);
+            throw e;
+        }
     }
 
     // INSERT / UPDATE
 
     @Override
     public void save(Restaurant restaurant) {
+        logger.debug("Saving restaurant with id: {}", restaurant.getId().value());
         try {
             jpaRestaurantRepository.save(JpaRestaurantEntity.fromDomain(restaurant));
             logger.info("Saved restaurant with id: {}", restaurant.getId().value());
@@ -58,7 +71,14 @@ public class DbRestaurantRepository implements RestaurantRepository {
 
     @Override
     public void delete(Restaurant restaurant) {
-        jpaRestaurantRepository.delete(JpaRestaurantEntity.fromDomain(restaurant));
+        logger.debug("Deleting restaurant with id: {}", restaurant.getId().value());
+        try {
+            jpaRestaurantRepository.delete(JpaRestaurantEntity.fromDomain(restaurant));
+            logger.info("Deleted restaurant with id: {}", restaurant.getId().value());
+        } catch (Exception ex) {
+            logger.error("Database error while deleting restaurant with id: {}", restaurant.getId().value(), ex);
+            throw ex;
+        }
     }
 
     @Override
