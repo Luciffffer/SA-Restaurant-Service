@@ -15,17 +15,18 @@ import org.springframework.stereotype.Component;
 // and sending them to the message broker
 
 @Component
-public class RabbitMQOrderEventPublisher {
+public class RabbitMQOrderEventEventPublisher implements OrderMessageEventPublisher {
 
     private final RabbitTemplate rabbitTemplate;
-    private static final Logger logger = LoggerFactory.getLogger(RabbitMQOrderEventPublisher.class);
+    private static final Logger logger = LoggerFactory.getLogger(RabbitMQOrderEventEventPublisher.class);
 
-    public RabbitMQOrderEventPublisher(RabbitTemplate rabbitTemplate) {
+    public RabbitMQOrderEventEventPublisher(RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
     }
 
     // Application event publishers
 
+    @Override
     public void publishOrderAcceptedApplicationEvent(OrderAcceptedApplicationEvent event) {
         logger.info("Order Accepted Event domain event received, publishing message to RabbitMQ: {}", event);
 

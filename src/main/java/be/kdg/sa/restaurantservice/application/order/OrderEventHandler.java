@@ -5,7 +5,8 @@ import be.kdg.sa.restaurantservice.domain.exceptions.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.order.events.OrderAcceptedEvent;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
-import be.kdg.sa.restaurantservice.infrastructure.messaging.publishers.RabbitMQOrderEventPublisher;
+import be.kdg.sa.restaurantservice.infrastructure.messaging.publishers.OrderMessageEventPublisher;
+import be.kdg.sa.restaurantservice.infrastructure.messaging.publishers.RabbitMQOrderEventEventPublisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.event.EventListener;
@@ -20,15 +21,15 @@ import org.springframework.stereotype.Component;
 @Component
 public class OrderEventHandler {
     private final RestaurantRepository restaurants;
-    private final RabbitMQOrderEventPublisher rabbitMQOrderEventPublisher;
+    private final OrderMessageEventPublisher publisher;
     private final static Logger logger = LoggerFactory.getLogger(OrderEventHandler.class);
 
     public OrderEventHandler(
             RestaurantRepository restaurants,
-            RabbitMQOrderEventPublisher rabbitMQOrderEventPublisher
+            OrderMessageEventPublisher publisher
     ) {
         this.restaurants = restaurants;
-        this.rabbitMQOrderEventPublisher = rabbitMQOrderEventPublisher;
+        this.publisher = publisher;
     }
 
     @EventListener
@@ -50,7 +51,7 @@ public class OrderEventHandler {
                 restaurant.getInfo().address().country()
         );
 
-        rabbitMQOrderEventPublisher.publishOrderAcceptedApplicationEvent(compositeEvent);
+        publisher.publishOrderAcceptedApplicationEvent(compositeEvent);
         logger.info("Published OrderAcceptedApplicationEvent for order id: {}", event.getOrderId());
     }
 }
