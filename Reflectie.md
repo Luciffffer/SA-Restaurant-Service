@@ -80,6 +80,8 @@ Ik vond dit het gemakkelijkste om verder uit te breiden en te onderhouden naar d
 ### Feedback
 
 - Er mag geen stripe payment logica in de application layer zitten. Dit moet in de infrastructure laag gebeuren.
+- In restaurant service wordt vanuit de application layer de RabbitMQPublisher direct aangesproken. Dit moet via een interface.
+- Max dishes per restaurant logica zit voor scheduling in de application layer. Dit moet naar het domein verplaatst worden.
 
 # Zelfreflectie 3 (02/10/2025)
 ## Pre coaching
@@ -93,3 +95,5 @@ We hebben het project afgerond en alle user stories geïmplementeerd. Na het laa
 ### Quality
 
 We zijn nog steeds erg tevreden over de kwaliteit van ons project. We hebben de code opgeschoond en geoptimaliseerd waar nodig.
+
+Alhoewel onze codebase overheen de 3 services redelijk consistent is zijn er hier en daar dingen geimplementeerd op verschillende manieren of zijn mogelijk bepaalde design patterns overbodig (state pattern in delivery service). We hebben echter besloten dit in sommige gevallen te laten voor wat het is omdat het leerzaam was verschillende benaderingen te verkennen. Het laat bovendien ons verhaal ook zien. Het belangrijkste is dat we kritisch kunnen kijken naar technieken, keuzes kunnen verantwoorden en uit dit project kunnen leren.
