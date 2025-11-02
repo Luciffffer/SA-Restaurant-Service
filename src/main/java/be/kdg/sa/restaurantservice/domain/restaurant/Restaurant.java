@@ -18,16 +18,14 @@ import java.util.List;
 @AggregateRoot
 public class Restaurant extends be.kdg.sa.restaurantservice.domain.AggregateRoot {
 
-    public static final int MAX_PUBLISHED_DISHES = 10;
-
     @Identity
     private final RestaurantId id;
     private final OwnerId ownerId;
-    private RestaurantInfo info;
-    private WeeklySchedule weeklySchedule;
+    private final RestaurantInfo info;
+    private final WeeklySchedule weeklySchedule;
     private ManualOperationState manualOperationState;
 
-    private List<Dish> menu;
+    private final List<Dish> menu;
 
     public Restaurant(
             RestaurantId id,
@@ -143,9 +141,10 @@ public class Restaurant extends be.kdg.sa.restaurantservice.domain.AggregateRoot
     }
 
     public Dish publishDish(
-            final DishId dishId
+            final DishId dishId,
+            final PublishedDishPolicy policy
     ) {
-        validatePublishedDishLimit();
+        policy.validatePublishLimit(getPublishedDishCount());
         var dish = findDishById(dishId);
         dish.publish();
 
@@ -162,12 +161,9 @@ public class Restaurant extends be.kdg.sa.restaurantservice.domain.AggregateRoot
         return dish;
     }
 
-    public void publishDishes(final List<DishId> dishIds) {
+    public void publishDishes(final List<DishId> dishIds, PublishedDishPolicy policy) {
         var currentPublishedCount = getPublishedDishCount();
-        if (currentPublishedCount + dishIds.size() > MAX_PUBLISHED_DISHES) {
-            throw new IllegalStateException("Cannot publish " + dishIds.size() +
-                    " dishes. Would exceed maximum of " + MAX_PUBLISHED_DISHES + " dishes.");
-        }
+        policy.validateBulkPublishLimit(currentPublishedCount, dishIds.size());
 
         for (var dishId : dishIds) {
             var dish = findDishById(dishId);
@@ -176,11 +172,12 @@ public class Restaurant extends be.kdg.sa.restaurantservice.domain.AggregateRoot
         }
     }
 
-    public void publishAllDishes() {
+    public void publishAllDishes(PublishedDishPolicy policy) {
         publishDishes(
                 menu.stream()
                         .map(Dish::getId)
-                        .toList()
+                        .toList(),
+                policy
         );
     }
 
@@ -210,13 +207,6 @@ public class Restaurant extends be.kdg.sa.restaurantservice.domain.AggregateRoot
     }
 
     // Methods
-
-    private void validatePublishedDishLimit() {
-        long publishedCount = getPublishedDishCount();
-        if (publishedCount >= MAX_PUBLISHED_DISHES) {
-            throw new IllegalStateException("Cannot publish more than " + MAX_PUBLISHED_DISHES + " dishes.");
-        }
-    }
 
     public List<Dish> findDishesByIds(List<DishId> list) {
         return menu.stream()

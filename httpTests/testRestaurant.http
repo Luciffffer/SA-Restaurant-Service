@@ -1,3 +1,5 @@
+@clientSecret=p2oBsm9hD7LcYk0QwKJBcvmT5fQqYMZ9
+
 ## Public API calls
 
 ### Get Restaurants
@@ -17,7 +19,7 @@ POST http://localhost:8180/realms/keep-dishes-going/protocol/openid-connect/toke
 Content-Type: application/x-www-form-urlencoded
 
 client_id = restaurant-service &
-client_secret = i5kSfMCFn1DMPnY9HP619mimCAIm92lk &
+client_secret = {{clientSecret}} &
 username = gert &
 password = gert &
 grant_type = password &
@@ -67,9 +69,9 @@ Content-Type: application/json
   }
 }
 
-### Restaurant variable
-
-@restaurantId = 7fe39704-2b91-4de5-ab10-273197678268
+> {%
+    client.global.set("restaurantId", response.body.id)
+%}
 
 ### Manually close restaurant
 

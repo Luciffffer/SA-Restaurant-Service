@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.domain.publicationschedule;
 
+import be.kdg.sa.restaurantservice.domain.restaurant.PublishedDishPolicy;
 import be.kdg.sa.restaurantservice.domain.restaurant.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.jmolecules.ddd.annotation.AggregateRoot;
@@ -110,5 +111,19 @@ public class PublicationSchedule extends be.kdg.sa.restaurantservice.domain.Aggr
 
     public boolean containsAnyDish(List<DishId> dishIds) {
         return this.dishIds.stream().anyMatch(dishIds::contains);
+    }
+
+    // Pass domain service. From what I understand, this is recommended for complex business logic
+    // that doesn't fit neatly within one aggregate.
+    public void validateAgainstPublishedCount(long currentPublishedCount, PublishedDishPolicy policy) {
+        if (this.cancelled || this.executed) {
+            return;
+        }
+
+        try {
+            policy.validateBulkPublishLimit(currentPublishedCount, this.dishIds.size());
+        } catch (IllegalStateException e) {
+            this.cancel("Publication schedule invalidated: would exceed published dish limit.");
+        }
     }
 }
