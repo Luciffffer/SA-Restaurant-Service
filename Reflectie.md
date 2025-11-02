@@ -1,4 +1,4 @@
-``# Zelfreflectie 1
+# Zelfreflectie 1
 ## Pre coaching
 
 ### Geschatte Progress (in procent): 27%
@@ -75,3 +75,21 @@ We zijn enorm tevreden over de kwaliteit van ons project, ook al zijn er nog wel
 Even ter extra uitleg: het probleem was dat conversie via \_\_TypeId\_\_ in RabbitMQ niet werkte waardoor de message in een random methode kwamen. De custom converter samen met de DomainEvent class vertaald messages via de eventType property naar de juiste class. Dit kan dan gebruikt worden voor routing naar de juiste methode.
 
 Ik vond dit het gemakkelijkste om verder uit te breiden en te onderhouden naar de toekomst toe.
+
+## Post coaching
+### Feedback
+
+- Er mag geen stripe payment logica in de application layer zitten. Dit moet in de infrastructure laag gebeuren.
+
+# Zelfreflectie 3 (02/10/2025)
+## Pre coaching
+
+### Geschatte Progress (in procent): 100%
+
+### Status
+
+We hebben het project afgerond en alle user stories geïmplementeerd. Na het laatste evaluatiemoment hebben we de user stories die op review stonden nagekeken en afgerond. Ook hebben we de feedback van de vorige sessie verwerkt in onze code.
+
+### Quality
+
+We zijn nog steeds erg tevreden over de kwaliteit van ons project. We hebben de code opgeschoond en geoptimaliseerd waar nodig.
