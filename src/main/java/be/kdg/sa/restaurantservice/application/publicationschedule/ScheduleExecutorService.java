@@ -2,6 +2,7 @@ package be.kdg.sa.restaurantservice.application.publicationschedule;
 
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationSchedule;
 import be.kdg.sa.restaurantservice.domain.publicationschedule.PublicationScheduleRepository;
+import be.kdg.sa.restaurantservice.domain.restaurant.PublishedDishPolicy;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,15 +14,18 @@ public class ScheduleExecutorService {
 
     private final RestaurantRepository restaurants;
     private final PublicationScheduleRepository publicationSchedules;
+    private final PublishedDishPolicy publishedDishPolicy;
     private static final Logger log = LoggerFactory.getLogger(ScheduleExecutorService.class);
 
 
     public ScheduleExecutorService(
             RestaurantRepository restaurants,
-            PublicationScheduleRepository publicationSchedules
+            PublicationScheduleRepository publicationSchedules,
+            PublishedDishPolicy publishedDishPolicy
     ) {
         this.restaurants = restaurants;
         this.publicationSchedules = publicationSchedules;
+        this.publishedDishPolicy = publishedDishPolicy;
     }
 
     @Transactional
@@ -35,7 +39,7 @@ public class ScheduleExecutorService {
 
 
         try {
-            restaurant.publishDishes(schedule.getDishIds());
+            restaurant.publishDishes(schedule.getDishIds(), publishedDishPolicy);
             schedule.markAsExecuted();
             log.info("Successfully executed publication schedule {} for restaurant {}", schedule.getId(), schedule.getRestaurantId());
         } catch (IllegalStateException e) {

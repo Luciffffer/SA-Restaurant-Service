@@ -1,5 +1,5 @@
-@restaurantId = e4126af3-45e2-4c48-8eb8-88a45b5cea3f
-@dishOfRestaurantId = a1b2c3d4-e5f6-7890-abcd-ef1234567890
+@restaurantId = 504ab4f4-3e88-42da-8855-b8ed51692b85
+@dishOfRestaurantId = ee3edf04-1f91-4378-8709-0e0e700860ad
 
 ## Public API calls
 
@@ -39,16 +39,16 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "test",
+  "name": "Whopper",
   "description": "Obama loves this dish!!!!",
-  "imageUrl": "https://image.com/image",
-  "price": 24.99
+  "imageUrl": "https://cdn.prod.website-files.com/631b4b4e277091ef01450237/67c1ed0f71a67af4e80f54dc_Steakhouse%20Bacon%20Whopper_Solo.png",
+  "price": 12.99
 }
 
 
 ### Dish Variable
 
-@dishId = f883fd54-7773-436e-971d-a2425ba54fb5
+@dishId = ee3edf04-1f91-4378-8709-0e0e700860ad
 
 ### Publish Dish
 

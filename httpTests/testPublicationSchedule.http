@@ -1,5 +1,6 @@
-@restaurantId = e4126af3-45e2-4c48-8eb8-88a45b5cea3f
-@dishId = 29f1440f-f3fb-48f2-b529-5f2abd989b30
+@restaurantId = 504ab4f4-3e88-42da-8855-b8ed51692b85
+@dishId = ee3edf04-1f91-4378-8709-0e0e700860ad
+@dishId2 = d87d6fe5-ac12-40ec-b0f4-351102347b9e
 
 ## Secured API calls
 
@@ -29,7 +30,14 @@ Authorization: Bearer {{access_token}}
 
 {
     "dishIds": [
-        "{{dishId}}"
+        "{{dishId}}",
+        "{{dishId2}}"
     ],
-    "publishAt": "2025-12-29T05:04:18"
+    "publishAt": "2025-11-02T23:04:18"
 }
+
+### Get Publication Schedules
+
+GET http://localhost:8081/api/restaurants/{{restaurantId}}/publication-schedules
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

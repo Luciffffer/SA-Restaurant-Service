@@ -32,14 +32,17 @@ public class RestaurantService {
 
     private final RestaurantRepository restaurants;
     private final DomainEventPublisher domainEventPublisher;
+    private final PublishedDishPolicy publishedDishPolicy;
     private static final Logger log = LoggerFactory.getLogger(RestaurantService.class);
 
 
     public RestaurantService(
             RestaurantRepository restaurants,
-            DomainEventPublisher domainEventPublisher) {
+            DomainEventPublisher domainEventPublisher,
+            PublishedDishPolicy publishedDishPolicy) {
         this.restaurants = restaurants;
         this.domainEventPublisher = domainEventPublisher;
+        this.publishedDishPolicy = publishedDishPolicy;
     }
 
     // GET
@@ -194,7 +197,7 @@ public class RestaurantService {
         log.debug("Publishing dish {} in restaurant {}", dishId, restaurantId);
         verifyOwnership(restaurantId, ownerId);
         var restaurant = getById(restaurantId);
-        var dish = restaurant.publishDish(dishId);
+        var dish = restaurant.publishDish(dishId, publishedDishPolicy);
         domainEventPublisher.publishEvents(restaurant);
         restaurants.save(restaurant);
         log.info("Published dish {} in restaurant {}", dishId, restaurantId);
@@ -222,7 +225,7 @@ public class RestaurantService {
         log.debug("Publishing all dishes in restaurant {}", restaurantId);
         verifyOwnership(restaurantId, ownerId);
         var restaurant = getById(restaurantId);
-        restaurant.publishAllDishes();
+        restaurant.publishAllDishes(publishedDishPolicy);
         domainEventPublisher.publishEvents(restaurant);
         restaurants.save(restaurant);
         log.info("Published all dishes in restaurant {}", restaurantId);
