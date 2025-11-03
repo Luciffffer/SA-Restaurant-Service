@@ -1,4 +1,4 @@
-``# Zelfreflectie 1
+# Zelfreflectie 1
 ## Pre coaching
 
 ### Geschatte Progress (in procent): 27%
@@ -75,3 +75,25 @@ We zijn enorm tevreden over de kwaliteit van ons project, ook al zijn er nog wel
 Even ter extra uitleg: het probleem was dat conversie via \_\_TypeId\_\_ in RabbitMQ niet werkte waardoor de message in een random methode kwamen. De custom converter samen met de DomainEvent class vertaald messages via de eventType property naar de juiste class. Dit kan dan gebruikt worden voor routing naar de juiste methode.
 
 Ik vond dit het gemakkelijkste om verder uit te breiden en te onderhouden naar de toekomst toe.
+
+## Post coaching
+### Feedback
+
+- De user id uit de JWT token halen moet in de API layer gebeuren, niet in de application layer.
+- In restaurant service wordt vanuit de application layer de RabbitMQPublisher direct aangesproken. Dit moet via een interface.
+- Max dishes per restaurant logica zit voor scheduling in de application layer. Dit moet naar het domein verplaatst worden.
+
+# Zelfreflectie 3 (02/10/2025)
+## Pre coaching
+
+### Geschatte Progress (in procent): 100%
+
+### Status
+
+We hebben het project afgerond en alle user stories geïmplementeerd. Na het laatste evaluatiemoment hebben we de user stories die op review stonden nagekeken en afgerond. Ook hebben we de feedback van de vorige sessie verwerkt in onze code.
+
+### Quality
+
+We zijn nog steeds erg tevreden over de kwaliteit van ons project. We hebben de code opgeschoond en geoptimaliseerd waar nodig.
+
+Alhoewel onze codebase overheen de 3 services redelijk consistent is zijn er hier en daar dingen geimplementeerd op verschillende manieren of zijn mogelijk bepaalde design patterns overbodig (state pattern in delivery service). We hebben echter besloten dit in sommige gevallen te laten voor wat het is omdat het leerzaam was verschillende benaderingen te verkennen. Het laat bovendien ons verhaal ook zien. Het belangrijkste is dat we kritisch kunnen kijken naar technieken, keuzes kunnen verantwoorden en uit dit project kunnen leren.
