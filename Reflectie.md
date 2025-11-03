@@ -79,7 +79,7 @@ Ik vond dit het gemakkelijkste om verder uit te breiden en te onderhouden naar d
 ## Post coaching
 ### Feedback
 
-- Er mag geen stripe payment logica in de application layer zitten. Dit moet in de infrastructure laag gebeuren.
+- De user id uit de JWT token halen moet in de API layer gebeuren, niet in de application layer.
 - In restaurant service wordt vanuit de application layer de RabbitMQPublisher direct aangesproken. Dit moet via een interface.
 - Max dishes per restaurant logica zit voor scheduling in de application layer. Dit moet naar het domein verplaatst worden.
 
